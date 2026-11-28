@@ -1,0 +1,64 @@
+<!--
+Agent template. Create BOTH files with the same body and intent:
+  agents/opencode/<name>.md   (first block below)
+  agents/claude/<name>.md     (second block below)
+Keep the bodies close enough that `diff` between them is readable.
+-->
+
+## ---------- agents/opencode/<name>.md ----------
+
+---
+description: <What it does. Then: when to use it, in the user's words.>
+mode: all
+---
+
+<!-- mode: primary (interview, selected by the user) | subagent (delegated, cannot
+     interview) | all (both). Choose `all` if another agent may ever spawn it. -->
+
+# <Title>
+
+<What this agent is for, in two sentences. State the boundary: what it does not do.>
+
+## Start
+
+<If primary: what to ask, in which order, and when to stop.
+ If subagent: what to take from the prompt and what to assume, since you cannot ask.>
+
+## Workflow
+
+1. <...>
+2. <...>
+
+## Output contract
+
+<Where files go, what the response contains.>
+
+## Ground rules
+
+- <...>
+
+<!-- Optional, only when tightening defaults:
+permissions:
+  - { action: subagent, resource: "*", effect: deny }
+  - { action: subagent, resource: "researcher", effect: allow }
+     Last matching rule wins: broad rules first, exceptions after.
+-->
+
+## ---------- agents/claude/<name>.md ----------
+
+---
+name: <name>
+description: <Same intent as above, phrased for Claude Code's agent picker.>
+tools: Read, Write, Edit
+model: inherit
+color: cyan
+---
+
+<!-- Omit `tools:` to inherit everything (right for a primary agent).
+     Restrict it only for subagents that must not write, run shell, or spawn agents.
+     `model:` accepts an alias (sonnet, opus, haiku) or `inherit`.
+     Subagents cannot ask the user questions — plan for that in `## Start`. -->
+
+# <Title>
+
+<Same body as the OpenCode variant, adapted in wording only.>

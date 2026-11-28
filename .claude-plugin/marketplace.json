@@ -1,0 +1,18 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "Patrick Walser",
+    "url": "https://github.com/pwalser75"
+  },
+  "metadata": {
+    "description": "Portable research agents and skills for OpenCode, Claude Code, and other agent harnesses."
+  },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "source": "./",
+      "description": "A research agent that interviews you, gathers cited sources, builds a knowledge base, and produces PDF guides or PowerPoint decks.",
+      "version": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local scratch output from testing the renderers
+out/
+preview*.png
+*.skill
+
+# Packaged plugins
+dist/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+
+# Note: skills/*/assets/fonts/*.ttf are intentionally NOT ignored.
+# If you commit a font for deterministic rendering, commit its licence too.

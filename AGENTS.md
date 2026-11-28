@@ -1,0 +1,81 @@
+# agent-skills — repository guide
+
+A collection of portable agent definitions and skills, published so other people can
+install them into OpenCode, Claude Code, and other agent harnesses.
+
+## What goes where
+
+| Path | Contains | Read by |
+| --- | --- | --- |
+| `skills/<id>/SKILL.md` | Reusable procedures (knowledge) | Any tool supporting the Agent Skills standard |
+| `agents/opencode/<name>.md` | OpenCode agent definitions | OpenCode |
+| `agents/claude/<name>.md` | Claude Code agent definitions | Claude Code |
+| `docs/skills/<id>.md` | One page per skill | Humans |
+| `docs/agents/<name>.md` | One page per agent | Humans |
+| `install.sh` | Symlink installer | Humans |
+| `.claude-plugin/` | Plugin + marketplace manifests | Claude Code |
+
+## The one rule that keeps this portable
+
+**Skills are canonical. Agents are adapters.**
+
+Anything reusable — a procedure, a checklist, a rubric, a script — belongs in
+`skills/`, written once, with no tool-specific frontmatter. Agent files are thin:
+they hold a persona, a model choice, and permissions, and they point at skills
+instead of restating them. If you find yourself copying a procedure into an agent
+body, move it into a skill.
+
+Agent frontmatter is **not** portable: OpenCode uses `mode` / `permissions[]`,
+Claude uses `name` / `tools` / `permissionMode`. Keep both files and keep their
+*intent* identical, not their syntax.
+
+## Definition of done for a new skill or agent
+
+1. `skills/<id>/SKILL.md` (or `agents/<tool>/<name>.md`) exists, with a
+   `description` that says **what it does and when to use it** — that sentence is
+   the entire triggering mechanism, so make it specific and slightly pushy.
+2. `docs/skills/<id>.md` (or `docs/agents/<name>.md`) exists and covers: what it
+   is, when it triggers, how to invoke it, inputs, outputs, files, limitations.
+3. The agent and skill lists in `README.md` link to that doc page.
+4. Skill ID is lowercase kebab-case and matches the directory name. Never rename
+   an existing ID — it silently breaks every install that references it.
+5. Bump `version` in `.claude-plugin/plugin.json` when behaviour changes.
+
+## Skill writing rules
+
+- Imperative voice. Explain *why* a step matters; don't stack `ALWAYS`/`NEVER`.
+- `SKILL.md` under ~500 lines. Push detail into `references/` and say when to read it.
+- Supporting files are not loaded automatically — reference them by relative path.
+- Put anything deterministic in `scripts/`, so runs don't reinvent it.
+- Skills must be safe: no destructive defaults, no network calls the description
+  doesn't imply, no credentials.
+
+## Testing the scripts
+
+The two renderers have no system dependencies, only PyPI packages.
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r skills/pdf-builder/scripts/requirements.txt \
+                      -r skills/presentation-builder/scripts/requirements.txt
+.venv/bin/python skills/pdf-builder/scripts/make_pdf.py --help
+.venv/bin/python skills/presentation-builder/scripts/make_pptx.py --help
+```
+
+Both accept Markdown on stdin (`-`) as well as a path, which makes quick checks easy:
+
+```bash
+printf '# Title\n\n- one\n- two\n' | .venv/bin/python skills/presentation-builder/scripts/make_pptx.py - -o /tmp/t.pptx
+```
+
+## Never commit
+
+- Credentials, tokens, API keys, customer data.
+- Rendered output from a real research project (`research/`, `out/`, `*.pdf`
+  produced during testing). The example in `docs/` is synthetic.
+
+## Repository conventions
+
+- Markdown, LF line endings, no trailing whitespace.
+- Prose in English; keep sentences short.
+- `CLAUDE.md` is a symlink to this file. Edit `AGENTS.md`, never the symlink.
