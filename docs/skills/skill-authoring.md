@@ -60,7 +60,8 @@ Guidance, plus a pass/fail on structure:
 - scripts have no download-and-execute pattern; shell scripts have a shebang
 - docs page exists with the required headings and a limitations section, linked from the README
 - agent frontmatter uses only keys valid for its tool, and `name` matches the filename
-- OpenCode and Claude variants exist in pairs
+- every `agents/<tool>/<name>.md` is the current output of `scripts/render_agents.py`
+  from `agents/<name>/` — hand-edited or stale output fails the run
 - no placeholders, no obvious secrets
 - plugin and marketplace manifests parse and agree on version
 
@@ -78,8 +79,9 @@ rather than on the agent's claim.
 | `skills/skill-authoring/references/evaluation.md` | Before calling anything tested |
 | `skills/skill-authoring/references/quality-bar.md` | Judging a draft, or diagnosing bad triggering |
 | `skills/skill-authoring/templates/SKILL.md.tmpl` | Starting a skill |
-| `skills/skill-authoring/templates/agent.md.tmpl` | Starting an agent pair |
+| `skills/skill-authoring/templates/agent.md.tmpl` | Starting an agent: one body, two frontmatters |
 | `skills/skill-authoring/scripts/lint_collection.py` | Validation |
+| `scripts/render_agents.py` | Rendering the per-tool agent files from `agents/<name>/` |
 
 ## Limitations
 
@@ -89,9 +91,11 @@ rather than on the agent's claim.
   prompts, three real tasks, twenty queries for a public release — but someone has to
   run it. There is no eval harness in this repository.
 - **Frontmatter parsing is flat.** Multi-line YAML values (`description: >`) are not
-  supported by the linter, so keep descriptions on one line.
-- **It encodes this repository's conventions.** The docs headings, README table, pair
-  rule and version file are local choices. Forking the skill means rewiring the linter.
+  supported by the linter, so keep descriptions on one line. The renderer preserves
+  YAML lists (`permissions:`) but not block scalars.
+- **It encodes this repository's conventions.** The docs headings, README table, one
+  body plus two frontmatters, and version file are local choices. Forking the skill
+  means rewiring the linter.
 - **No automatic version bump.** It reminds you to bump `plugin.json` and to state
   whether the change is patch, minor or major; it does not decide for you.
 - **The multi-agent evidence is partly vendor research.** The mechanism reference

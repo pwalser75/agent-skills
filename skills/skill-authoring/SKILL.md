@@ -169,10 +169,13 @@ the body. Fix it before editing anything else.
 | `skills/<id>/references/*.md` | Depth: rubrics, specs, domain facts, per-variant guidance |
 | `skills/<id>/scripts/*` | Anything deterministic, plus `requirements.txt` |
 | `skills/<id>/templates/*` | Files the skill copies and fills in |
+| `agents/<name>/agent.md` | Agent source: shared description and body |
+| `agents/<name>/opencode.yaml`, `claude.yaml` | Frontmatter keys for that tool only |
 | `docs/skills/<id>.md` | For humans, not the model |
 | `README.md` | One table row |
 
-Start from `templates/SKILL.md.tmpl` and `templates/agent.md.tmpl`.
+Start from `templates/SKILL.md.tmpl` and `templates/agent.md.tmpl`. For an agent,
+render after writing the source: `python3 scripts/render_agents.py`.
 
 ## Step 8 — Validate, then evaluate
 
@@ -227,13 +230,22 @@ if the harness enforces it: "you are read-only" is a preference; a tool list wit
 `Write` and a deny rule are controls. Read `references/agent-contract.md` before
 designing one.
 
-An agent comes in pairs: `agents/opencode/<name>.md` and `agents/claude/<name>.md`,
-with **identical intent and different frontmatter**. Keep the bodies close enough that
-a diff is readable, and never let one drift into a different procedure.
+An agent has one body and two frontmatters. Write the instructions once in
+`agents/<name>/agent.md` (with the shared `description`), put only the tool-specific
+keys in `opencode.yaml` and `claude.yaml` beside it, then render:
+
+```bash
+python3 scripts/render_agents.py
+```
+
+That writes `agents/opencode/<name>.md` and `agents/claude/<name>.md`, which are
+generated and must not be edited by hand — `lint_collection.py` fails when they are
+stale. The reason is not tidiness: two hand-maintained copies of the same procedure
+diverge, and the divergence is invisible until one harness behaves differently.
 
 | | OpenCode | Claude Code |
 | --- | --- | --- |
-| Identity | filename | `name:` frontmatter |
+| Identity | filename | `name:` frontmatter (the renderer writes it) |
 | Mode | `mode: primary \| subagent \| all` | implicit; subagent unless used with `--agent` |
 | Tools | `permissions:` list, last match wins | `tools:` / `disallowedTools:` |
 | Model | `model: provider/model` | `model: alias \| inherit` |

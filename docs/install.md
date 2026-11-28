@@ -30,6 +30,11 @@ Where things land:
 All skills go into the single hub `~/.claude/skills` on purpose: both tools read it,
 and linking into a second directory would register every skill twice.
 
+The files under `agents/opencode/` and `agents/claude/` are generated from one source
+per agent, `agents/<name>/agent.md` plus its two frontmatter overlays. `install.sh`
+re-renders them before linking, so a fresh clone and an edited one install the same
+thing. Edit the source, not the generated file.
+
 ## Option 2 — install as a Claude Code plugin
 
 ```
@@ -98,10 +103,15 @@ decks fall back to Helvetica and say so. See `skills/pdf-builder/assets/fonts/RE
 ├── AGENTS.md                  # maintainer guide (CLAUDE.md is a symlink to it)
 ├── README.md
 ├── install.sh
+├── scripts/
+│   └── render_agents.py       # one agent body + per-tool frontmatter -> two files
 ├── .claude-plugin/            # plugin + marketplace manifests
 ├── agents/
-│   ├── opencode/
-│   └── claude/
+│   ├── researcher/            # agent.md + opencode.yaml + claude.yaml
+│   ├── web-researcher/
+│   ├── agent-builder/
+│   ├── opencode/              # rendered, do not edit
+│   └── claude/                # rendered, do not edit
 ├── skills/
 │   ├── web-research/
 │   ├── knowledge-base/

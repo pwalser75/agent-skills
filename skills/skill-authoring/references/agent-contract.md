@@ -48,8 +48,11 @@ author rationalised. That is also why the reviewer gets the spec, not the ration
 
 ## A subagent definition
 
-Claude Code form; OpenCode uses the same body with `description`, `mode`, `model`,
-`permissions` and `steps` in frontmatter:
+Claude Code form, shortened. In this repository the body is written once in
+`agents/<name>/agent.md`, and only the keys below are per tool: `opencode.yaml` gets
+`description`, `mode`, `model`, `permissions` and `steps`, `claude.yaml` gets `tools`,
+`model`, `maxTurns` and `color`. `scripts/render_agents.py` writes the file each
+harness reads.
 
 ```markdown
 ---

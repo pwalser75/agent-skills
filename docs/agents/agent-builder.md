@@ -5,8 +5,8 @@
 ## What it is
 
 The maintainer. It turns "I want an agent that does X" into a reviewed, documented,
-validated addition to this collection — the right mechanism, files in both tool
-formats, a docs page, a README row, a version bump and a clean linter run.
+validated addition to this collection — the right mechanism, one body with per-tool
+frontmatter, a docs page, a README row, a version bump and a clean linter run.
 
 It is an orchestrator, not a generator. It does not invent the domain knowledge a
 specialist needs; it sends `researcher` to gather it, then distils the notes into
@@ -45,8 +45,9 @@ It will run this loop, and tell you which step it is on:
 4. **Decide the mechanism** — skill, agent, both, command, hook or script, with one
    sentence of reasoning before any file is written.
 5. **Research** — write a brief, spawn `researcher`, distil notes into `references/`.
-6. **Write** — `SKILL.md`, references, scripts, both agent variants (contract fields,
-   restricted tools, turn cap), docs, README row, version and changelog reason.
+6. **Write** — `SKILL.md`, references, scripts, for an agent the shared body plus the
+   two frontmatter overlays and the render, docs, README row, version and changelog
+   reason.
 7. **Validate** — run `lint_collection.py`, then smoke-test the bundled scripts.
 8. **Evaluate** — five trigger prompts and three real tasks; check outcomes, not the
    agent's claim that it worked.
@@ -61,8 +62,11 @@ Nothing is committed. `git diff` is the review.
 skills/<id>/SKILL.md
 skills/<id>/references/*.md
 skills/<id>/scripts/*            (only if something is deterministic)
-agents/opencode/<name>.md        (only if it is an agent)
-agents/claude/<name>.md
+agents/<name>/agent.md           (only if it is an agent: the shared body)
+agents/<name>/opencode.yaml      (its frontmatter, per tool)
+agents/<name>/claude.yaml
+agents/opencode/<name>.md        (rendered, do not edit)
+agents/claude/<name>.md          (rendered, do not edit)
 docs/skills/<id>.md | docs/agents/<name>.md
 README.md                        (one new table row)
 .claude-plugin/plugin.json       (version bump)
@@ -72,8 +76,10 @@ README.md                        (one new table row)
 
 | File | Purpose |
 | --- | --- |
-| `agents/opencode/agent-builder.md` | OpenCode definition; only `researcher` may be spawned |
-| `agents/claude/agent-builder.md` | Claude Code definition |
+| `agents/agent-builder/agent.md` | Shared description and body |
+| `agents/agent-builder/opencode.yaml` | OpenCode frontmatter; only `researcher` may be spawned |
+| `agents/agent-builder/claude.yaml` | Claude Code frontmatter |
+| `scripts/render_agents.py` | Renders the per-tool files; `--check` proves they are current |
 | `skills/skill-authoring/` | The spec it follows |
 | `skills/skill-authoring/references/mechanisms.md` | Mechanism and multi-agent evidence |
 | `skills/skill-authoring/references/agent-contract.md` | Contract, permissions, delegation |

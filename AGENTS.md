@@ -8,8 +8,11 @@ install them into OpenCode, Claude Code, and other agent harnesses.
 | Path | Contains | Read by |
 | --- | --- | --- |
 | `skills/<id>/SKILL.md` | Reusable procedures (knowledge) | Any tool supporting the Agent Skills standard |
-| `agents/opencode/<name>.md` | OpenCode agent definitions | OpenCode |
-| `agents/claude/<name>.md` | Claude Code agent definitions | Claude Code |
+| `agents/<name>/agent.md` | Agent source: shared description and body | `scripts/render_agents.py` |
+| `agents/<name>/{opencode,claude}.yaml` | Tool-specific agent frontmatter | `scripts/render_agents.py` |
+| `agents/opencode/<name>.md` | Rendered OpenCode agent (do not edit) | OpenCode |
+| `agents/claude/<name>.md` | Rendered Claude agent (do not edit) | Claude Code |
+| `scripts/render_agents.py` | Renders the per-tool agent files | Maintainers |
 | `docs/skills/<id>.md` | One page per skill | Humans |
 | `docs/agents/<name>.md` | One page per agent | Humans |
 | `install.sh` | Symlink installer | Humans |
@@ -26,14 +29,21 @@ instead of restating them. If you find yourself copying a procedure into an agen
 body, move it into a skill.
 
 Agent frontmatter is **not** portable: OpenCode uses `mode` / `permissions[]`,
-Claude uses `name` / `tools` / `permissionMode`. Keep both files and keep their
-*intent* identical, not their syntax.
+Claude uses `name` / `tools` / `permissionMode`. So an agent's **body is written
+once** in `agents/<name>/agent.md`, and only the frontmatter is per tool, in
+`opencode.yaml` and `claude.yaml` beside it. Neither harness supports includes in an
+agent file, so `scripts/render_agents.py` concatenates the shared frontmatter and
+body with each tool's keys into `agents/opencode/<name>.md` and
+`agents/claude/<name>.md`. Those two are generated: edit the source, run the
+renderer, and let the linter prove the output is current. Keep the per-tool files
+differing in *syntax and policy*, never in instructions.
 
 ## Definition of done for a new skill or agent
 
-1. `skills/<id>/SKILL.md` (or `agents/<tool>/<name>.md`) exists, with a
-   `description` that says **what it does and when to use it** — that sentence is
-   the entire triggering mechanism, so make it specific and slightly pushy.
+1. `skills/<id>/SKILL.md` (or `agents/<name>/agent.md` plus its two frontmatter
+   overlays) exists, with a `description` that says **what it does and when to use
+   it** — that sentence is the entire triggering mechanism, so make it specific and
+   slightly pushy. Render the agent files and lint them.
 2. `docs/skills/<id>.md` (or `docs/agents/<name>.md`) exists and covers: what it
    is, when it triggers, how to invoke it, inputs, outputs, files, limitations.
 3. The agent and skill lists in `README.md` link to that doc page.

@@ -51,6 +51,17 @@ do_install() {
     n_skills=$((n_skills + 1))
   done
 
+  # Agent files are generated from agents/<name>/agent.md plus the two frontmatter
+  # overlays. Render first, so a checkout that predates the last edit still installs
+  # what the source says rather than a stale copy.
+  if [ -f "$REPO/scripts/render_agents.py" ]; then
+    if command -v python3 >/dev/null 2>&1; then
+      python3 "$REPO/scripts/render_agents.py" --quiet
+    else
+      warn "python3 not found; installing the committed agent files as they are"
+    fi
+  fi
+
   # OpenCode does not read ~/.claude/agents, so agent files are linked twice.
   for f in "$REPO"/agents/opencode/*.md; do
     [ -e "$f" ] || continue

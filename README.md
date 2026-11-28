@@ -11,7 +11,7 @@ carry the persona and the permissions.
 - **[`web-researcher`](docs/agents/web-researcher.md)** — subagent
   Researches exactly one sub-question on the web and returns digested, cited notes. Launched by `researcher` to keep the main context clean and run questions in parallel.
 - **[`agent-builder`](docs/agents/agent-builder.md)** — primary
-  Turns "I want an agent that does X" into a validated addition to this collection: picks the mechanism, interviews you, researches the domain, writes both tool variants, documents it, lints it, and proposes the trigger test.
+  Turns "I want an agent that does X" into a validated addition to this collection: picks the mechanism, interviews you, researches the domain, writes one shared body with per-tool frontmatter, documents it, lints it, and proposes the trigger test.
 
 ## Skills
 

@@ -1,8 +1,16 @@
 <!--
-Agent template. Create BOTH files with the same body and intent:
-  agents/opencode/<name>.md   (first block below)
-  agents/claude/<name>.md     (second block below)
-Keep the bodies close enough that `diff` between them is readable.
+Agent template. One body, two frontmatters:
+
+  agents/<name>/agent.md        the shared description and the instructions
+  agents/<name>/opencode.yaml   OpenCode keys: mode, permissions, steps
+  agents/<name>/claude.yaml     Claude keys: tools, model, color, maxTurns
+
+Then render the two files each harness reads:
+
+  python3 scripts/render_agents.py
+
+Never edit agents/opencode/<name>.md or agents/claude/<name>.md — they are generated,
+and lint_collection.py fails when they differ from the source.
 
 Rules that make an agent safe and useful:
   - Write the five contract fields: role, objective, read scope, write scope, handoff.
@@ -10,18 +18,15 @@ Rules that make an agent safe and useful:
   - Cap the budget: `steps` (OpenCode) or `maxTurns` (Claude Code).
   - Long output goes to a file; the reply is a pointer plus a short summary.
   - "Stop and ask" needs a trigger. An agent that cannot ask will guess.
+  - Say nothing tool-specific in the body. Both harnesses run it, so write
+    "the harness removes the question tool", not "Claude Code removes it".
 -->
 
-## ---------- agents/opencode/<name>.md ----------
+## ---------- agents/<name>/agent.md ----------
 
 ---
 description: <What it does. Then: when to use it, in the user's words.>
-mode: all
-# steps: 15          # turn cap; lower it for narrow subagents
 ---
-
-<!-- mode: primary (interview, selected by the user) | subagent (delegated, cannot
-     interview) | all (both). Choose `all` if another agent may ever spawn it. -->
 
 # <Title>
 
@@ -57,7 +62,15 @@ Never guess <...>; return what you need instead.
 
 - <...>
 
-<!-- Tighten defaults only where the contract requires it. Last matching rule wins:
+## ---------- agents/<name>/opencode.yaml ----------
+
+mode: all
+# steps: 15          # turn cap; lower it for narrow subagents
+
+<!-- mode: primary (interview, selected by the user) | subagent (delegated, cannot
+     interview) | all (both). Choose `all` if another agent may ever spawn it.
+
+     Tighten defaults only where the contract requires it. Last matching rule wins:
      broad rules first, exceptions after.
 
 permissions:
@@ -70,22 +83,15 @@ permissions:
   - { action: shell, resource: "*", effect: deny }
 -->
 
-## ---------- agents/claude/<name>.md ----------
+## ---------- agents/<name>/claude.yaml ----------
 
----
-name: <name>
-description: <Same intent as above, phrased for Claude Code's agent picker.>
 tools: Read, Grep, Glob
 model: inherit
 maxTurns: 15
 color: cyan
----
 
 <!-- Omit `tools:` to inherit everything (right for a primary agent).
      Restrict it for subagents: a reviewer that cannot write cannot "fix" what it reviews.
      `model:` accepts an alias (sonnet, opus, haiku) or `inherit`.
-     Subagents cannot ask the user questions — plan for that in `## Start`. -->
-
-# <Title>
-
-<Same body as the OpenCode variant, adapted in wording only.>
+     Subagents cannot ask the user questions — plan for that in `## Start`.
+     `name:` is not listed: the renderer writes it from the directory name. -->

@@ -1,0 +1,4 @@
+mode: primary
+permissions:
+  - { action: subagent, resource: "*", effect: deny }
+  - { action: subagent, resource: "researcher", effect: allow }

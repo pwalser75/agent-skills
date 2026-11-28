@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -101,7 +102,10 @@ def check_path_refs(skill_dir: Path, text: str, rep: Report, root: Path) -> None
     for match in set(PATH_REF_RE.findall(text)):
         if "*" in match:
             continue
-        if not (skill_dir / match).exists():
+        # Repository-level tools (scripts/render_agents.py) are legitimate targets for a
+        # maintainer-facing skill, so a path counts as resolved if it exists either
+        # inside the skill or from the repository root.
+        if not (skill_dir / match).exists() and not (root / match).exists():
             rep.error(rel(skill_dir / "SKILL.md", root),
                       f"references missing file: {match}")
 
@@ -219,6 +223,25 @@ def check_skills(root: Path, rep: Report, readme: str) -> None:
         check_docs(root / "docs" / "skills" / f"{ident}.md", rep, root, readme, "skill", ident)
 
 
+def check_agent_rendering(root: Path, rep: Report) -> None:
+    """Every agents/<tool>/<name>.md must be the rendered output of agents/<name>/.
+
+    The per-tool files are generated, so editing one by hand is how the two copies
+    drift apart again. The renderer owns that check; this just surfaces its verdict.
+    """
+    script = root / "scripts" / "render_agents.py"
+    if not script.exists():
+        rep.warn(rel(script, root), "missing; agents are not rendered from source")
+        return
+    proc = subprocess.run([sys.executable, str(script), "--check"],
+                          capture_output=True, text=True, cwd=root)
+    if proc.returncode == 0:
+        return
+    lines = [line for line in (proc.stdout + proc.stderr).splitlines() if line.strip()]
+    for line in lines or ["render_agents.py --check failed"]:
+        rep.error("agents/", line.removeprefix("error: ").strip())
+
+
 def check_agents(root: Path, rep: Report, readme: str) -> None:
     seen_docs: set[str] = set()
     for tool, allowed in (("opencode", OPENCODE_KEYS), ("claude", CLAUDE_KEYS)):
@@ -317,6 +340,7 @@ def main() -> int:
         rep.warn("CLAUDE.md", "not a symlink to AGENTS.md; content will drift")
 
     check_skills(root, rep, readme)
+    check_agent_rendering(root, rep)
     check_agents(root, rep, readme)
     check_plugin(root, rep)
 
