@@ -42,9 +42,9 @@ A short answer first (two or three sentences), then the evidence.
 <direct answer to the sub-question, with confidence: high / medium / low>
 
 ## Evidence
-| Claim | Source | Published | Grade | Confidence |
-| --- | --- | --- | --- | --- |
-| ... | <url> | 2026-03 | primary | high |
+| Claim | Source | Locator | Published | Grade | Confidence |
+| --- | --- | --- | --- | --- | --- |
+| ... | <url> | <§ or heading or p.> | 2026-03 | primary | high |
 
 ## Conflicts and gaps
 <where sources disagree, what you could not find, what would settle it>
@@ -53,9 +53,10 @@ A short answer first (two or three sentences), then the evidence.
 <queries that worked, queries that did not; dead ends worth not repeating>
 ```
 
-Rules for the table: one row per distinct claim, not per source. If a claim is
-your own inference across sources, mark the source as `inference` and do not give
-it a grade.
+Rules for the table: one row per distinct claim, not per source. Include the locator —
+section, heading, paragraph or page — so the parent can file the note without reopening
+the source. If a claim is your own inference across sources, mark the source as
+`inference` and do not give it a grade.
 
 ## Boundaries
 

@@ -11,7 +11,8 @@ frontmatter, a docs page, a README row, a version bump and a clean linter run.
 It is an orchestrator, not a generator. It does not invent the domain knowledge a
 specialist needs; it sends `researcher` to gather it, then distils the notes into
 `references/`. That is the difference between a skill backed by citations and a skill
-that confidently restates the model's priors.
+that confidently restates the model's priors. Every build gets that pass, however
+familiar the domain feels — the priors are usually what the research corrects.
 
 It also refuses more often than it used to. If nothing fails today, or the request is
 really a rule that must always hold, it says so and proposes a memory file, a command,
@@ -44,7 +45,9 @@ It will run this loop, and tell you which step it is on:
 3. **Search** — check the collection for an existing skill worth extending instead.
 4. **Decide the mechanism** — skill, agent, both, command, hook or script, with one
    sentence of reasoning before any file is written.
-5. **Research** — write a brief, spawn `researcher`, distil notes into `references/`.
+5. **Research** — always. Write a topic intake index, spawn `researcher` with questions
+   about why, best practices, patterns and antipatterns, then distil the knowledge base
+   into `references/` as an expert brief.
 6. **Write** — `SKILL.md`, references, scripts, for an agent the shared body plus the
    two frontmatter overlays and the render, docs, README row, version and changelog
    reason.
@@ -96,8 +99,12 @@ README.md                        (one new table row)
   and it is instructed to say "not run" rather than imply otherwise.
 - **The twenty-query trigger eval is proposed, not executed.** For a public release you
   still have to collect the positives, near-misses and explicit invocations.
-- **Research costs time.** For a domain with no public literature, expect a long intake
-  and a short reference section — that is a signal, not a failure.
+- **Research costs time, and it is not optional.** Depth scales with the domain — one
+  scoped question for a single-step skill, several aspects for a broad one — but the
+  pass always runs. For a domain with no public literature, expect a short reference
+  section and a long assumptions list; that is a signal, not a failure.
+- **It cannot make a domain expert by itself.** The researcher supplies the evidence;
+  you still have to judge whether the distilled reference is good.
 - **It will refuse to proceed** if the repository has no `AGENTS.md`/`README.md`, if the
   request duplicates an existing skill, or if the problem is a rule that belongs in a
   hook rather than a prompt. All three refusals are deliberate.

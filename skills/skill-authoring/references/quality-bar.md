@@ -17,6 +17,24 @@ A skill passes when all three are true.
 
 If any answer is no, the gap tells you which section to rewrite.
 
+## The expertise layer
+
+A skill that repeats what the model already knows spends context without adding
+judgement. The references are where expertise lives, and expertise has a shape:
+
+- **Why the rule exists** — so it can be applied to the case the skill did not
+  anticipate. A rule with no reason cannot be reasoned about.
+- **Canonical patterns** — the two or three shapes practitioners reuse, and the
+  condition that selects between them.
+- **Antipatterns** — symptom, cause, fix. Recognising the bad shape early is most of
+  what separates an expert from a well-read beginner.
+- **Contested cases** — where good practitioners disagree, and what evidence resolves it.
+- **Limits** — version, jurisdiction, scale, and the point at which the advice stops
+  applying.
+
+If a reference could have been written without opening a source, it was not researched.
+Keep it, mark it as an assumption, and say so — do not dress it as domain knowledge.
+
 ## Triggering
 
 | Symptom | Cause | Fix |

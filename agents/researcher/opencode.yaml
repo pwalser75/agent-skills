@@ -1,1 +1,11 @@
 mode: all
+permissions:
+  - action: subagent
+    resource: "*"
+    effect: deny
+  - action: subagent
+    resource: "web-researcher"
+    effect: allow
+  - action: subagent
+    resource: "research-reviewer"
+    effect: allow

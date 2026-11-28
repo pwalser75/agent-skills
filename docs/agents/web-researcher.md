@@ -50,8 +50,8 @@ A response, not files:
 <2-3 sentences, confidence: high|medium|low>
 
 ## Evidence
-| Claim | Source | Published | Grade | Confidence |
-| ...   | <url>  | YYYY-MM   | primary | high     |
+| Claim | Source | Locator | Published | Grade | Confidence |
+| ...   | <url>  | <§>     | YYYY-MM   | primary | high     |
 
 ## Conflicts and gaps
 ## Search log

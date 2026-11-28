@@ -1,0 +1,4 @@
+tools: Read, Grep, Glob
+model: inherit
+maxTurns: 12
+color: magenta

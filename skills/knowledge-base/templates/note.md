@@ -9,6 +9,7 @@ accessed: YYYY-MM-DD
 version: "<if versioned>"
 grade: A
 confidence: high
+raw_file: <raw/<file> or omit>
 tags: []
 ---
 
@@ -33,6 +34,10 @@ name the other notes it rests on. Delete the section if you have none.>
 ## Conflicts
 
 <Where this disagrees with another note, and which you find more credible and why.>
+
+## Update
+
+- YYYY-MM-DD — <what changed in the source or in the reading.>
 
 ## Retired
 

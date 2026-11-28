@@ -1,0 +1,156 @@
+---
+name: Research Outputs
+description: Turn a finished research knowledge base into a beginner guide, professional guide, slide deck, or cheat sheet — PDF preferred — and have each artifact independently reviewed in a fresh context. Use when the user asks to assemble research into a document, guide, handout, cheat sheet, slides or a deck, or to make a knowledge base readable or presentable.
+---
+
+# Research outputs
+
+A knowledge base answers the research question. An output makes that answer work for a
+particular reader in a particular situation. They are different artefacts: pasting
+`knowledge-base/index.md` into a renderer does not make a guide.
+
+## Preconditions
+
+Read the topic's root `index.md` and `knowledge-base/index.md` first. If the KB is
+`partial` or `contested`, say so and write the output around the uncertainty — never
+smooth it into false confidence. If there are no source notes, stop: this is a writing
+task, not a research task.
+
+Derive every claim from the KB and its notes. If the output needs a fact the KB does not
+hold, either research it properly and file the note, or leave it out with a stated gap.
+Do not invent to fill a page. Shape the artifact around the reader's questions, not
+around the order of the source notes; the notes are evidence, not an outline.
+
+## Contract
+
+- **Write:** `research/<topic>/output/` only.
+- **Keep the Markdown.** The rendered file is disposable; the Markdown is the editable
+  source. Re-render after edits; never hand-patch a PDF.
+- **Write a sidecar source map** at `output/<artifact>.sources.md` from
+  `templates/sources.md`: the audience, the artifact paths, and the source-note IDs the
+  artifact uses. It is not rendered, and it is the reviewer's map from a claim back to its
+  evidence.
+- **Name by type, not date:** `beginner-guide`, `professional-guide`, `slides`,
+  `cheat-sheet`. The date belongs on the title page.
+- **One artifact per request.** Ask which one the reader needs. Producing all four
+  because you can is how they all become mediocre.
+- **PDF is the default for guides and cheat sheets.** For slides, use `.pptx` when speaker
+  notes or editing matter, and `.pdf` for a handout or when PDF was requested. Do not
+  produce both unless asked.
+
+## Pick the artifact
+
+| Request | Artifact | Shape |
+| --- | --- | --- |
+| "Explain this to a newcomer" | Beginner guide | 8–20 pages: terms, mental model, one worked example, checklist |
+| "Give me the professional view" | Professional guide | 10–30 pages: decision rules, comparisons, trade-offs, failure modes, citations |
+| "Present this to a meeting" | Slides | 10–20 slides: one claim per slide, speaker notes, source and date on the slide |
+| "One page I can keep next to me" | Cheat sheet | 1–2 pages: dense reference, tables, thresholds, commands, decision rules |
+
+### Beginner guide
+
+Assume no background, but do not condescend. Open with who it is for and what they will
+be able to do. Define each term the first time it appears, using the field's own
+vocabulary. Give one fully worked example with real values. Put a short "what to check
+before you start" list near the front and a one-page recap at the end. Move caveats into
+a "common mistakes" section instead of interrupting every paragraph.
+
+Use `pdf-builder`. Number sections when the guide exceeds six pages.
+
+### Professional guide
+
+Assume the reader knows the vocabulary and wants the decision. Lead with the answer.
+Then cover the options, the criteria that separate them, the trade-offs, and the failure
+modes. Use comparison tables, but keep them narrow enough to read. Quote numbers with
+their unit, base, year and definition. Cite the source note or the primary source inline
+in a compact form, and put the full reference list at the end. Say which parts are
+contested and which are settled by a single source.
+
+Use `pdf-builder`.
+
+### Slides
+
+A deck is an argument at speaking speed: one claim per slide, the evidence in the notes.
+Title slides with the claim, not the topic. Six bullets maximum, twelve words maximum.
+Put the number's source and date on the slide, not only in the speaker notes. Open with
+the conclusion; executives leave after slide three.
+
+Use `presentation-builder`. Show the slide titles as a list first — that is the story.
+Default to `.pptx` when the deck will be presented with speaker notes; use `.pdf` for a
+handout or when PDF was requested. Ask if it is unclear.
+
+### Cheat sheet
+
+One or two pages, built for the wall or the second monitor. No narrative. Use tables,
+short commands, thresholds, decision rules and the three URLs worth keeping. Group by
+task, not by source. Keep the type small but legible (9–10 pt), and do not shrink below
+that to fit more in — cut instead. Every entry must be usable without the guide.
+
+Use `pdf-builder`; a single page is a success, not a failure. The
+`--font-size 9 --margin 15` options suit a dense one-pager.
+
+## Render
+
+Load `pdf-builder` or `presentation-builder` and follow its quickstart. The only changes
+are the paths: the Markdown input is `output/<artifact>.md`, and `-o` points at
+`output/<artifact>.pdf`. For slides, use the presentation renderer the same way. Run the
+renderer from the builder skill's directory so its bundled script resolves. Image paths
+are relative to the Markdown file, so a shared figure lives in
+`knowledge-base/assets/` and is referenced as `../knowledge-base/assets/<name>.png`.
+
+For a human in the loop, show the outline (headings only) or the slide titles and get
+agreement before rendering. Restructuring an outline is free; restructuring a PDF is not.
+
+Before you call the render done, open it and check the first page, the widest table, any
+figure, and the page count. A renderer warning about clipped text is a blocker, not a
+note.
+
+## Review before delivery
+
+Every artifact gets an independent review, in a fresh context, before you show it to the
+user. The writer's context is the worst place to catch the writer's assumptions.
+
+1. Spawn `research-reviewer`, one per artifact, in parallel when there are several.
+2. Give it **paths**, not a summary of your intent:
+   - the rendered artifact and its Markdown source;
+   - the sidecar source map `output/<artifact>.sources.md`;
+   - the topic root `index.md` and `knowledge-base/index.md`;
+   - the source notes that support the artifact, when that list is short.
+3. Apply the findings to the Markdown, then re-render. Do not edit the PDF.
+4. Write the reviewer's report to `output/<artifact>.review.md` with the date and the
+   verdict. That file is the audit trail; keep it.
+5. Add a row to the root index's **Deliverables** table with the artifact, its path, and
+   the review.
+6. A `blocker` finding gets a second fresh review after the fix. Minor findings do not.
+
+Do not ask the reviewer to fix, research, or rewrite. Its job is to find what is
+unsupported, missing, or misleading. If it returns `BLOCKED`, supply the missing path and
+run it again.
+
+If the harness cannot spawn a nested reviewer (some subagent contexts), do not silently
+skip the review. Return `Review: NOT RUN — reviewer unavailable` and tell the parent to
+run `research-reviewer`. An unreviewed artifact can still be handed over if the user
+accepts it, but it must be labelled as unreviewed.
+
+## Output contract
+
+Report:
+
+```
+## Output complete
+Artifact: research/<topic>/output/<artifact>.pdf | .pptx
+Source: research/<topic>/output/<artifact>.md
+Source map: research/<topic>/output/<artifact>.sources.md
+Length: <n> pages | <n> slides
+Review: PASS | PASS AFTER FIXES | NOT RUN — output/<artifact>.review.md
+Open gaps: <what the artifact deliberately does not claim>
+```
+
+## Ground rules
+
+- Never publish a claim the KB does not support. A citation in the guide must trace to a
+  source note.
+- Never hide a `contested` status to make the document read better.
+- Never hand-edit the rendered file. Re-render from Markdown.
+- Never claim an artifact was reviewed unless `output/<artifact>.review.md` exists.
+- Do not produce a deck from a KB that would not support a one-page brief.

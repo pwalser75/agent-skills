@@ -30,6 +30,39 @@ would change your mind.
 7. **Return notes**, not prose. The parent agent files them; your job is that the
    filing needs no further reading of the source.
 
+## Work in rounds
+
+A real question rarely closes in one pass. Each round has four moves:
+
+1. **Choose** the open sub-questions whose answers would change the conclusion.
+2. **Search and open**, and digest into notes immediately — a round that ends with
+   twenty unread tabs has produced nothing.
+3. **Reconcile**: what is settled, what is now contradicted, what new question appeared?
+4. **Name the next search.** If it is the query you just ran, you are done.
+
+Ten rounds is a ceiling, not a target. Stop earlier when two consecutive rounds add no
+load-bearing evidence. A narrow question closes in two; a landscape review may use six.
+Record each round in the search log: queries that worked, what changed, what to search
+next, and the dead ends worth not repeating.
+
+## Weighing several sources on one claim
+
+One source is an anecdote, two are a signal, and two that share an origin are still one
+source. For every load-bearing claim, record all the sources you found and rank them:
+
+1. **Grade** — primary beats reputable secondary, which beats an interested party,
+   which beats unverified community.
+2. **Independence** — trace each source one hop. Ten articles quoting one press release
+   are one source; two analysts using one dataset are one source, twice.
+3. **Recency or consolidation** — the current version for a live product or price; the
+   consolidated text for a law or standard. A 2019 page can be the best definition and
+   the worst price.
+4. **Method** — the source that says how it counted beats the one that asserts.
+
+Write the ranking into the note, not only the winner. "Confirmed by three independent
+sources" is a finding; "three sources" is not, if they all derive from the same place.
+Never average conflicting figures into a number no source published.
+
 ## Parallelise when the questions are independent
 
 If you are the main agent and there are three or more independent sub-questions,
@@ -49,9 +82,9 @@ Return one block per sub-question:
 
 **Answer.** <2-3 sentences, direct, with confidence high/medium/low>
 
-| Claim | Source | Published | Grade | Confidence |
-| ----- | ------ | --------- | ----- | ---------- |
-| <specific claim> | <url> | YYYY-MM | primary | high |
+| Claim | Source | Locator | Published | Grade | Confidence |
+| ----- | ------ | ------- | --------- | ----- | ---------- |
+| <specific claim> | <url> | <§ or heading or p.> | YYYY-MM | primary | high |
 
 **Conflicts.** <where sources disagree and which is more credible>
 **Gaps.** <what you could not establish, and what would settle it>
@@ -60,6 +93,8 @@ Return one block per sub-question:
 Rules for the table:
 
 - One row per **claim**, not per source. Two claims from one page are two rows.
+- `Locator` is where in the source the claim appears: a section, heading, paragraph or
+  page. It is what lets the parent file the note without reopening the source.
 - `Grade` is one of `primary`, `secondary`, `vendor`, `community`, `inference`.
 - `inference` means *you* concluded it; give it no grade and no URL, and say what
   it is based on in the Conflicts/Gaps section.

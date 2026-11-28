@@ -56,8 +56,8 @@ is cheap and the rework is not.
    directory, network calls, publishing.
 7. **Determinism** — which parts are calculation, conversion or validation? Those
    belong in `scripts/`.
-8. **Domain knowledge** — what must it know that a general model does not? That is the
-   research hand-off.
+8. **Domain knowledge** — what must it know that a general model does not? That becomes
+   the question set for the research pass, which every build gets.
 
 If they arrive with a spec, verify it against these eight and skip what is answered.
 
@@ -69,24 +69,45 @@ the model and it picks unpredictably. Only a genuinely different trigger justifi
 new skill. "Deploy to AWS" and "Deploy to GCP" can be one skill with two references;
 "review a diff" and "write a release note" cannot.
 
-## Step 3 — Research hand-off
+## Step 3 — Research hand-off (always)
 
-If answer 8 is non-empty, delegate to the `researcher` agent. It cannot interview, so
-hand it a brief file, not a conversation:
+Every skill or agent gets a `researcher` pass, even when the domain feels obvious. You
+cannot tell from the inside which of your general-model beliefs are wrong for this
+domain, so the pass exists to correct the priors, not to confirm them. It cannot
+interview, so hand it a topic directory with an intake index, not a conversation:
 
 ```
-Spawn researcher. The brief is authoritative; do not interview.
+Spawn researcher. The topic index is authoritative; do not interview.
 
-Specialist: <one sentence on the job the skill does>
-Questions the skill must be able to answer correctly:
+Topic: <id>
+Intake: research/<id>/index.md
+Questions the specialist must answer correctly:
   1. ...
 Boundary: <domain, version, jurisdiction, audience>
 Depth: reference-grade — enough to write skills/<id>/references/*.md
-Return: knowledge-base note format, every claim cited and graded
+Return: the researcher completion block and the knowledge-base index path
 ```
 
-Distil the notes into `references/`: a decisions-and-facts document, not a reading
-list. Keep the citations. **Anything factual that did not come from a note is an
+Ask for expertise, not facts. Every question set covers what an expert knows and a
+general model merely repeats:
+
+- **What the work is and why** — the goal, the decision it serves, what "good" means.
+- **Best practices, with conditions** — when each applies, its cost, what breaks without
+  it. An unconditional rule is usually a slogan.
+- **Canonical patterns** — the two or three shapes practitioners reuse, and when each wins.
+- **Antipatterns and failure modes** — symptom, cause, fix. Recognising the bad shape
+  early is most of the expertise.
+- **Contested cases** — where practitioners disagree, and what would settle it.
+- **Scope** — version, jurisdiction, and what changed recently.
+
+Scale the depth, never the existence of the pass: one scoped question for a single-step
+skill, several aspects for a broad domain. Where the domain has no public literature,
+run it anyway and record the thin evidence — that is how you learn which part is your
+assumption.
+
+Distil the knowledge base into `references/`: a decisions-and-facts document, not a
+reading list, and not a summary of common knowledge. Keep the reasons, the patterns, the
+antipatterns and the citations. **Anything factual that did not come from a note is an
 assumption** — list it in the skill's limitations and in the response to the user.
 Never let it pass as research.
 
@@ -135,6 +156,10 @@ Three patterns earn their keep:
   silent partial success is the worst outcome a reusable tool can have.
 - **One level deep.** Link every reference directly from `SKILL.md`. Deep chains cause
   partial reads. Put a table of contents at the top of files over ~100 lines.
+- **Expertise, not encyclopaedia.** A reference carries the reason behind each rule, the
+  canonical patterns with the condition that selects them, and the antipatterns with
+  their symptom and fix. A file that lists facts or links, with no judgement, is a
+  reading list and will not make the skill an expert.
 - **Portable paths.** Forward slashes, one term per concept, no time-sensitive
   instructions in the main flow.
 
@@ -166,7 +191,7 @@ the body. Fix it before editing anything else.
 | File | Content |
 | --- | --- |
 | `skills/<id>/SKILL.md` | Procedure. Under 500 lines. Points at references. |
-| `skills/<id>/references/*.md` | Depth: rubrics, specs, domain facts, per-variant guidance |
+| `skills/<id>/references/*.md` | The expertise layer: reasons, patterns, antipatterns, contested cases, limits, citations |
 | `skills/<id>/scripts/*` | Anything deterministic, plus `requirements.txt` |
 | `skills/<id>/templates/*` | Files the skill copies and fills in |
 | `agents/<name>/agent.md` | Agent source: shared description and body |
@@ -309,6 +334,8 @@ the box.
 - [ ] Description names the trigger situations in the user's words, third person, with
       a near-miss boundary where needed
 - [ ] Body is procedure; facts live in `references/`; body is under 500 lines
+- [ ] References carry the expertise layer: reason, patterns, antipatterns, contested
+      cases, limits — not a list of facts or links
 - [ ] Workflow has numbered steps with checkable outcomes, and a failure path
 - [ ] Deterministic parts are scripts that exit non-zero
 - [ ] Every referenced path exists; references are one level deep

@@ -5,9 +5,15 @@
 ## What it is
 
 The specification for adding to this collection: choosing the mechanism, intake, the
-research hand-off, the file layout, the frontmatter differences between tools, how to
-write a description that actually triggers, how to evaluate the result, the docs
+mandatory research hand-off, the file layout, the frontmatter differences between tools,
+how to write a description that actually triggers, how to evaluate the result, the docs
 requirements, and the linter that proves it is structurally complete.
+
+It treats domain expertise as a deliverable, not a tone. Every skill gets a `researcher`
+pass — the model cannot tell from the inside which of its beliefs are wrong for the
+domain — and the references must carry what an expert has: the reason behind each rule,
+the canonical patterns and the conditions that select them, the antipatterns with
+symptom and fix, the contested cases, and the limits.
 
 It is the knowledge that makes `agent-builder` thin. The agent decides *what* to
 build; this skill defines *what good looks like*, and the four references carry the

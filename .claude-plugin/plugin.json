@@ -1,12 +1,12 @@
 {
   "name": "agent-skills",
-  "version": "0.5.0",
-  "description": "A research agent and its tooling: cited web research, durable knowledge bases, PDF guides and PowerPoint decks.",
+  "version": "0.7.0",
+  "description": "A research agent and its tooling: scoped cited web research, durable knowledge bases, PDF guides, cheat sheets and PowerPoint decks.",
   "author": {
     "name": "Patrick Walser"
   },
   "homepage": "https://github.com/pwalser75/agent-skills",
   "repository": "https://github.com/pwalser75/agent-skills",
   "license": "MIT",
-  "keywords": ["research", "knowledge-base", "pdf", "powerpoint", "agent-skills"]
+  "keywords": ["research", "knowledge-base", "pdf", "powerpoint", "cheat-sheet", "agent-skills"]
 }

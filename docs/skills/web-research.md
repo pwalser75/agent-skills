@@ -52,15 +52,26 @@ Notes, not prose:
 ## <sub-question>
 **Answer.** ... (confidence: high|medium|low)
 
-| Claim | Source | Published | Grade | Confidence |
-| ----- | ------ | --------- | ----- | ---------- |
+| Claim | Source | Locator | Published | Grade | Confidence |
+| ----- | ------ | ------- | --------- | ----- | ---------- |
 
 **Conflicts.** ...
 **Gaps.** ...
 ```
 
-Plus a search log — the queries that worked and the dead ends — which is the cheapest
-possible gift to the next session.
+Plus a search log per round — the queries that worked, what changed, and the dead ends —
+which is the cheapest possible gift to the next session.
+
+## Rounds and weighting
+
+Research is iterative, not one search deep. A round is: choose the open questions, search
+and open, digest into notes, then name what the next round must settle. Ten rounds is a
+ceiling; two consecutive rounds with no load-bearing change are a stop signal.
+
+When several sources cover one claim, the note records all of them and ranks by grade
+first, then independence, then recency or consolidation, then method. Ten articles
+quoting one press release are one source. Never average conflicting figures into a number
+no source published.
 
 ## Files
 

@@ -108,6 +108,7 @@ decks fall back to Helvetica and say so. See `skills/pdf-builder/assets/fonts/RE
 ├── .claude-plugin/            # plugin + marketplace manifests
 ├── agents/
 │   ├── researcher/            # agent.md + opencode.yaml + claude.yaml
+│   ├── research-reviewer/
 │   ├── web-researcher/
 │   ├── agent-builder/
 │   ├── opencode/              # rendered, do not edit
@@ -115,6 +116,7 @@ decks fall back to Helvetica and say so. See `skills/pdf-builder/assets/fonts/RE
 ├── skills/
 │   ├── web-research/
 │   ├── knowledge-base/
+│   ├── research-outputs/
 │   ├── pdf-builder/
 │   ├── presentation-builder/
 │   └── skill-authoring/
