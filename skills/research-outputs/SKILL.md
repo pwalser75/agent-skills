@@ -42,10 +42,10 @@ around the order of the source notes; the notes are evidence, not an outline.
 
 | Request | Artifact | Shape |
 | --- | --- | --- |
-| "Explain this to a newcomer" | Beginner guide | 8–20 pages: terms, mental model, one worked example, checklist |
-| "Give me the professional view" | Professional guide | 10–30 pages: decision rules, comparisons, trade-offs, failure modes, citations |
+| "Explain this to a newcomer" | Beginner guide | 8–20 pages, 3,000–6,000 words: terms, mental model, one worked example, checklist |
+| "Give me the professional view" | Professional guide | 10–30 pages, 5,000–9,000 words: decision rules, comparisons, trade-offs, failure modes, citations |
 | "Present this to a meeting" | Slides | 10–20 slides: one claim per slide, speaker notes, source and date on the slide |
-| "One page I can keep next to me" | Cheat sheet | 1–2 pages: dense reference, tables, thresholds, commands, decision rules |
+| "One page I can keep next to me" | Cheat sheet | 1–2 pages, 600–900 words: dense reference, tables, thresholds, commands, decision rules |
 
 ### Beginner guide
 
@@ -89,6 +89,21 @@ that to fit more in — cut instead. Every entry must be usable without the guid
 Use `pdf-builder`; a single page is a success, not a failure. The
 `--font-size 9 --margin 15` options suit a dense one-pager.
 
+## Length budgets
+
+Count words before rendering. If the draft is over, cut sections; do not shrink the type
+below 9 pt or remove the source map.
+
+| Artifact | Words | Pages / slides | If over |
+| --- | ---: | ---: | --- |
+| Beginner guide | 3,000–6,000 | 8–20 | Cut background and history, keep the worked example |
+| Professional guide | 5,000–9,000 | 10–30 | Move detail into a table or an appendix |
+| Slides | — | 10–20 | Split a slide or cut a supporting claim |
+| Cheat sheet | 600–900 | 1–2 | Drop the full recipe, regional list or narrative aside |
+
+A cheat sheet is a reference card, not a mini-guide. If it needs a third page, the
+selection is wrong, not the font.
+
 ## Render
 
 Load `pdf-builder` or `presentation-builder` and follow its quickstart. The only changes
@@ -115,10 +130,11 @@ user. The writer's context is the worst place to catch the writer's assumptions.
    - the rendered artifact and its Markdown source;
    - the sidecar source map `output/<artifact>.sources.md`;
    - the topic root `index.md` and `knowledge-base/index.md`;
-   - the source notes that support the artifact, when that list is short.
+   - at most 8 source notes, chosen from the source map.
 3. Apply the findings to the Markdown, then re-render. Do not edit the PDF.
-4. Write the reviewer's report to `output/<artifact>.review.md` with the date and the
-   verdict. That file is the audit trail; keep it.
+4. Write the reviewer's report to `output/<artifact>.review.md` from
+   `templates/review.md`, with the date and the verdict. That file is the audit trail;
+   keep it.
 5. Add a row to the root index's **Deliverables** table with the artifact, its path, and
    the review.
 6. A `blocker` finding gets a second fresh review after the fix. Minor findings do not.
@@ -127,10 +143,26 @@ Do not ask the reviewer to fix, research, or rewrite. Its job is to find what is
 unsupported, missing, or misleading. If it returns `BLOCKED`, supply the missing path and
 run it again.
 
-If the harness cannot spawn a nested reviewer (some subagent contexts), do not silently
-skip the review. Return `Review: NOT RUN — reviewer unavailable` and tell the parent to
-run `research-reviewer`. An unreviewed artifact can still be handed over if the user
-accepts it, but it must be labelled as unreviewed.
+If the reviewer cannot run — provider limit, missing tool, nested-subagent restriction —
+write `output/<artifact>.review.md` with:
+
+```
+## Verdict
+NOT RUN — <the reason>
+```
+
+Then return `Review: NOT RUN — output/<artifact>.review.md`. An unreviewed artifact can
+still be handed over if the user accepts it, but it must be labelled as unreviewed.
+
+## Before you report
+
+- [ ] The Markdown is the source of truth; the PDF/PPTX was re-rendered from it.
+- [ ] The page or slide count is inside the budget above.
+- [ ] The title page has the title, audience and date.
+- [ ] `output/<artifact>.sources.md` lists the notes used and the brief coverage.
+- [ ] `output/<artifact>.review.md` exists and carries a verdict, or says `NOT RUN`.
+- [ ] The root index **Deliverables** table has a row for the artifact.
+- [ ] Every claim that matters traces to a source note.
 
 ## Output contract
 

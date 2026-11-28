@@ -47,30 +47,35 @@ will not interview (see [Running it from another agent](#running-it-from-another
 ### The loop you should expect
 
 1. **Topic.** You name the subject; if you do not, it asks for one.
-2. **Scope.** It asks, one question at a time, what exactly within the topic matters,
-   what you will do with the answer, and what the boundary is.
+2. **Scope.** It asks exactly one question per turn: what exactly within the topic
+   matters, what you will do with the answer and how deep, then the boundary. It does not
+   search or create the knowledge base until the scope is locked.
 3. **Orientation.** Three to five quick searches map the vocabulary, the sub-topics, the
    authoritative sources, and the areas that are mostly marketing. No source notes yet.
-4. **Aspect choice.** It shows you the map and asks which aspects to research in depth,
-   which to skip, and whether you have reference material — files, URLs, internal notes.
-5. **Rounds.** Up to ten rounds of search → open → digest → decide what to search next.
-   It stops early when the must-answer questions have two independent sources, or when
-   two rounds add nothing.
-6. **Knowledge base.** It writes the synthesis last, with confidence per answer and
-   explicit gaps.
+4. **Aspect choice.** It shows a 5–7 row aspect table and asks which aspects to research
+   in depth, which to skip, and whether you have reference material — files, URLs,
+   internal notes.
+5. **Rounds.** It researches within a depth budget: `quick` (1–2 rounds, ≤6 sources),
+   `standard` (3–5 rounds, ≤12 sources) or `deep` (up to 10 rounds, ≤25 sources). It stops
+   at two independent sources per question or at the budget, then writes.
+6. **Knowledge base.** It writes a provisional answer after Round 1 and rewrites it after
+   every round, so an interrupted session still has an answer. `STATUS.md` records where
+   the run stopped.
 7. **Outputs.** Only on request: beginner guide, professional guide, slides, or cheat
-   sheet, each reviewed in a fresh context.
+   sheet, each length-budgeted and reviewed in a fresh context.
 
-It writes the intake index in `research/<topic>/index.md` as soon as the topic is named,
-so an interrupted session loses at most the current round. It reads the scope back in
-five lines before the research rounds; correcting it there is far cheaper than correcting
-forty notes.
+It writes the intake index in `research/<topic>/index.md` after the first scoping answer,
+so an interrupted session keeps the conversation. It reads the scope back in five lines
+before the research rounds; correcting it there is far cheaper than correcting forty
+notes.
 
 ## What it produces
 
 ```
 research/<topic>/
 ├── index.md                  the request, scope, aspects, reference material, decisions
+├── STATUS.md                 state, round, sources, open questions, next step
+├── run.json                  rounds, sources, grades, budget, status
 ├── knowledge-base/
 │   ├── index.md              the answer, confidence, gaps, reading path
 │   ├── questions.md          must-answer, round log, dead ends
@@ -78,7 +83,7 @@ research/<topic>/
 │   ├── sources/
 │   │   ├── index.md          source register: publisher, grade, date
 │   │   ├── <source-slug>.md  one digest per source
-│   │   └── raw/              your files and snapshots, never edited
+│   │   └── raw/              your files and dated web excerpts, never edited
 │   └── assets/               images, diagrams, data files
 └── output/
     ├── <artifact>.md         editable source
@@ -88,8 +93,20 @@ research/<topic>/
 ```
 
 The root index is the conversation record, not the findings. The knowledge base is the
-answer. The source notes are the evidence. Keeping those three apart is what makes the
-result reusable.
+answer. The source notes are the evidence. `STATUS.md` is what makes the next session
+cheap.
+
+## Budget
+
+| Depth | Rounds | Sources | Subagents | Target |
+| --- | --- | --- | --- | --- |
+| `quick` | 1–2 | ≤6 | ≤1 | ~10 min |
+| `standard` | 3–5 | ≤12 | ≤2 | ~25 min |
+| `deep` | up to 10 | ≤25 | ≤4 | ~60 min |
+
+The agent reserves the last 20% of the budget for writing; at 80% it stops collecting and
+writes what it has, stating the gaps. A run that ends with no answer is a failed run,
+however many notes it collected. If no depth is given, it uses `standard`.
 
 ## Running it from another agent
 
@@ -106,7 +123,7 @@ Intake: research/<slug>/index.md
 Questions: <numbered must-answer questions>
 Boundary: <domain, version, jurisdiction, audience>
 Reference material: <paths>
-Depth: <brief | working knowledge base | reference-grade>
+Depth: <quick | standard | deep>
 Return: the researcher completion block and the knowledge-base index path
 ```
 
@@ -120,10 +137,24 @@ Coverage: <n>/<m> must-answer questions settled; <k> open
 Confidence: <high|medium|low> — <the weakest load-bearing claim>
 Open: <the one gap that matters most>
 Knowledge base: research/<topic-slug>/knowledge-base/index.md
+Rounds: <n> | Sources: <n> (A:<n> B:<n> C:<n> D:<n>) | Hosts: <n>
+Budget: <quick|standard|deep> — <n>/<cap> rounds, <n>/<cap> sources
 ```
 
 If the prompt is too thin to be answerable, it returns what is missing instead of
 guessing. It does not create deliverables in headless mode unless the prompt asks.
+
+On a provider or tool failure, it writes `STATUS.md` with `State: blocked`, leaves a
+provisional answer if one is possible, and returns:
+
+```
+## Research blocked
+Topic: <topic> — research/<topic-slug>/
+Error: <what failed>
+Exists: <KB index, source notes, aspects, outputs>
+Missing: <the next thing to do>
+Next: <the command or decision needed to continue>
+```
 
 ## Files
 
@@ -149,8 +180,15 @@ guessing. It does not create deliverables in headless mode unless the prompt ask
   answer is often "insufficient public evidence".
 - **It does not verify your internal documents.** If you point it at a stale Wiki page, it
   treats it as a primary source.
-- **Ten rounds is a ceiling, not a promise.** A broad landscape review may hit the cap
-  with questions still open; it says so rather than inventing closure.
+- **The budget is a target, not a hard token cap.** It counts rounds, sources and
+  subagents; the harness does not expose live token cost. A badly chosen `deep` run can
+  still be expensive.
+- **A provisional answer can be thin.** `Status: draft` is deliberate; it is better than a
+  pile of notes, but it is not the final synthesis.
+- **Ten rounds is the `deep` ceiling, not a promise.** A broad landscape review may hit
+  the cap with questions still open; it says so rather than inventing closure.
+- **It depends on the search tool.** If `websearch` has no backend, it falls back to
+  `webfetch` and a search-engine HTML endpoint; coverage may be narrower and it says so.
 - **Deliverables are derived, not re-researched.** If the knowledge base is thin, the PDF
   will be thin too.
 - **The reviewer checks support, not truth.** It verifies that claims trace to the
@@ -159,10 +197,10 @@ guessing. It does not create deliverables in headless mode unless the prompt ask
 
 ## Tuning it
 
-The interview, the aspect gate, the round cap, and the stop conditions are in the agent
-body; the storage contract is in `knowledge-base`, and the output rules are in
-`research-outputs`. The most useful knob is the **root index**: adding a constraint there
-changes every downstream decision and costs nothing.
+The scoping sequence, the aspect gate, the budget presets and the stop conditions are in
+the agent body; the storage contract is in `knowledge-base`, and the output rules are in
+`research-outputs`. The most useful knobs are the **depth preset** and the **root index**:
+a constraint there changes every downstream decision and costs nothing.
 
 To restrict it, add permission rules to the OpenCode file. The default allowlist permits
 only `web-researcher` and `research-reviewer`; add another agent there if you want it, or

@@ -1,9 +1,10 @@
 # <Topic>
 
-**Status:** scoping | researching | answered | partial | contested
+**Status:** scoping | researching | blocked | answered | partial | contested
 **Created:** YYYY-MM-DD
 **Updated:** YYYY-MM-DD
 **Knowledge base:** [knowledge-base/index.md](knowledge-base/index.md)
+**Budget:** quick | standard | deep
 
 ## Requested
 
@@ -24,9 +25,9 @@
 
 ## Topic map
 
-<From the orientation search: the field's vocabulary, the main sub-topics, the sources
-that will matter, and the areas that look like marketing or dead ends. Orientation only —
-no findings here.>
+| Aspect | Why it matters | Candidate questions | Source types |
+| --- | --- | --- | --- |
+| <aspect-slug> | <one line> | <1–2 questions> | <primary / secondary / data> |
 
 ## Must answer
 

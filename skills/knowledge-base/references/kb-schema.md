@@ -9,6 +9,8 @@ reason that survives being explained to someone else.
 ```
 research/<topic-slug>/
   index.md
+  STATUS.md
+  run.json
   knowledge-base/
     index.md
     questions.md
@@ -36,10 +38,11 @@ research/<topic-slug>/
 ```markdown
 # <Topic>
 
-**Status:** scoping | researching | answered | partial | contested
+**Status:** scoping | researching | blocked | answered | partial | contested
 **Created:** 2026-11-28
 **Updated:** 2026-11-28
 **Knowledge base:** [knowledge-base/index.md](knowledge-base/index.md)
+**Budget:** quick | standard | deep
 
 ## Requested
 > <the initial prompt, verbatim>
@@ -55,7 +58,8 @@ research/<topic-slug>/
 | Boundary? | <recency, jurisdiction, version, sources> |
 
 ## Topic map
-<vocabulary, sub-topics, authoritative sources, dead ends — orientation, not findings>
+| Aspect | Why it matters | Candidate questions | Source types |
+| --- | --- | --- | --- |
 
 ## Must answer
 1. <question>
@@ -87,17 +91,22 @@ line to the log.
 ```markdown
 # <Topic> — knowledge base
 
-**Status:** answered | partial | contested
+**Status:** draft | answered | partial | contested
 **As of:** 2026-11-28
 **Scope:** [../index.md](../index.md)
 **Questions:** [questions.md](questions.md)
 **Source register:** [sources/index.md](sources/index.md)
 
+## Bottom line
+
+<Three to five sentences a stranger can act on. The answer first, then the main
+uncertainty.>
+
 ## Answer
 ### 1. <Must-answer question>
-<One short paragraph.>
+<One short paragraph, complete sentences.>
 
-*Confidence: high — supported by `sources/note-a` and `sources/note-b` (independent).*
+*Confidence: high — supported by `note-a` and `note-b` (independent).*
 
 ## Confidence
 | Question | Confidence | Why | Would change if |
@@ -115,8 +124,63 @@ line to the log.
 - [Source register](sources/index.md) — every note, its publisher, grade and date.
 ```
 
-`Status: contested` is a legitimate outcome and must not be dressed up as `answered`. A
-reader who is told "contested" can act; a reader who is told a false certainty cannot.
+`Status: draft` is the normal state after Round 1: it means the answer is provisional but
+usable. `Status: contested` is a legitimate final outcome and must not be dressed up as
+`answered`. A reader who is told "contested" can act; a reader who is told a false
+certainty cannot.
+
+### Readability contract
+
+`knowledge-base/index.md` is the entry point, so it is written for a reader, not for a
+diff. Keep it to **800–1,500 words**. Use complete sentences; no slash-separated
+fragments. Put dense tables, effect-size inventories and nuance in aspect notes. Cite at
+most two notes per sentence, using note IDs. After writing it, read it as if you know
+nothing about the topic; rewrite any sentence that requires a note to parse.
+
+## `STATUS.md` — the run checkpoint
+
+```markdown
+# Status — <topic>
+
+**State:** scoping | researching | blocked | complete
+**Updated:** 2026-11-28 16:40
+**Round:** 2 of 5
+**Sources:** 8 of 12
+**Answer:** draft | partial | answered | contested
+
+## What exists
+## What is missing
+## Next step
+```
+
+Update it after every round, before the model call that could fail. A future session reads
+it first. `State: blocked` records a provider or tool failure, what exists, what is
+missing and the next action.
+
+## `run.json` — the run summary
+
+```json
+{
+  "topic": "example-topic",
+  "status": "partial",
+  "budget": "standard",
+  "rounds": 3,
+  "sources": 12,
+  "grades": {"A": 6, "B": 5, "C": 1, "D": 0},
+  "updated": "2026-11-28"
+}
+```
+
+Written at the end, and refreshed when a run is blocked. It answers "how much did this
+cost in rounds and sources?" without reading the whole KB.
+
+## Source budget and mixing
+
+Two independent sources per must-answer question, four maximum; 8–12 sources for
+`standard`. A third source is worth opening only when it contradicts, adds a number, or is
+more authoritative. At least half of the load-bearing sources should be primary or
+official. Wikipedia, forums and vendor blogs may define terms or point to sources; they
+are not the sole source for a ratio, temperature, price, safety claim or legal obligation.
 
 ## `sources/index.md` — the register
 
@@ -167,6 +231,11 @@ tags: [regulation, high-risk, credit-scoring]
 
 \* An `inference` note has no URL: it records reasoning across other notes and must
 list `derived_from: [note-id, note-id]` instead.
+
+For every cited web source, save a dated excerpt to
+`sources/raw/<slug>-YYYY-MM-DD.md` with the URL, access date and locator, and set
+`raw_file: raw/<slug>-YYYY-MM-DD.md`. User-provided files are copied in full. A changed
+page gets a new dated file; the old one is never edited.
 
 ## `knowledge-base/<aspect>.md` — one synthesis per aspect
 
@@ -243,6 +312,11 @@ but only if it is not noise.
 ## `questions.md`
 
 ```markdown
+## Budget
+- Depth: standard
+- Rounds: 0 / 5
+- Sources: 0 / 12
+
 ## Must answer
 - [x] Q1 — settled by `sources/note-a`
 - [ ] Q2 — no public source; see dead end below
@@ -268,13 +342,17 @@ successor should read after the KB index.
 
 ## Lifecycle
 
-1. Create the root `index.md` as soon as the topic is named.
-2. Add the orientation map and the agreed aspects to it.
-3. Create `knowledge-base/` with `index.md`, `questions.md` and `sources/index.md`
-   after the scope is agreed.
+1. Ask Q1, then create the root `index.md`; fill the Clarifications table as answers
+   arrive.
+2. Add the orientation aspect table and the agreed aspects to it.
+3. Create `knowledge-base/` with a **draft** `index.md`, `questions.md`,
+   `sources/index.md` and `STATUS.md` after the scope is agreed.
 4. Ingest one source note as you go, never in a batch at the end — you lose the context
-   that made the extraction meaningful. Add one row to `sources/index.md` per note.
-5. Write aspect notes once their sources exist, then `knowledge-base/index.md` last.
-6. Re-read the KB index against the root index and fix what does not answer the
-   question asked.
-7. Outputs go to `output/` on request, via the `research-outputs` skill.
+   that made the extraction meaningful. Save a dated raw excerpt, add one row to
+   `sources/index.md`, and update `STATUS.md` after every round.
+5. Rewrite the provisional `knowledge-base/index.md` after every round. Write aspect
+   notes once their sources exist, then rewrite the index last.
+6. Re-read the KB index against the root index and fix what does not answer the question
+   asked. Apply the readability contract.
+7. Write `run.json` and set `STATUS.md` to `complete` with the final answer status.
+8. Outputs go to `output/` on request, via the `research-outputs` skill.

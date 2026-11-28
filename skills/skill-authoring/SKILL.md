@@ -84,7 +84,7 @@ Intake: research/<id>/index.md
 Questions the specialist must answer correctly:
   1. ...
 Boundary: <domain, version, jurisdiction, audience>
-Depth: reference-grade — enough to write skills/<id>/references/*.md
+Depth: deep — enough to write skills/<id>/references/*.md
 Return: the researcher completion block and the knowledge-base index path
 ```
 

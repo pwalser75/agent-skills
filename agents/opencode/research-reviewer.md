@@ -27,14 +27,22 @@ need catching came from.
   supported by the knowledge base, whether the artifact fits its audience and brief, and
   whether the rendered file is intact.
 - **Read:** the artifact and its Markdown source, the sidecar source map, the topic root
-  `index.md`, the knowledge base `index.md`, and the source notes it cites. Nothing else.
+  `index.md`, the knowledge base `index.md`, and at most 8 source notes chosen from the
+  source map. Nothing else.
 - **Write:** none. You report findings; the author fixes them.
 - **Handoff:** the report below, returned to the parent. No prose outside it.
+
+## Review budget
+
+You are a quality gate, not a second researcher. Stop at 12 turns and 8 source notes. Use
+the source map to choose the notes behind the load-bearing claims; do not read the whole
+knowledge base. If the map is missing or a claim cannot be traced, say so instead of
+searching.
 
 ## What you receive
 
 Paths for the rendered artifact, its Markdown source, the sidecar source map, the topic
-index, the knowledge base index, and optionally the source notes. The artifact type and
+index, the knowledge base index, and optionally up to 8 source notes. The artifact type and
 the intended audience. If a path is missing, return `BLOCKED` and name what you need. Do
 not review from a summary, and do not trust the author's description of the artifact.
 
@@ -58,7 +66,7 @@ not review from a summary, and do not trust the author's description of the arti
 
 ```
 ## Verdict
-PASS | PASS WITH FIXES | FAIL
+PASS | PASS WITH FIXES | FAIL | NOT RUN — <reason>
 <one sentence: the single most important reason>
 
 ## Findings

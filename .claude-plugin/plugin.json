@@ -1,7 +1,7 @@
 {
   "name": "agent-skills",
-  "version": "0.7.0",
-  "description": "A research agent and its tooling: scoped cited web research, durable knowledge bases, PDF guides, cheat sheets and PowerPoint decks.",
+  "version": "0.8.0",
+  "description": "A research agent and its tooling: budgeted cited web research, durable knowledge bases with checkpoints, PDF guides, cheat sheets and PowerPoint decks.",
   "author": {
     "name": "Patrick Walser"
   },

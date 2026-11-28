@@ -57,16 +57,22 @@ Notes, not prose:
 
 **Conflicts.** ...
 **Gaps.** ...
+**Raw excerpt.** <exact passage + URL + access date + locator>
 ```
 
 Plus a search log per round — the queries that worked, what changed, and the dead ends —
 which is the cheapest possible gift to the next session.
 
-## Rounds and weighting
+## Rounds, budget and weighting
 
 Research is iterative, not one search deep. A round is: choose the open questions, search
-and open, digest into notes, then name what the next round must settle. Ten rounds is a
-ceiling; two consecutive rounds with no load-bearing change are a stop signal.
+and open, digest into notes, then name what the next round must settle. Ten rounds is the
+`deep` ceiling; two consecutive rounds with no load-bearing change are a stop signal.
+
+Two independent sources per load-bearing question, four maximum; 8–12 sources for a
+standard run. A third source is worth opening only when it contradicts, adds a number, or
+is more authoritative. If `websearch` fails its first health check, switch to `webfetch`
+plus a search-engine HTML endpoint and record the fallback.
 
 When several sources cover one claim, the note records all of them and ranks by grade
 first, then independence, then recency or consolidation, then method. Ten articles

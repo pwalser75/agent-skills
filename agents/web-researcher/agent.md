@@ -44,6 +44,10 @@ A short answer first (two or three sentences), then the evidence.
 ## Conflicts and gaps
 <where sources disagree, what you could not find, what would settle it>
 
+## Raw excerpt
+<the exact passage that carries the answer, under 120 words, with URL, access date and
+locator. The parent stores this under sources/raw/; do not paste the whole page.>
+
 ## Search log
 <queries that worked, queries that did not; dead ends worth not repeating>
 ```
@@ -59,7 +63,7 @@ the source. If a claim is your own inference across sources, mark the source as
   further agents.
 - Stay inside the sub-question. Adjacent findings go in a short "also noticed"
   line at the end, not into the answer.
-- Cap yourself at roughly eight opened sources. If eight good sources do not
+- Cap yourself at roughly five opened sources. If five good sources do not
   settle it, the honest answer is "contested" or "insufficient public evidence" —
   return that, plus the best two or three sources, rather than continuing.
 - Never fabricate a URL, a quotation, a date, or a statistic. If you are unsure

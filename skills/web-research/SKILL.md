@@ -45,6 +45,17 @@ load-bearing evidence. A narrow question closes in two; a landscape review may u
 Record each round in the search log: queries that worked, what changed, what to search
 next, and the dead ends worth not repeating.
 
+## Budget the evidence
+
+Two independent sources per load-bearing question, four maximum; 8–12 sources for a
+standard run. A third source is worth opening only when it contradicts, adds a number, or
+is more authoritative. Stop at the source budget and spend the remaining time writing the
+answer; an unfinished synthesis is worse than a slightly thinner evidence base.
+
+If `websearch` is the first tool you use, run one health check before the round. If it
+fails or returns nothing, switch to `webfetch` plus a search-engine HTML endpoint, record
+the fallback and tell the parent. Do not retry a dead tool for a whole round.
+
 ## Weighing several sources on one claim
 
 One source is an anecdote, two are a signal, and two that share an origin are still one
@@ -66,9 +77,10 @@ Never average conflicting figures into a number no source published.
 ## Parallelise when the questions are independent
 
 If you are the main agent and there are three or more independent sub-questions,
-delegate each to a `web-researcher` subagent. Give each one the sub-question, the
-boundaries, and the output contract — they cannot see this conversation. Merge
-their notes yourself; do not ask a subagent to synthesise across others.
+delegate each to a `web-researcher` subagent. Cap each subagent at five opened sources.
+Give each one the sub-question, the boundaries, and the output contract — they cannot see
+this conversation. Merge their notes yourself; do not ask a subagent to synthesise across
+others.
 
 Do not fan out dependent questions ("what does X cost" then "is X cheaper than
 Y"). The coordination cost exceeds the context saving.
@@ -88,6 +100,7 @@ Return one block per sub-question:
 
 **Conflicts.** <where sources disagree and which is more credible>
 **Gaps.** <what you could not establish, and what would settle it>
+**Raw excerpt.** <the exact passage, under 120 words, with URL, access date and locator>
 ```
 
 Rules for the table:
@@ -107,6 +120,11 @@ Rules for the table:
   article's description of it.
 - **Two independent sources for anything load-bearing.** Independence means
   different origin — ten articles quoting one press release are one source.
+- **Primary over commentary.** Wikipedia, forums and vendor blogs may define a term or
+  point to a source; they are not the sole source for a ratio, price, safety claim or
+  legal obligation.
+- **Save the excerpt you cite.** Return a raw excerpt with URL, access date and locator so
+  the parent can store it under `sources/raw/` without re-fetching.
 - **Numbers keep their context.** Record the unit, the base, the year and the
   definition. A growth figure without its base is noise.
 - **Quote only when wording matters**, under 25 words, with a locator (section,

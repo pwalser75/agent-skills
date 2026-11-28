@@ -11,8 +11,8 @@
     {
       "name": "agent-skills",
       "source": "./",
-      "description": "A research agent that scopes the topic with you, gathers cited sources, builds a knowledge base, and produces PDF guides, cheat sheets or PowerPoint decks.",
-      "version": "0.7.0"
+      "description": "A research agent that scopes the topic with you, researches within a depth budget, keeps a provisional answer and status checkpoint, and produces reviewed PDF guides, cheat sheets or PowerPoint decks.",
+      "version": "0.8.0"
     }
   ]
 }

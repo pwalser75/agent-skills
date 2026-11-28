@@ -1,10 +1,15 @@
 # <Topic> — knowledge base
 
-**Status:** answered | partial | contested
+**Status:** draft | answered | partial | contested
 **As of:** YYYY-MM-DD
 **Scope:** [../index.md](../index.md)
 **Questions:** [questions.md](questions.md)
 **Source register:** [sources/index.md](sources/index.md)
+
+## Bottom line
+
+<Three to five sentences a stranger can act on. The answer first, then the main
+uncertainty.>
 
 ## Answer
 

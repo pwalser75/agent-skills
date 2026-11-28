@@ -57,12 +57,20 @@ PASS | PASS WITH FIXES | FAIL
 | # | Severity | Location | Issue | Evidence | Fix |
 
 ## Unsupported claims
+## Settled with one source
 ## Coverage
 ## Gaps the artifact should state
 ```
 
 Severities are `blocker`, `major`, `minor`. Any blocker fails the artifact: a false or
 unsupported load-bearing claim, the wrong audience, or a broken render.
+
+## Review budget
+
+The reviewer is a quality gate, not a second researcher: 12 turns, at most 8 source notes,
+chosen from the source map. It reads the artifact, the Markdown source, the source map, the
+root index and the KB index. If a claim cannot be traced from that set, it reports the gap
+instead of searching the whole knowledge base.
 
 ## Files
 

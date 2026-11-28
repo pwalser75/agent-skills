@@ -54,6 +54,8 @@ A response, not files:
 | ...   | <url>  | <§>     | YYYY-MM   | primary | high     |
 
 ## Conflicts and gaps
+## Raw excerpt
+<exact passage + URL + access date + locator>
 ## Search log
 ```
 
@@ -75,7 +77,7 @@ nothing to grade.
   so the parent decides what to keep.
 - **No follow-up questions.** An ambiguous sub-question produces an answer to the
   narrowest reading, stated explicitly. If that matters, ask a better question.
-- **Capped at roughly eight sources.** Past that, it returns "contested" or
+- **Capped at roughly five sources.** Past that, it returns "contested" or
   "insufficient evidence" rather than padding.
 - **Cannot see the parent's files** unless they are pasted into the brief, and even
   then it cannot open them in OpenCode (read/write denied).

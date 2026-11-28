@@ -19,14 +19,16 @@ the notes should hold.
 ```
 research/<topic-slug>/
 ├── index.md                  # intake: request, scope, aspects, decisions
+├── STATUS.md                 # state, round, sources, next step
+├── run.json                  # rounds, sources, grades, budget, status
 ├── knowledge-base/
-│   ├── index.md              # the answer; entry point; written last
+│   ├── index.md              # the answer; draft after Round 1, rewritten last
 │   ├── questions.md          # must-answer, round log, dead ends
 │   ├── <aspect>.md           # one synthesis per deep aspect
 │   ├── sources/
 │   │   ├── index.md          # source register: publisher, grade, date
 │   │   ├── <source-slug>.md  # one digest per source
-│   │   └── raw/              # user files and snapshots, never edited
+│   │   └── raw/              # user files and dated web excerpts, never edited
 │   └── assets/               # images, diagrams, data files
 └── output/
     ├── <artifact>.md         # editable source
@@ -42,9 +44,10 @@ new one to every tool.
 `research/` sits at the project root: the current working directory, or the git top level
 when you are inside a repository. It never goes inside the skill collection.
 
-Start with `templates/topic.md`, `templates/kb-index.md`, `templates/note.md` and
-`templates/aspect.md`. The field-by-field spec is in `references/kb-schema.md`; read it
-when adding a note type or when a field's meaning is unclear.
+Start with `templates/topic.md`, `templates/kb-index.md`, `templates/note.md`,
+`templates/aspect.md`, `templates/status.md` and `templates/run.json`. The field-by-field
+spec is in `references/kb-schema.md`; read it when adding a note type or when a field's
+meaning is unclear.
 
 ## Two indexes, two jobs
 
@@ -52,11 +55,13 @@ The most common failure is letting the two indexes drift into copies of each oth
 
 | File | Question it answers | Written |
 | --- | --- | --- |
-| `index.md` | What did we set out to learn, and what did we agree? | First, then updated at each decision |
-| `knowledge-base/index.md` | What is the answer, and how sure are we? | Last, rewritten |
+| `index.md` | What did we set out to learn, and what did we agree? | After the first answer, updated at each decision |
+| `knowledge-base/index.md` | What is the answer, and how sure are we? | Draft after Round 1, rewritten last |
 | `knowledge-base/questions.md` | What is still open, and what is settled? | Continuously |
 | `knowledge-base/sources/<slug>.md` | What does this one source say? | On ingestion |
 | `knowledge-base/<aspect>.md` | What do we know about one slice? | After its source notes exist |
+| `STATUS.md` | Where did the run stop, and what is next? | After every round |
+| `run.json` | How much did this run cost in rounds and sources? | At the end |
 | `output/` | The same answer, shaped for one audience | On request |
 
 The root index is a conversation record. It holds the initial prompt, the clarification
@@ -68,6 +73,36 @@ from them, and it must stand alone: a reader who never opens a note should still
 the answer, the confidence, and the gaps.
 
 ## Rules that carry the value
+
+**A provisional answer is mandatory.** After Round 1, write
+`knowledge-base/index.md` with `Status: draft`, even if the answer is thin. Rewrite it
+after every round. The final run must never end with only a pile of source notes: a
+budget or provider failure should still leave the best answer you had.
+
+**Write for a stranger.** `knowledge-base/index.md` is 800–1,500 words of complete
+sentences, not a citation-dense outline. Open with a 3–5 sentence **Bottom line**, then
+answer each question in one short paragraph, then confidence and gaps. Put dense tables
+and nuance in aspect notes. Keep citations to at most two per sentence, using note IDs
+rather than full paths. A reader who knows nothing about the topic should be able to
+follow it.
+
+**Budget the evidence.** Two independent sources per must-answer question, four at most;
+8–12 sources for a `standard` run. The third source is worth opening only when it
+contradicts, adds a number, or is more authoritative. More notes are not a better
+answer.
+
+**Snapshot what you cite.** For every cited web source, save a dated excerpt to
+`sources/raw/<slug>-YYYY-MM-DD.md` with the URL, access date and locator, and set
+`raw_file` in the note. User-provided files are copied in full. Raw material is never
+edited; a changed page gets a new dated file.
+
+**Primary over commentary.** Wikipedia, forums and vendor blogs may define terms or point
+to sources. They are not the sole source for a ratio, temperature, price, safety claim or
+legal obligation.
+
+**Status is a file.** `STATUS.md` says where the run is and what comes next. Update it
+after every round, not only when something goes wrong. A future session reads it before
+reading the notes.
 
 **One note per source, not per finding.** A note without its source is an unverifiable
 claim wearing a filename. If two sources say the same thing, that is two notes and one
@@ -116,9 +151,10 @@ failure mode a knowledge base exists to prevent.
 Read in this order, and do not re-search a settled question before checking its date:
 
 1. `index.md` — what was asked and agreed.
-2. `knowledge-base/index.md` — the current answer and its status.
-3. `knowledge-base/questions.md` — what is open, and what already failed.
-4. The two or three most load-bearing source notes.
+2. `STATUS.md` — where the last run stopped and what is next.
+3. `knowledge-base/index.md` — the current answer and its status.
+4. `knowledge-base/questions.md` — what is open, and what already failed.
+5. The two or three most load-bearing source notes.
 
 Then decide: extend the evidence, challenge a claim, or produce an output. Do not
 create a new topic for a new session on the same subject.
@@ -144,18 +180,21 @@ a topic per session; the topic is the subject, not the sitting.
 ## Outputs
 
 Outputs are derived from the knowledge base, never re-researched. Load the
-`research-outputs` skill for the four artifact types, the naming contract, and the
-fresh-context review loop. Keep the editable Markdown beside the rendered file, and
-record the reviewer's verdict in `output/<artifact>.review.md`.
+`research-outputs` skill for the four artifact types, the naming contract, the length
+budgets, and the fresh-context review loop. Keep the editable Markdown beside the
+rendered file, and record the reviewer's verdict in `output/<artifact>.review.md`.
 
 ## Anti-patterns
 
 | Smell | Why it hurts |
 | --- | --- |
 | The root index contains the findings | Two indexes drift; nobody knows which is current |
+| The index is written only at the end | A budget or provider failure leaves notes with no answer |
 | `sources/` full of pasted articles | No digest happened; the reader must re-read everything |
 | An index with no citations | Unfalsifiable; indistinguishable from a plausible guess |
+| A telegraphic, citation-dense index | Structurally complete, unreadable in practice |
 | A note with no URL or access date | Cannot be rechecked or dated |
+| A cited web source with no raw excerpt | Link rot makes the claim unauditable |
 | Contradictions averaged into one claim | Fabricates a consensus that does not exist |
 | `raw/` edited in place | Destroys the audit trail the note depends on |
 | A hand-patched PDF | Source and artifact diverge within a week |

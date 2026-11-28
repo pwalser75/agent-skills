@@ -56,17 +56,33 @@ Direct questions it answers well:
 ```
 research/<topic-slug>/
 ├── index.md                  request, scope, aspects, reference material, decisions
+├── STATUS.md                 state, round, sources, next step
+├── run.json                  rounds, sources, grades, budget, status
 ├── knowledge-base/
-│   ├── index.md              the answer: confidence, gaps, reading path
+│   ├── index.md              the answer: draft after Round 1, rewritten last
 │   ├── questions.md          must-answer, round log, dead ends
 │   ├── <aspect>.md           synthesis per deep aspect
 │   ├── sources/
 │   │   ├── index.md          source register: publisher, grade, date
 │   │   ├── <source-slug>.md  frontmatter + summary + key points + analysis
-│   │   └── raw/              your files, never edited
+│   │   └── raw/              user files and dated web excerpts, never edited
 │   └── assets/               images, diagrams, data files
 └── output/                   rendered guides, decks, cheat sheets, reviews
 ```
+
+## Budget, status and readability
+
+- Two independent sources per must-answer question, four maximum; 8–12 sources for a
+  `standard` run. The third source is worth opening only when it contradicts, adds a
+  number, or is more authoritative.
+- `knowledge-base/index.md` is **800–1,500 words** of complete sentences, with a 3–5
+  sentence **Bottom line** and at most two citations per sentence. Dense tables belong in
+  aspect notes.
+- `STATUS.md` is updated after every round. It is the first file a successor reads.
+- A provisional answer is mandatory after Round 1, even if thin. A run must not end with
+  notes and no index.
+- Save a dated raw excerpt for every cited web source and set `raw_file` in the note. A
+  changed page gets a new dated file; raw material is never edited.
 
 ## Files
 
@@ -78,6 +94,8 @@ research/<topic-slug>/
 | `skills/knowledge-base/templates/note.md` | Ingesting a source |
 | `skills/knowledge-base/templates/aspect.md` | Writing an aspect synthesis |
 | `skills/knowledge-base/templates/kb-index.md` | Writing the KB index |
+| `skills/knowledge-base/templates/status.md` | Updating the run checkpoint |
+| `skills/knowledge-base/templates/run.json` | Writing the run summary |
 
 ## Migrating an older topic
 
@@ -97,6 +115,10 @@ from the notes. Do not rename the topic.
   it cannot detect that a claim went stale.
 - **No search.** There is no index engine — the agent greps, and the index is what keeps
   that cheap. A topic with 200 source notes needs a real tool.
+- **Budgets are conventions, not enforcement.** The agent counts rounds and sources; it
+  cannot see live token cost. A budget can still be overrun by a bad decision.
+- **A provisional answer may be thin.** That is deliberate, but it is not the final
+  synthesis.
 - **Slugs are forever.** Renaming a topic or source ID breaks provenance links, which is
   the one thing the whole structure exists to protect.
 - **It does not review outputs.** That is `research-outputs` and `research-reviewer`.
@@ -106,9 +128,13 @@ from the notes. Do not rename the topic.
 | Rule | Why |
 | --- | --- |
 | Two indexes, two jobs | The intake record and the answer drift into copies otherwise |
+| A provisional answer after Round 1 | A budget or provider failure must still leave an answer |
 | One note per source | A note without its source is an unverifiable claim |
 | Raw stays raw | Editing sources destroys auditability |
+| Snapshot every cited web source | Link rot makes an unsaved claim unauditable |
 | Every KB claim traces to a note | Otherwise it is an inference dressed as a fact |
 | Separate fact / inference / opinion | Inference must not inherit authority |
+| Two sources per question, four max | More notes are not a better answer |
+| Write for a stranger | A citation-dense index is structurally complete and unreadable |
 | Supersede, never overwrite | Silent rewrites make the base look always-right |
 | Record dead ends | Saves the next session an hour and prevents repeat searches |

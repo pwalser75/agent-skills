@@ -1,0 +1,776 @@
+[
+  {
+    "topic": "passkeys",
+    "parent_span_seconds": 2519.6,
+    "parent": "ses_ddd47c839ffekz1SWAQGhAte9v",
+    "sessions": 5,
+    "session_rows": [
+      {
+        "sid": "ses_ddd419832ffexiw0mJJAEop9LT",
+        "tokens": {
+          "input": 384740,
+          "output": 30195,
+          "reasoning": 14877,
+          "cache": {
+            "read": 4564992,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879233489,
+          "updated": 1795879972491,
+          "busy": 1795879233510,
+          "idle": 1795879972498
+        },
+        "title": "WebAuthn L3 RP verification"
+      },
+      {
+        "sid": "ses_ddd419832ffdT8tNUMJgm92RDk",
+        "tokens": {
+          "input": 1033438,
+          "output": 32529,
+          "reasoning": 30875,
+          "cache": {
+            "read": 23926272,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879233492,
+          "updated": 1795880709186,
+          "busy": 1795879233521,
+          "idle": 1795880709191
+        },
+        "title": "Feature matrix CTAP support"
+      },
+      {
+        "sid": "ses_ddd419830ffectBuBhKaRoJttH",
+        "tokens": {
+          "input": 784807,
+          "output": 22213,
+          "reasoning": 26066,
+          "cache": {
+            "read": 10781184,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879233496,
+          "updated": 1795880244081,
+          "busy": 1795879233538,
+          "idle": 1795880244085
+        },
+        "title": "Security vs password TOTP"
+      },
+      {
+        "sid": "ses_ddd419830ffdSksdWBEtLOCvH2",
+        "tokens": {
+          "input": 671742,
+          "output": 17529,
+          "reasoning": 19096,
+          "cache": {
+            "read": 2585088,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879233494,
+          "updated": 1795879883316,
+          "busy": 1795879233530,
+          "idle": 1795879883321
+        },
+        "title": "Migration from passwords"
+      },
+      {
+        "sid": "ses_ddd47c839ffekz1SWAQGhAte9v",
+        "tokens": {
+          "input": 523906,
+          "output": 48407,
+          "reasoning": 32214,
+          "cache": {
+            "read": 2672640,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795878828039,
+          "updated": 1795881347684,
+          "busy": 1795880709197,
+          "idle": 1795881347685
+        },
+        "title": "bench-passkeys-scope"
+      }
+    ],
+    "tokens": {
+      "input": 3398633,
+      "output": 150873,
+      "reasoning": 123128,
+      "cache_read": 44530176,
+      "cache_write": 0
+    },
+    "tokens_total": 48202810,
+    "cost": 0.0,
+    "wall_seconds": 2507.8,
+    "searches": 49,
+    "unique_searches": 49,
+    "fetches": 84,
+    "fetch_domains": 18,
+    "domains": [
+      "bugzilla.mozilla.org",
+      "caniuse.com",
+      "cheatsheetseries.owasp.org",
+      "developer.apple.com",
+      "developer.chrome.com",
+      "developer.mozilla.org",
+      "developers.google.com",
+      "fidoalliance.org",
+      "media.fidoalliance.org",
+      "pages.nist.gov",
+      "passkeys.dev",
+      "r.jina.ai",
+      "raw.githubusercontent.com",
+      "web.dev",
+      "www.cisa.gov",
+      "www.iana.org",
+      "www.ncsc.gov.uk",
+      "www.w3.org"
+    ],
+    "tool_counts": {
+      "websearch": 49,
+      "webfetch": 84,
+      "grep": 118,
+      "read": 103,
+      "execute": 10,
+      "skill": 6,
+      "glob": 1,
+      "write": 24,
+      "question": 1,
+      "subagent": 4
+    },
+    "kb": {},
+    "outputs": [],
+    "pdf_pages": {},
+    "verdicts": {}
+  },
+  {
+    "topic": "microplastics",
+    "parent_span_seconds": 2272.5,
+    "parent": "ses_ddd4509e2ffe3uXpBLDMlD32GG",
+    "sessions": 4,
+    "session_rows": [
+      {
+        "sid": "ses_ddd3f8830ffeCPXpKfFlkfb4wR",
+        "tokens": {
+          "input": 396727,
+          "output": 16014,
+          "reasoning": 23504,
+          "cache": {
+            "read": 1731072,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879368657,
+          "updated": 1795880236134,
+          "busy": 1795879368677,
+          "idle": 1795880236140
+        },
+        "title": "MNP presence measurement"
+      },
+      {
+        "sid": "ses_ddd3f8830ffdx6YVx8t146bdbK",
+        "tokens": {
+          "input": 395180,
+          "output": 13145,
+          "reasoning": 20720,
+          "cache": {
+            "read": 765440,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879368660,
+          "updated": 1795880111436,
+          "busy": 1795879368689,
+          "idle": 1795880111441
+        },
+        "title": "Human CV association causation"
+      },
+      {
+        "sid": "ses_ddd3f882fffeXFlWwdsOHAtqE2",
+        "tokens": {
+          "input": 559454,
+          "output": 16578,
+          "reasoning": 16937,
+          "cache": {
+            "read": 1950720,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879368663,
+          "updated": 1795880226840,
+          "busy": 1795879368698,
+          "idle": 1795880226845
+        },
+        "title": "Evidence quality causality"
+      },
+      {
+        "sid": "ses_ddd4509e2ffe3uXpBLDMlD32GG",
+        "tokens": {
+          "input": 339478,
+          "output": 69843,
+          "reasoning": 24171,
+          "cache": {
+            "read": 4942848,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879007841,
+          "updated": 1795881280389,
+          "busy": 1795880957632,
+          "idle": 1795881280390
+        },
+        "title": "bench-microplastics-scope"
+      }
+    ],
+    "tokens": {
+      "input": 1690839,
+      "output": 115580,
+      "reasoning": 85332,
+      "cache_read": 9390080,
+      "cache_write": 0
+    },
+    "tokens_total": 11281831,
+    "cost": 0.0,
+    "wall_seconds": 2256.2,
+    "searches": 35,
+    "unique_searches": 35,
+    "fetches": 71,
+    "fetch_domains": 15,
+    "domains": [
+      "duckduckgo.com",
+      "journals.pagepress.net",
+      "link.springer.com",
+      "pmc.ncbi.nlm.nih.gov",
+      "pubmed.ncbi.nlm.nih.gov",
+      "pubs.acs.org",
+      "www.bing.com",
+      "www.ebi.ac.uk",
+      "www.efsa.europa.eu",
+      "www.google.com",
+      "www.mdpi.com",
+      "www.nature.com",
+      "www.nejm.org",
+      "www.sciencedirect.com",
+      "www.who.int"
+    ],
+    "tool_counts": {
+      "websearch": 35,
+      "webfetch": 71,
+      "execute": 5,
+      "skill": 4,
+      "read": 12,
+      "write": 29,
+      "question": 1,
+      "subagent": 3,
+      "shell": 12,
+      "edit": 3
+    },
+    "kb": {
+      "dir": "/home/piwi/temp/microplastics-cardiovascular/research/microplastics-cardiovascular-risk/knowledge-base",
+      "index_words": 1809,
+      "notes": 17,
+      "aspects": 3,
+      "raw_files": 0,
+      "note_publishers": 16,
+      "top_publishers": [
+        "Environment International",
+        "Environmental Research",
+        "Environmental Science & Technology / ACS",
+        "European Food Safety Authority",
+        "European Heart Journal",
+        "International Journal of Molecular Sciences",
+        "Journal of Exposure Science & Environmental Epidemiology / Springer",
+        "Journal of Hazardous Materials",
+        "Journal of Xenobiotics",
+        "Microplastics and Nanoplastics",
+        "Nature Scientific Reports",
+        "New England Journal of Medicine"
+      ],
+      "rounds": 1,
+      "grades": {
+        "A": 12,
+        "B": 5,
+        "C": 0,
+        "D": 0,
+        "-": 0
+      },
+      "questions_exists": true,
+      "source_index_exists": true
+    },
+    "outputs": [
+      "research/microplastics-cardiovascular-risk/output/professional-guide.sources.md",
+      "research/microplastics-cardiovascular-risk/output/professional-guide.pdf",
+      "research/microplastics-cardiovascular-risk/output/professional-guide.md"
+    ],
+    "pdf_pages": {
+      "professional-guide.pdf": 16
+    },
+    "verdicts": {}
+  },
+  {
+    "topic": "swiss",
+    "parent_span_seconds": 2089.3,
+    "parent": "ses_ddd4242f0ffeLYwm2SHi73KjU0",
+    "sessions": 1,
+    "session_rows": [
+      {
+        "sid": "ses_ddd4242f0ffeLYwm2SHi73KjU0",
+        "tokens": {
+          "input": 787735,
+          "output": 68508,
+          "reasoning": 32500,
+          "cache": {
+            "read": 26817024,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879189844,
+          "updated": 1795881279115,
+          "busy": 1795880957601,
+          "idle": 1795881279117
+        },
+        "title": "bench-swiss-desserts-scope"
+      }
+    ],
+    "tokens": {
+      "input": 787735,
+      "output": 68508,
+      "reasoning": 32500,
+      "cache_read": 26817024,
+      "cache_write": 0
+    },
+    "tokens_total": 27705767,
+    "cost": 0.0,
+    "wall_seconds": 2072.6,
+    "searches": 7,
+    "unique_searches": 7,
+    "fetches": 42,
+    "fetch_domains": 18,
+    "domains": [
+      "braga.ch",
+      "en.wikibooks.org",
+      "en.wikipedia.org",
+      "example.com",
+      "html.duckduckgo.com",
+      "www.bag.admin.ch",
+      "www.bettybossi.ch",
+      "www.blv.admin.ch",
+      "www.cooksillustrated.com",
+      "www.cordonbleu.edu",
+      "www.edi.admin.ch",
+      "www.ice.edu",
+      "www.kingarthurbaking.com",
+      "www.patrimoineculinaire.ch",
+      "www.seriouseats.com",
+      "www.spruengli.ch",
+      "www.theatlantic.com",
+      "www.tr-ch.org"
+    ],
+    "tool_counts": {
+      "skill": 4,
+      "read": 10,
+      "shell": 22,
+      "write": 36,
+      "question": 1,
+      "edit": 12,
+      "websearch": 7,
+      "webfetch": 42
+    },
+    "kb": {
+      "dir": "/home/piwi/temp/swiss-desserts/research/swiss-desserts/knowledge-base",
+      "index_words": 1104,
+      "notes": 25,
+      "aspects": 3,
+      "raw_files": 2,
+      "note_publishers": 15,
+      "top_publishers": [
+        "Betty Bossi (Swiss; tested; partner Miele; Coop)",
+        "Braga (Chef Silvano Braga, Swiss top chef; kitchendiary)",
+        "Confiserie Spr\u00fcngli AG",
+        "Confiserie Spr\u00fcngli AG (Z\u00fcrich)",
+        "Institute of Culinary Education (ICE), culinary school; Chef-Instructor Carrie Smith",
+        "King Arthur Baking Company (test kitchen; Susan Reid)",
+        "Le Cordon Bleu (culinary school); chefs",
+        "Patrimoine Culinaire Suisse",
+        "Patrimoine Culinaire Suisse (Culinary Heritage of Switzerland)",
+        "Serious Eats (Stella Parks, CIA-trained; tested)",
+        "Swiss Federal Office of Public Health (FOPH/BAG); Swiss Federal Food Safety and Veterinary Office (FSVO/BLV); Federal Department of Home Affairs (EDI)",
+        "The Atlantic (Corby Kummer)"
+      ],
+      "rounds": 2,
+      "grades": {
+        "A": 11,
+        "B": 12,
+        "C": 2,
+        "D": 0,
+        "-": 0
+      },
+      "questions_exists": true,
+      "source_index_exists": true
+    },
+    "outputs": [
+      "research/swiss-desserts/output/cheat-sheet.md",
+      "research/swiss-desserts/output/cheat-sheet.sources.md",
+      "research/swiss-desserts/output/cheat-sheet.pdf"
+    ],
+    "pdf_pages": {
+      "cheat-sheet.pdf": 3
+    },
+    "verdicts": {}
+  },
+  {
+    "topic": "relationship",
+    "parent_span_seconds": 1971.3,
+    "parent": "ses_ddd3fcbaeffeXEY6bFGsBYt8Vf",
+    "sessions": 3,
+    "session_rows": [
+      {
+        "sid": "ses_ddd238fc4ffeR4mqF3s6GYCgGp",
+        "tokens": {
+          "input": 66569,
+          "output": 452,
+          "reasoning": 10989,
+          "cache": {
+            "read": 47104,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795881201724,
+          "updated": 1795881321777,
+          "busy": 1795881201745,
+          "idle": 1795881321779
+        },
+        "title": "Review slides PDF artifact"
+      },
+      {
+        "sid": "ses_ddd235f68ffeZFvGZz3kr10Pg6",
+        "tokens": {
+          "input": 42549,
+          "output": 764,
+          "reasoning": 3221,
+          "cache": {
+            "read": 250880,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795881214104,
+          "updated": 1795881278702,
+          "busy": 1795881214127,
+          "idle": 1795881278705
+        },
+        "title": "Check slide count"
+      },
+      {
+        "sid": "ses_ddd3fcbaeffeXEY6bFGsBYt8Vf",
+        "tokens": {
+          "input": 1070905,
+          "output": 66140,
+          "reasoning": 37581,
+          "cache": {
+            "read": 25559552,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879351456,
+          "updated": 1795881322768,
+          "busy": 1795881321782,
+          "idle": 1795881322770
+        },
+        "title": "bench-relationship-scope"
+      }
+    ],
+    "tokens": {
+      "input": 1180023,
+      "output": 67356,
+      "reasoning": 51791,
+      "cache_read": 25857536,
+      "cache_write": 0
+    },
+    "tokens_total": 27156706,
+    "cost": 0.0,
+    "wall_seconds": 1960.5,
+    "searches": 28,
+    "unique_searches": 28,
+    "fetches": 20,
+    "fetch_domains": 7,
+    "domains": [
+      "europepmc.org",
+      "journals.sagepub.com",
+      "onlinelibrary.wiley.com",
+      "pmc.ncbi.nlm.nih.gov",
+      "pubmed.ncbi.nlm.nih.gov",
+      "www.ebi.ac.uk",
+      "www.pnas.org"
+    ],
+    "tool_counts": {
+      "execute": 1,
+      "glob": 2,
+      "read": 36,
+      "grep": 8,
+      "skill": 4,
+      "write": 25,
+      "question": 1,
+      "edit": 22,
+      "websearch": 28,
+      "webfetch": 20,
+      "shell": 11,
+      "subagent": 2
+    },
+    "kb": {
+      "dir": "/home/piwi/temp/relationship-satisfaction/research/relationship-satisfaction-predictors/knowledge-base",
+      "index_words": 2209,
+      "notes": 16,
+      "aspects": 3,
+      "raw_files": 0,
+      "note_publishers": 10,
+      "top_publishers": [
+        "Clinical Psychology Review",
+        "European Journal of Social Psychology",
+        "Frontiers in Psychology",
+        "Journal of Consulting and Clinical Psychology",
+        "Journal of Marital and Family Therapy",
+        "Journal of Marriage and Family",
+        "Journal of Research in Personality",
+        "Personality Science",
+        "Personality and Social Psychology Bulletin",
+        "Proceedings of the National Academy of Sciences"
+      ],
+      "rounds": 3,
+      "grades": {
+        "A": 0,
+        "B": 16,
+        "C": 0,
+        "D": 0,
+        "-": 0
+      },
+      "questions_exists": true,
+      "source_index_exists": true
+    },
+    "outputs": [
+      "research/relationship-satisfaction-predictors/output/slides.pdf",
+      "research/relationship-satisfaction-predictors/output/slides.sources.md",
+      "research/relationship-satisfaction-predictors/output/slides.md"
+    ],
+    "pdf_pages": {
+      "slides.pdf": 12
+    },
+    "verdicts": {}
+  },
+  {
+    "topic": "retail",
+    "parent_span_seconds": 1907.8,
+    "parent": "ses_ddd3dba9effes0Y8ia6H0vhaak",
+    "sessions": 5,
+    "session_rows": [
+      {
+        "sid": "ses_ddd38c0feffemywW2E36qoR141",
+        "tokens": {
+          "input": 1035503,
+          "output": 21055,
+          "reasoning": 27998,
+          "cache": {
+            "read": 4545024,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879812891,
+          "updated": 1795880890526,
+          "busy": 1795879812931,
+          "idle": 1795880890530
+        },
+        "title": "Realistic returns, win rates, myths, costs"
+      },
+      {
+        "sid": "ses_ddd38c102ffdxivYOLS0xZxi9U",
+        "tokens": {
+          "input": 154675,
+          "output": 8427,
+          "reasoning": 26290,
+          "cache": {
+            "read": 928768,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879812885,
+          "updated": 1795880530122,
+          "busy": 1795879812908,
+          "idle": 1795880530126
+        },
+        "title": "Stop-loss effectiveness evidence"
+      },
+      {
+        "sid": "ses_ddd38c0ffffeK32KGih5OSPgWp",
+        "tokens": {
+          "input": 546469,
+          "output": 22156,
+          "reasoning": 33449,
+          "cache": {
+            "read": 1674752,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879812888,
+          "updated": 1795880765968,
+          "busy": 1795879812922,
+          "idle": 1795880765972
+        },
+        "title": "Leverage caps & CFD evidence"
+      },
+      {
+        "sid": "ses_ddd38c104ffeZPieToFCdGySeH",
+        "tokens": {
+          "input": 547508,
+          "output": 17119,
+          "reasoning": 40646,
+          "cache": {
+            "read": 2918912,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879812868,
+          "updated": 1795880729949,
+          "busy": 1795879812871,
+          "idle": 1795880729953
+        },
+        "title": "Position sizing & risk-of-ruin evidence"
+      },
+      {
+        "sid": "ses_ddd3dba9effes0Y8ia6H0vhaak",
+        "tokens": {
+          "input": 316005,
+          "output": 44876,
+          "reasoning": 27740,
+          "cache": {
+            "read": 1648640,
+            "write": 0
+          }
+        },
+        "cost": 0,
+        "time": {
+          "created": 1795879486860,
+          "updated": 1795881394659,
+          "busy": 1795881394662,
+          "idle": 1795881394663
+        },
+        "title": "bench-retail-trader-scope"
+      }
+    ],
+    "tokens": {
+      "input": 2600160,
+      "output": 113633,
+      "reasoning": 156123,
+      "cache_read": 11716096,
+      "cache_write": 0
+    },
+    "tokens_total": 14586012,
+    "cost": 0.0,
+    "wall_seconds": 1904.7,
+    "searches": 148,
+    "unique_searches": 148,
+    "fetches": 121,
+    "fetch_domains": 47,
+    "domains": [
+      "arxiv.org",
+      "bis.org",
+      "cftc.gov",
+      "doi.org",
+      "download.asic.gov.au",
+      "dspace.mit.edu",
+      "econpapers.repec.org",
+      "escholarship.org",
+      "eur-lex.europa.eu",
+      "finra.org",
+      "handbook.fca.org.uk",
+      "ideas.repec.org",
+      "kth.diva-portal.org",
+      "lfe.mit.edu",
+      "link.springer.com",
+      "newsroom.haas.berkeley.edu",
+      "papers.ssrn.com",
+      "pubsonline.informs.org",
+      "r.jina.ai",
+      "sciencedirect.com",
+      "web.stanford.edu",
+      "webhomes.maths.ed.ac.uk",
+      "www.asic.gov.au",
+      "www.binance.com",
+      "www.cftc.gov",
+      "www.cmegroup.com",
+      "www.degruyter.com",
+      "www.ecfr.gov",
+      "www.esma.europa.eu",
+      "www.fca.org.uk",
+      "www.federalregister.gov",
+      "www.finra.org",
+      "www.finrafoundation.org",
+      "www.frontiersin.org",
+      "www.handbook.fca.org.uk",
+      "www.investor.gov",
+      "www.legislation.gov.au",
+      "www.nber.org",
+      "www.nfa.futures.org",
+      "www.okx.com",
+      "www.princeton.edu",
+      "www.researchgate.net",
+      "www.sciencedirect.com",
+      "www.sebi.gov.in",
+      "www.sec.gov",
+      "www.semanticscholar.org",
+      "www.tandfonline.com"
+    ],
+    "tool_counts": {
+      "skill": 4,
+      "websearch": 148,
+      "webfetch": 121,
+      "grep": 4,
+      "execute": 4,
+      "read": 10,
+      "question": 1,
+      "write": 40,
+      "edit": 1,
+      "subagent": 4
+    },
+    "kb": {},
+    "outputs": [],
+    "pdf_pages": {},
+    "verdicts": {}
+  }
+]

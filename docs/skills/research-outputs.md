@@ -42,13 +42,26 @@ It will confirm the artifact and audience, show the outline, render the PDF into
 
 | Artifact | Reader | Shape | Renderer |
 | --- | --- | --- | --- |
-| Beginner guide | No background | 8–20 pages: terms, mental model, worked example, checklist | `pdf-builder` |
-| Professional guide | Knows the field, needs the decision | 10–30 pages: criteria, trade-offs, failure modes, citations | `pdf-builder` |
-| Slides | A room, at speaking speed | 10–20 slides: one claim each, speaker notes, dated sources | `presentation-builder` |
-| Cheat sheet | Someone at their desk | 1–2 pages: tables, thresholds, commands, decision rules | `pdf-builder` |
+| Beginner guide | No background | 8–20 pages, 3,000–6,000 words | `pdf-builder` |
+| Professional guide | Knows the field, needs the decision | 10–30 pages, 5,000–9,000 words | `pdf-builder` |
+| Slides | A room, at speaking speed | 10–20 slides, one claim each | `presentation-builder` |
+| Cheat sheet | Someone at their desk | 1–2 pages, 600–900 words | `pdf-builder` |
 
 PDF is the default for guides and cheat sheets. Slides are `.pptx` when speaker notes or
 editing matter, and `.pdf` for a handout or when PDF was explicitly requested.
+
+## Length budgets
+
+Count words before rendering. If the draft is over, cut sections; do not shrink the type
+below 9 pt or remove the source map. A cheat sheet is a reference card, not a mini-guide:
+if it needs a third page, the selection is wrong, not the font.
+
+| Artifact | Words | Pages / slides | If over |
+| --- | ---: | ---: | --- |
+| Beginner guide | 3,000–6,000 | 8–20 | Cut background and history |
+| Professional guide | 5,000–9,000 | 10–30 | Move detail into a table or appendix |
+| Slides | — | 10–20 | Split a slide or cut a supporting claim |
+| Cheat sheet | 600–900 | 1–2 | Drop the full recipe, regional list or narrative aside |
 
 ## What it produces
 
@@ -80,15 +93,25 @@ a claim without the source list bloating the document.
 
 1. The writer spawns `research-reviewer` once per artifact, in parallel when there are
    several, with paths rather than a summary.
-2. The reviewer returns a verdict and findings with severities.
+2. The reviewer gets the artifact, its Markdown source, the source map, the root index,
+   the KB index and at most 8 source notes. It returns a verdict and findings with
+   severities.
 3. The writer fixes the Markdown, re-renders, records the report in
-   `output/<artifact>.review.md`, and adds the artifact to the root index's
-   **Deliverables** table.
+   `output/<artifact>.review.md` from `templates/review.md`, and adds the artifact to the
+   root index's **Deliverables** table.
 4. A blocker gets a second fresh review; minor findings do not.
 
 The reviewer cannot edit, search, or run commands. One writer per artifact, one
-independent reader per artifact. If a nested reviewer cannot be spawned in the current
-harness, the artifact is reported as `NOT RUN — reviewer unavailable`, never as reviewed.
+independent reader per artifact. If the reviewer cannot run, the writer writes a
+`NOT RUN — <reason>` verdict; the artifact is never reported as reviewed.
+
+## Before delivery
+
+- The page or slide count is inside the budget.
+- The title page has the title, audience and date.
+- `output/<artifact>.sources.md` lists the notes used and the brief coverage.
+- `output/<artifact>.review.md` exists and carries a verdict, or says `NOT RUN`.
+- The root index **Deliverables** table has a row for the artifact.
 
 ## Files
 
@@ -96,6 +119,7 @@ harness, the artifact is reported as `NOT RUN — reviewer unavailable`, never a
 | --- | --- |
 | `skills/research-outputs/SKILL.md` | Always, when the skill loads |
 | `skills/research-outputs/templates/sources.md` | Writing the sidecar source map |
+| `skills/research-outputs/templates/review.md` | Writing the review report |
 | `skills/pdf-builder/SKILL.md` | Rendering a document or cheat sheet |
 | `skills/presentation-builder/SKILL.md` | Rendering a deck |
 | `agents/research-reviewer/agent.md` | Before the review, to know what it checks |
