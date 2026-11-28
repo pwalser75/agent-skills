@@ -1,25 +1,44 @@
 ---
 name: <Display Name>
-description: <What it does, concretely, in the user's vocabulary. Then: when to use it — the situations, including ones where the user does not name the artefact. Optionally one near-miss boundary ("not for …").>
+description: <What it does, concretely, in the user's vocabulary — name the artefacts and the result. Then: when to use it, in the situations a user would actually describe, including ones where they do not name the artefact. Optionally one near-miss boundary ("not for …"). Target 300–600 characters; the portable cap is 1,024.>
 ---
 
 # <Title>
 
 <One or two sentences on the result this produces and why it matters. No marketing.>
 
+## When not to use
+
+Hand off to <other skill or workflow> when <near-miss situation>. Do not stretch this
+skill to cover <adjacent task>.
+
+## Inputs
+
+<What must exist before it starts. What to ask for if it is missing, and when to stop.>
+
 ## Workflow
 
 1. **<First action>.** <What to do, and how to tell it worked.>
 2. **<Second action>.** <...>
 
-## <Rules / constraints>
+<!-- Numbered steps with checkable outcomes. If a step is fragile or has an exact
+     sequence, call a script instead of describing it. If many approaches are valid,
+     say what to optimise for rather than prescribing one. -->
+
+## Rules
 
 - <Quantified limit: "at most eight sources", "under 25 words".>
 - <A decision made for the agent, with the reason.>
+- <Any hard constraint, first.>
 
-## <Output format>
+## Output format
 
 <Exact template if the shape matters. Agreements are cheaper than descriptions.>
+
+## Verification
+
+<The check that separates success from a plausible-looking miss: run this command,
+open this file, validate this schema. Say what to do when it fails.>
 
 ## Failure handling
 
@@ -30,10 +49,15 @@ description: <What it does, concretely, in the user's vocabulary. Then: when to 
 
 ## References
 
-Read `references/<file>.md` when <specific condition>.
+Read `references/<file>.md` when <specific condition>. Keep every reference one level
+from this file; put a table of contents at the top of anything over ~100 lines.
 
 ## Scripts
 
 ```bash
 python3 scripts/<name>.py --help
 ```
+
+<!-- Prefer "Run scripts/<name>.py" over "See scripts/<name>.py": the source stays out
+     of context and only its output costs tokens. Scripts must exit non-zero on failure
+     and print the next action. -->

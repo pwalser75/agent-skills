@@ -1,29 +1,32 @@
 # `presentation-builder`
 
-**Type:** skill · **Requires:** Python 3.9+, `python-pptx` · **Bundles:** `scripts/make_pptx.py`
+**Type:** skill · **Requires:** Python 3.9+, `python-pptx` (PPTX) / `reportlab` (PDF) · **Bundles:** `scripts/make_deck.py`
 
 ## What it is
 
-Builds a real 16:9 PowerPoint file from a Markdown outline — editable text boxes, a
-title slide, speaker notes, and images — with a small visual system applied: humanist
-sans type, 1.3 line spacing, one accent colour, generous margins, plain titles.
+Builds a 16:9 deck from one Markdown outline, in either of two formats:
 
-The editorial rules are bundled with the generator because they matter more than the
-formatting: one claim per slide, titles that assert rather than label, six bullets and
-twelve words as the ceiling, and the conclusion on slide three because that is where
-executives stop reading.
+- **`.pptx`** — editable slides with speaker notes attached.
+- **`.pdf`** — the same slides as a fixed document, for sending, printing, or a
+  handout. Speaker notes are not included; they belong to whoever presents.
+
+Both share the same parser and the same visual system: humanist sans type, 1.3 line
+spacing, one accent colour, generous margins, plain titles, images placed without
+decoration. The editorial rules are bundled with the generator because they matter
+more than the formatting: one claim per slide, titles that assert rather than label,
+six bullets and twelve words as the ceiling.
 
 ## When it triggers
 
-- "Make me slides."
-- "Turn this into a deck / presentation / talk."
+- "Make me slides." / "Turn this into a deck."
 - "I have 15 minutes with the risk committee."
 - "This report is too long — one claim per slide."
+- "Send me the slides as a PDF."
 - "Prepare speaker notes for this."
 
-Adjacent tasks it should **not** take: PDFs (use `pdf-builder`), editing an existing
-`.pptx`, animations, embedded charts, or design-heavy brand templates. It generates
-text-forward decks from Markdown; anything visual is out of scope beyond placing images.
+Adjacent tasks it should **not** take: long-form documents (use `pdf-builder`), editing
+an existing `.pptx`, animations, embedded charts, or brand-template work. It generates
+text-forward decks; anything visual beyond placing an image is out of scope.
 
 ## How to use it
 
@@ -31,29 +34,45 @@ text-forward decks from Markdown; anything visual is out of scope beyond placing
 python3 -m venv .venv
 .venv/bin/pip install -r skills/presentation-builder/scripts/requirements.txt
 
-.venv/bin/python skills/presentation-builder/scripts/make_pptx.py deck.md -o deck.pptx
+.venv/bin/python skills/presentation-builder/scripts/make_deck.py deck.md -o deck.pptx
+.venv/bin/python skills/presentation-builder/scripts/make_deck.py deck.md -o deck.pdf
 ```
 
 | Flag | Effect |
 | --- | --- |
 | `-` as input | Read from stdin |
-| `-o PATH` | Output path (default: input with `.pptx`) |
+| `-o PATH` | Output path; extension decides the format |
+| `--format pptx\|pdf\|auto` | Force a format (default: infer from `-o`) |
 | `--theme light\|dark` | Colour scheme |
-| `--font NAME` | Font family stored in the file (default: `Source Sans 3`) |
+| `--font FAMILY` | Family name; default Lato |
 | `--author NAME` | Override frontmatter |
+
+### Choosing an output
+
+| | `.pptx` | `.pdf` |
+| --- | --- | --- |
+| Editable | Yes | No |
+| Speaker notes | Yes | No |
+| Fonts | Referenced by name | Embedded |
+| Best for | Presenting, review | Sending, printing, archiving |
+
+Pick one. Producing both invites drift the moment either is edited.
 
 ### Typography
 
-The file stores a font *name*, not a font — PowerPoint cannot embed fonts from this
-toolchain. Source Sans 3 is the default: humanist, open, close to Frutiger in
-temperament, and free. It looks best when installed on the machine that presents; when
-it is not, PowerPoint substitutes a similar sans and the layout still holds. Pass
-`--font "Segoe UI"` if the deck must look right on a stock Windows machine, or
-`--font "Helvetica Neue"` for Mac-only delivery.
+Lato is the default: humanist, open, free, and close to Frutiger in temperament.
 
-Titles are plain and bold in the same family, at 34 pt (46 pt on the title slide), with
-a thin accent rule beneath. Body text starts at 26 pt and shrinks as a slide fills up —
-a fallback, not a licence to crowd.
+- **PDF output embeds it**, so it must be installed on the machine that renders the
+  deck, or dropped into `assets/fonts/`. If it is missing the renderer falls through
+  Source Sans 3 → Inter → IBM Plex Sans → Fira Sans → Noto Sans → DejaVu Sans, then
+  Helvetica with a warning.
+- **PPTX output stores the name only.** The presenting machine needs Lato for it to look
+  as intended; otherwise PowerPoint substitutes a similar sans and the layout holds.
+  Pass `--font "Segoe UI"` when the deck must be right on stock Windows.
+
+Titles are plain and bold in the same family — 34 pt, or 46 pt on the title slide —
+with a thin accent rule beneath. Body text starts at 26 pt and shrinks as a slide
+fills: a fallback, not a licence to crowd.
 
 ### Diagrams
 
@@ -75,16 +94,18 @@ image below. That is a compromise; prefer one or the other.
 
 ## What it produces
 
-A `.pptx` plus a report of slide count and size. The Markdown stays the source of
-truth, so the deck can be regenerated after any edit.
+A `.pptx` or `.pdf` at the given path, plus a report of format, slide/page count and
+size. The Markdown stays the source of truth, so the deck can be regenerated after any
+edit.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `skills/presentation-builder/SKILL.md` | Workflow, typography and deck-writing guidance |
-| `skills/presentation-builder/scripts/make_pptx.py` | The generator |
-| `skills/presentation-builder/scripts/requirements.txt` | `python-pptx` |
+| `skills/presentation-builder/scripts/make_deck.py` | Parser + both renderers |
+| `skills/presentation-builder/scripts/requirements.txt` | `reportlab`, `python-pptx` |
+| `skills/presentation-builder/assets/fonts/README.md` | Font notes for PDF output |
 
 ## Limitations
 
@@ -93,12 +114,13 @@ truth, so the deck can be regenerated after any edit.
 - **No charts or diagrams built in.** Images are placed, not generated.
 - **One layout.** Title slide plus content slides; no section dividers or two-column
   layouts.
-- **Auto-shrink is not layout.** A long unbroken string still overflows its box.
+- **Overflow is warned, not solved.** The PDF prints `slide overflows, text clipped`
+  and drops the remainder; PPTX shrinks the type. Either way the slide is too full.
 - **No brand template.** Colours live in `THEMES`; a corporate master needs
   post-processing in PowerPoint.
-- **Speaker notes are plain text.** No formatting, no timing.
-- **Font substitution is the viewer's job.** The file carries a name; the machine
-  supplies the glyphs.
+- **Speaker notes are PPTX-only**, plain text, no formatting or timing.
+- **PDF text is not selectable as a document structure**, it is drawn line by line —
+  fine for reading, poor for accessibility tooling.
 
 ## After rendering
 

@@ -1,6 +1,6 @@
 {
   "name": "agent-skills",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "description": "A research agent and its tooling: cited web research, durable knowledge bases, PDF guides and PowerPoint decks.",
   "author": {
     "name": "Patrick Walser"

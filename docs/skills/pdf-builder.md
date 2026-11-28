@@ -41,7 +41,7 @@ python3 -m venv .venv
 | --- | --- |
 | `-` as input | Read Markdown from stdin |
 | `-o PATH` | Output path (default: input with `.pdf`) |
-| `--font FAMILY` | `source-sans` (default), `inter`, `plex`, `fira`, `dejavu`, `noto`, or a `.ttf` path |
+| `--font FAMILY` | `lato` (default), `source-sans`, `inter`, `plex`, `fira`, `dejavu`, `noto`, or a `.ttf` path |
 | `--ttf PATH` | Alias for `--font <path>` |
 | `--line-spacing N` | Body leading, default `1.62` |
 | `--font-size N` | Base size in points, default `11` |
@@ -56,10 +56,10 @@ images, and inline `**bold**`, `*italic*`, `` `code` ``.
 
 ### Typography
 
-The default font is Source Sans 3 — a humanist sans in the spirit of Frutiger, with
-real italics and an open licence. If it is not installed the renderer falls back
-through Inter, IBM Plex Sans, Fira Sans, DejaVu Sans, and finally Helvetica, warning on
-stderr. Install one, or drop `.ttf` files into `assets/fonts/`; see
+The default font is Lato — a humanist sans in the spirit of Frutiger, with real
+italics and an open licence. If it is not installed the renderer falls through Source
+Sans 3, Inter, IBM Plex Sans, Fira Sans, Noto Sans and DejaVu Sans, then Helvetica with
+a warning on stderr. Install one, or drop `.ttf` files into `assets/fonts/`; see
 `skills/pdf-builder/assets/fonts/README.md`.
 
 Only `.ttf` files can be embedded. A `.otf` with PostScript outlines fails with

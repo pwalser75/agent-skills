@@ -5,13 +5,17 @@
 ## What it is
 
 The maintainer. It turns "I want an agent that does X" into a reviewed, documented,
-validated addition to this collection — files in both tool formats, a docs page, a
-README row, and a clean linter run.
+validated addition to this collection — the right mechanism, files in both tool
+formats, a docs page, a README row, a version bump and a clean linter run.
 
 It is an orchestrator, not a generator. It does not invent the domain knowledge a
 specialist needs; it sends `researcher` to gather it, then distils the notes into
 `references/`. That is the difference between a skill backed by citations and a skill
 that confidently restates the model's priors.
+
+It also refuses more often than it used to. If nothing fails today, or the request is
+really a rule that must always hold, it says so and proposes a memory file, a command,
+a hook or a script instead of a skill nobody needs.
 
 ## When it triggers
 
@@ -32,15 +36,22 @@ Use the agent-builder agent to create a specialist for <job>.
 
 It will run this loop, and tell you which step it is on:
 
-1. **Intake** — trigger sentences, the result, the audience, the boundaries, and what
-   the specialist must know that a general model does not.
-2. **Search** — check the collection for an existing skill worth extending instead.
-3. **Decide** — skill, agent, or both. A skill unless isolation, permissions, model, or
-   a selectable persona justify an agent.
-4. **Research** — write a brief, spawn `researcher`, distil notes into `references/`.
-5. **Write** — `SKILL.md`, references, scripts, both agent variants, docs, README row.
-6. **Validate** — run `lint_collection.py`, then a smoke test of the bundled scripts.
-7. **Report** — assumptions, trigger prompts to try, what it did not verify.
+1. **Frame** — trigger sentences, result, what fails today, audience, inputs,
+   boundaries, determinism, domain knowledge; plus the five agent contract fields when
+   the thing is an agent.
+2. **Baseline** — name the specific failure, from three real tasks run without the new
+   skill. Nothing fails, nothing gets built.
+3. **Search** — check the collection for an existing skill worth extending instead.
+4. **Decide the mechanism** — skill, agent, both, command, hook or script, with one
+   sentence of reasoning before any file is written.
+5. **Research** — write a brief, spawn `researcher`, distil notes into `references/`.
+6. **Write** — `SKILL.md`, references, scripts, both agent variants (contract fields,
+   restricted tools, turn cap), docs, README row, version and changelog reason.
+7. **Validate** — run `lint_collection.py`, then smoke-test the bundled scripts.
+8. **Evaluate** — five trigger prompts and three real tasks; check outcomes, not the
+   agent's claim that it worked.
+9. **Report** — the mechanism chosen, assumptions, what was and was not tested, the
+   version bump, and what to check before publishing.
 
 Nothing is committed. `git diff` is the review.
 
@@ -54,6 +65,7 @@ agents/opencode/<name>.md        (only if it is an agent)
 agents/claude/<name>.md
 docs/skills/<id>.md | docs/agents/<name>.md
 README.md                        (one new table row)
+.claude-plugin/plugin.json       (version bump)
 ```
 
 ## Files
@@ -63,6 +75,9 @@ README.md                        (one new table row)
 | `agents/opencode/agent-builder.md` | OpenCode definition; only `researcher` may be spawned |
 | `agents/claude/agent-builder.md` | Claude Code definition |
 | `skills/skill-authoring/` | The spec it follows |
+| `skills/skill-authoring/references/mechanisms.md` | Mechanism and multi-agent evidence |
+| `skills/skill-authoring/references/agent-contract.md` | Contract, permissions, delegation |
+| `skills/skill-authoring/references/evaluation.md` | Trigger and behavioural testing |
 | `skills/skill-authoring/scripts/lint_collection.py` | Structural validation |
 
 ## Limitations
@@ -70,17 +85,21 @@ README.md                        (one new table row)
 - **It writes, it does not publish.** No commit, no push, no version tag.
 - **It does not judge quality.** The linter proves the files are consistent; only you
   can decide whether the procedure is any good.
-- **Trigger testing is manual.** It proposes five prompts; you run the three positives
-  and confirm they fire. There is no automated eval harness in this repository.
-- **Research costs time.** For a domain with no public literature, expect a long
-  intake and a short reference section — that is a signal, not a failure.
-- **It will refuse to proceed** if the repository has no `AGENTS.md`/`README.md`, or if
-  the request duplicates an existing skill. Both refusals are deliberate.
+- **Testing is manual and honest about it.** It runs five trigger prompts and three
+  real tasks where it can, but there is no automated eval harness in this repository,
+  and it is instructed to say "not run" rather than imply otherwise.
+- **The twenty-query trigger eval is proposed, not executed.** For a public release you
+  still have to collect the positives, near-misses and explicit invocations.
+- **Research costs time.** For a domain with no public literature, expect a long intake
+  and a short reference section — that is a signal, not a failure.
+- **It will refuse to proceed** if the repository has no `AGENTS.md`/`README.md`, if the
+  request duplicates an existing skill, or if the problem is a rule that belongs in a
+  hook rather than a prompt. All three refusals are deliberate.
 
 ## How the pieces relate
 
 ```
-agent-builder  → decides what to build, writes it
+agent-builder  → decides what to build, writes and evaluates it
 researcher     → knows things, produces cited notes
 web-researcher → fetches one thing, returns text
 ```

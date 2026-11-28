@@ -67,7 +67,7 @@ Claude Code has no equivalent config key, so it still needs the symlink.
 | --- | --- |
 | Skills, agents | Nothing beyond the harness |
 | `pdf-builder` | Python 3.9+, `reportlab`; optionally a TrueType font |
-| `presentation-builder` | Python 3.9+, `python-pptx` |
+| `presentation-builder` | Python 3.9+, `python-pptx` for PPTX and/or `reportlab` for PDF |
 
 The renderers have no system dependencies (no LaTeX, no Cairo, no LibreOffice), so they
 work on a bare machine and inside a container.
@@ -78,9 +78,9 @@ python3 -m venv .venv
                       -r skills/presentation-builder/scripts/requirements.txt
 ```
 
-For the intended typography, install an open humanist sans — Source Sans 3, Inter, IBM
-Plex Sans or Fira Sans. Without one, `pdf-builder` falls back to Helvetica and says so.
-See `skills/pdf-builder/assets/fonts/README.md`.
+For the intended typography, install an open humanist sans — **Lato** first, then
+Source Sans 3, Inter, IBM Plex Sans or Fira Sans. Without one, `pdf-builder` and PDF
+decks fall back to Helvetica and say so. See `skills/pdf-builder/assets/fonts/README.md`.
 
 ## Compatibility
 

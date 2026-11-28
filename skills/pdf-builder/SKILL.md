@@ -28,7 +28,7 @@ These are the renderer's defaults; keep them unless there is a reason not to.
 
 | Setting | Default | Why |
 | --- | --- | --- |
-| Family | Source Sans 3, else Inter / IBM Plex Sans / Fira Sans / DejaVu Sans | Humanist sans in the spirit of Frutiger: open apertures, calm, legible at 10–11pt |
+| Family | Lato, else Source Sans 3 / Inter / IBM Plex Sans / Fira Sans / Noto Sans / DejaVu Sans | Humanist sans in the spirit of Frutiger: open apertures, calm, legible at 10–11pt |
 | Body size | 11 pt | One step above the usual 10pt; reads better on screen |
 | Line spacing | 1.62 | Generous leading is most of what makes a document feel modern |
 | Margins | 22 mm | White space, not rules, does the grouping |
@@ -41,13 +41,14 @@ Override with `--font`, `--font-size`, `--line-spacing`, `--margin`.
 ### Choosing the font
 
 The renderer searches `assets/fonts/`, then the user font directories, for a family
-matching one of: `source-sans`, `inter`, `plex`, `fira`, `dejavu`, `noto`. If nothing
-matches, it warns and falls back to Helvetica — which works, but loses most of the
-modern feel.
+matching one of: `lato`, `source-sans`, `inter`, `plex`, `fira`, `noto`, `dejavu`. With
+no `--font`, it tries them in that order. If nothing matches, it warns and falls back
+to Helvetica — which works, but loses most of the modern feel.
 
-Read `assets/fonts/README.md` for install options. Prefer Source Sans 3: it is open
-(OFL), humanist, has real italics, and is close to Frutiger in temperament. Do **not**
-use a display face for body text, and do not mix families within a document.
+Read `assets/fonts/README.md` for install options. Prefer Lato: it is open (OFL),
+humanist, has real italics, and is close to Frutiger in temperament. Source Sans 3 is
+the next best choice. Do **not** use a display face for body text, and do not mix
+families within a document.
 
 ## Visual rules
 

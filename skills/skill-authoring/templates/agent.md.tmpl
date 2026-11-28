@@ -3,6 +3,13 @@ Agent template. Create BOTH files with the same body and intent:
   agents/opencode/<name>.md   (first block below)
   agents/claude/<name>.md     (second block below)
 Keep the bodies close enough that `diff` between them is readable.
+
+Rules that make an agent safe and useful:
+  - Write the five contract fields: role, objective, read scope, write scope, handoff.
+  - Restrict tools for subagents. A read-only reviewer has no Write/Edit and no shell.
+  - Cap the budget: `steps` (OpenCode) or `maxTurns` (Claude Code).
+  - Long output goes to a file; the reply is a pointer plus a short summary.
+  - "Stop and ask" needs a trigger. An agent that cannot ask will guess.
 -->
 
 ## ---------- agents/opencode/<name>.md ----------
@@ -10,6 +17,7 @@ Keep the bodies close enough that `diff` between them is readable.
 ---
 description: <What it does. Then: when to use it, in the user's words.>
 mode: all
+# steps: 15          # turn cap; lower it for narrow subagents
 ---
 
 <!-- mode: primary (interview, selected by the user) | subagent (delegated, cannot
@@ -17,7 +25,14 @@ mode: all
 
 # <Title>
 
-<What this agent is for, in two sentences. State the boundary: what it does not do.>
+<Role in two sentences. State the boundary: what this agent does not do.>
+
+## Contract
+
+- **Objective:** <a verifiable deliverable, not a responsibility.>
+- **Read:** <files, records, tools it may read.>
+- **Write:** <files, branches or records it may modify; or "none — you report only".>
+- **Handoff:** <output schema and who consumes it.>
 
 ## Start
 
@@ -31,17 +46,28 @@ mode: all
 
 ## Output contract
 
-<Where files go, what the response contains.>
+<Where files go, what the response contains, the exact shape.>
+
+## Stop and ask
+
+Stop when <missing input, contradictory artefacts, a decision above your authority>.
+Never guess <...>; return what you need instead.
 
 ## Ground rules
 
 - <...>
 
-<!-- Optional, only when tightening defaults:
+<!-- Tighten defaults only where the contract requires it. Last matching rule wins:
+     broad rules first, exceptions after.
+
 permissions:
   - { action: subagent, resource: "*", effect: deny }
   - { action: subagent, resource: "researcher", effect: allow }
-     Last matching rule wins: broad rules first, exceptions after.
+
+     A read-only agent:
+permissions:
+  - { action: edit, resource: "*", effect: deny }
+  - { action: shell, resource: "*", effect: deny }
 -->
 
 ## ---------- agents/claude/<name>.md ----------
@@ -49,13 +75,14 @@ permissions:
 ---
 name: <name>
 description: <Same intent as above, phrased for Claude Code's agent picker.>
-tools: Read, Write, Edit
+tools: Read, Grep, Glob
 model: inherit
+maxTurns: 15
 color: cyan
 ---
 
 <!-- Omit `tools:` to inherit everything (right for a primary agent).
-     Restrict it only for subagents that must not write, run shell, or spawn agents.
+     Restrict it for subagents: a reviewer that cannot write cannot "fix" what it reviews.
      `model:` accepts an alias (sonnet, opus, haiku) or `inherit`.
      Subagents cannot ask the user questions — plan for that in `## Start`. -->
 

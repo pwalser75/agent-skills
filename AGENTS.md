@@ -59,13 +59,13 @@ python3 -m venv .venv
 .venv/bin/pip install -r skills/pdf-builder/scripts/requirements.txt \
                       -r skills/presentation-builder/scripts/requirements.txt
 .venv/bin/python skills/pdf-builder/scripts/make_pdf.py --help
-.venv/bin/python skills/presentation-builder/scripts/make_pptx.py --help
+.venv/bin/python skills/presentation-builder/scripts/make_deck.py --help
 ```
 
 Both accept Markdown on stdin (`-`) as well as a path, which makes quick checks easy:
 
 ```bash
-printf '# Title\n\n- one\n- two\n' | .venv/bin/python skills/presentation-builder/scripts/make_pptx.py - -o /tmp/t.pptx
+printf '# Title\n\n- one\n- two\n' | .venv/bin/python skills/presentation-builder/scripts/make_deck.py - -o /tmp/t.pptx
 ```
 
 ## Never commit

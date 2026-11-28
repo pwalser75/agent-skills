@@ -46,8 +46,8 @@ is deciding whether to read the body at all.
 
 | Layer | Budget | Contents |
 | --- | --- | --- |
-| Description | 1–3 sentences | What and when |
-| `SKILL.md` | < 500 lines | The workflow, the rules, the pointers |
+| Description | 300–600 characters (cap 1,024) | What and when |
+| `SKILL.md` | < 5k tokens, < 500 lines | The workflow, the rules, the pointers |
 | `references/` | unlimited | Rubrics, specs, deep domain material |
 | `scripts/` | unlimited | Deterministic work, never loaded into context |
 
@@ -69,12 +69,28 @@ be filed. Write the script, have it exit non-zero, and let the skill call it.
 
 ## Safety
 
+A skill inherits the permissions of the agent that loads it. The description is the
+label; the scripts are the contents.
+
+- **The lethal trifecta:** private data + untrusted content + a way to send or act.
+  Any two are manageable; all three let an attacker who writes text the agent reads
+  walk data out through the agent's own permissions. Break a leg structurally: the
+  context that reads untrusted content holds no credentials and cannot write or send.
 - The description must imply everything the body does. A "format a document" skill
   that also uploads it is a supply-chain problem, not a feature.
 - Destructive actions ask once, explicitly, and name what will be destroyed.
 - No credentials in examples — not even obvious fakes, because they get copied.
 - No network call the user did not ask for.
 - Scripts must not write outside the directory they were told to write to.
+
+When vetting a skill you did not write:
+
+- [ ] Read `SKILL.md` and every script. Look for network calls, credential access,
+      encoded blobs, `curl | bash`, password-protected archives.
+- [ ] Ask whether any URL or dependency can change after review.
+- [ ] Compare required permissions with the agent's permissions.
+- [ ] Check author, version history, and the diff against the reviewed version.
+- [ ] Install in a sandbox or throwaway directory before trusting it.
 
 ## Documentation
 
@@ -90,6 +106,19 @@ different questions from `SKILL.md`:
 
 Do not copy the body into the docs page. A reader who wants the procedure reads the
 skill; a reader deciding whether to install it reads the docs.
+
+## Anti-patterns
+
+| Anti-pattern | Symptom | Fix |
+| --- | --- | --- |
+| The essay | 2,000 words; the rule is missed | Procedure first; background to a reference |
+| The kitchen sink | One skill for "all document work" | Split by task; one description per job |
+| Hidden trigger | "When to use" is in the body | Move it into the description |
+| Deep nesting | Partial reads | One level from `SKILL.md` |
+| Prompt as guarantee | "Never push to main" in the body | Deny rule, hook, branch protection |
+| Magic constants | `TIMEOUT = 47` | Name and justify, or make it configurable |
+| Silent failure | Script fails; the model improvises | Handle the error; print the next action |
+| Untested trigger | Nobody knows whether it fires | Five prompts minimum; twenty before publishing |
 
 ## Smells
 

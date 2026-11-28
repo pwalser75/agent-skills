@@ -34,6 +34,14 @@ CLAUDE_KEYS = {"name", "description", "tools", "disallowedTools", "model",
                "permissionMode", "maxTurns", "skills", "mcpServers", "hooks",
                "memory", "background", "effort", "color", "isolation",
                "omitClaudeMd", "initialPrompt", "experimental"}
+DANGEROUS_SCRIPT_PATTERNS = (
+    (re.compile(r"\b(?:curl|wget)\b[^\n|]*\|\s*(?:ba|z)?sh\b"),
+     "pipes a download into a shell"),
+    (re.compile(r"base64\s+(?:-d|--decode)[^\n|]*\|\s*(?:ba|z)?sh\b"),
+     "decodes a payload into a shell"),
+)
+FIRST_PERSON_RE = re.compile(r"^\s*(?:I|We)\b|\bI can help\b|\bI'll help\b",
+                             re.IGNORECASE)
 
 
 class Report:
@@ -106,8 +114,46 @@ def check_docs(path: Path, rep: Report, root: Path, readme: str, what: str, iden
     for heading in DOC_HEADINGS:
         if heading not in text:
             rep.error(rel(path, root), f"docs page missing heading: {heading!r}")
+    if "## Limitations" not in text:
+        rep.warn(rel(path, root), "docs page does not say what the thing cannot do")
     if rel(path, root) not in readme:
         rep.error(rel(path, root), "docs page not linked from README.md")
+
+
+def check_scripts(skill_dir: Path, rep: Report, root: Path) -> None:
+    scripts_dir = skill_dir / "scripts"
+    if not scripts_dir.is_dir():
+        return
+    for script in sorted(p for p in scripts_dir.rglob("*") if p.is_file()):
+        if script.suffix not in {".sh", ".bash", ".zsh", ".py", ".js", ".ts"}:
+            continue
+        text = script.read_text(encoding="utf-8", errors="ignore")
+        for pattern, what in DANGEROUS_SCRIPT_PATTERNS:
+            if pattern.search(text):
+                rep.error(rel(script, root), f"unsafe install pattern: {what}")
+        if script.suffix in {".sh", ".bash", ".zsh"} and not text.startswith("#!"):
+            rep.warn(rel(script, root), "shell script has no shebang; how it runs is a guess")
+
+
+def check_reference_depth(skill_dir: Path, rep: Report, root: Path) -> None:
+    ref_dir = skill_dir / "references"
+    if not ref_dir.is_dir():
+        return
+    for ref in sorted(ref_dir.glob("*.md")):
+        text = ref.read_text(encoding="utf-8", errors="ignore")
+        if re.search(r"\]\((?:\.\./)?references/", text):
+            rep.warn(rel(ref, root),
+                     "reference links to another reference; keep one level from SKILL.md")
+
+
+def check_reference_reachability(skill_dir: Path, text: str, rep: Report, root: Path) -> None:
+    ref_dir = skill_dir / "references"
+    if not ref_dir.is_dir():
+        return
+    for ref in sorted(ref_dir.glob("*.md")):
+        if ref.name not in text:
+            rep.warn(rel(ref, root),
+                     "not mentioned in SKILL.md; link it or remove it")
 
 
 def check_skills(root: Path, rep: Report, readme: str) -> None:
@@ -132,8 +178,22 @@ def check_skills(root: Path, rep: Report, readme: str) -> None:
             rep.error(rel(skill_md, root), "missing description (this is the trigger)")
         elif len(desc) < 40:
             rep.error(rel(skill_md, root), f"description too short to discriminate ({len(desc)} chars)")
+        elif len(desc) > 1024:
+            rep.error(rel(skill_md, root),
+                      f"description exceeds the 1,024-character portable cap ({len(desc)} chars)")
         elif len(desc) > 600:
             rep.warn(rel(skill_md, root), f"description long, may be truncated ({len(desc)} chars)")
+        if desc and FIRST_PERSON_RE.search(desc):
+            rep.warn(rel(skill_md, root),
+                     "description is first person; write it third person for the selector")
+
+        name = meta.get("name", "")
+        if not name:
+            rep.warn(rel(skill_md, root), "no 'name' in frontmatter")
+        elif len(name) > 64:
+            rep.error(rel(skill_md, root), "name exceeds the 64-character portable limit")
+        elif re.search(r"anthropic|claude", name, re.IGNORECASE):
+            rep.error(rel(skill_md, root), "name uses a reserved vendor word")
 
         lines = text.count("\n") + 1
         if lines > 500:
@@ -147,6 +207,9 @@ def check_skills(root: Path, rep: Report, readme: str) -> None:
                      f"frontmatter name '{meta['name']}' differs from directory id '{ident}'")
 
         check_path_refs(skill_dir, text, rep, root)
+        check_scripts(skill_dir, rep, root)
+        check_reference_depth(skill_dir, rep, root)
+        check_reference_reachability(skill_dir, text, rep, root)
         check_secrets_and_placeholders(skill_md, text, rep, root)
         for extra in skill_dir.rglob("*"):
             if extra.is_file() and extra.suffix in {".md", ".py", ".sh"} and extra != skill_md:
@@ -157,6 +220,7 @@ def check_skills(root: Path, rep: Report, readme: str) -> None:
 
 
 def check_agents(root: Path, rep: Report, readme: str) -> None:
+    seen_docs: set[str] = set()
     for tool, allowed in (("opencode", OPENCODE_KEYS), ("claude", CLAUDE_KEYS)):
         agent_dir = root / "agents" / tool
         if not agent_dir.is_dir():
@@ -171,6 +235,9 @@ def check_agents(root: Path, rep: Report, readme: str) -> None:
 
             if "description" not in meta or len(meta["description"]) < 20:
                 rep.error(rel(path, root), "missing or too-short description")
+            elif FIRST_PERSON_RE.search(meta["description"]):
+                rep.warn(rel(path, root),
+                         "description is first person; write it third person for the selector")
 
             unknown = set(meta) - allowed
             if unknown:
@@ -188,7 +255,9 @@ def check_agents(root: Path, rep: Report, readme: str) -> None:
                 rep.warn(rel(path, root), f"no counterpart agents/{counterpart.parent.name}/{stem}.md")
 
             check_secrets_and_placeholders(path, text, rep, root)
-            check_docs(root / "docs" / "agents" / f"{stem}.md", rep, root, readme, "agent", stem)
+            if stem not in seen_docs:
+                check_docs(root / "docs" / "agents" / f"{stem}.md", rep, root, readme, "agent", stem)
+                seen_docs.add(stem)
 
 
 def check_plugin(root: Path, rep: Report) -> None:

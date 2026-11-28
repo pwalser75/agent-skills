@@ -52,6 +52,7 @@ except ImportError:  # pragma: no cover
 
 # Humanist sans-serifs in the spirit of Frutiger, all open-licensed.
 FAMILIES: dict[str, tuple[str, ...]] = {
+    "lato": ("Lato",),
     "source-sans": ("Source Sans 3", "SourceSans3", "SourceSansPro", "Source Sans Pro"),
     "inter": ("Inter",),
     "plex": ("IBM Plex Sans", "IBMPlexSans"),
@@ -59,6 +60,8 @@ FAMILIES: dict[str, tuple[str, ...]] = {
     "dejavu": ("DejaVu Sans", "DejaVuSans"),
     "noto": ("Noto Sans", "NotoSans"),
 }
+# Tried in order when --font is not given.
+PREFERRED = ("lato", "source-sans", "inter", "plex", "fira", "noto", "dejavu")
 MONO_CANDIDATES = ("JetBrains Mono", "JetBrainsMono", "IBM Plex Mono", "IBMPlexMono",
                    "Source Code Pro", "SourceCodePro", "Fira Mono", "FiraMono",
                    "DejaVu Sans Mono", "DejaVuSansMono")
@@ -127,6 +130,8 @@ def _pick(candidates: list[Path], bold: bool, italic: bool) -> Path | None:
             score += 2
         if any(word in name for word in ("light", "thin", "black", "heavy", "condensed")):
             score -= 3
+        if any(word in name for word in ("semibold", "demibold", "extrabold", "ultrabold")):
+            score -= 1  # prefer the plain Bold face when both exist
         scored.append((score, path))
     return max(scored)[1] if scored else None
 
@@ -392,9 +397,9 @@ def main() -> int:
     ap.add_argument("-o", "--output", default=None, help="PDF path (default: input with .pdf)")
     ap.add_argument("--title", default=None)
     ap.add_argument("--author", default=None)
-    ap.add_argument("--font", default="source-sans",
-                    help="family alias (source-sans, inter, plex, fira, dejavu, noto) "
-                         "or path to a .ttf/.otf")
+    ap.add_argument("--font", default=None,
+                    help="family alias (lato, source-sans, inter, plex, fira, dejavu, noto) "
+                         "or path to a .ttf. Default: Lato, then the rest of that list")
     ap.add_argument("--ttf", default=None, help="alias for --font <path>")
     ap.add_argument("--line-spacing", type=float, default=1.62, help="body leading (default 1.62)")
     ap.add_argument("--font-size", type=float, default=11.0)
@@ -404,14 +409,22 @@ def main() -> int:
     args = ap.parse_args()
 
     spec = args.ttf or args.font
-    regular, bold, italic, bold_italic = resolve_family(spec)
-    if regular is None:
-        print(f"warning: no font found for '{spec}'; falling back to Helvetica.\n"
-              "         Install Source Sans 3 (open licence) or pass --font <path.ttf>.",
-              file=sys.stderr)
-        body_font = "Helvetica"
-    else:
+    candidates = [spec] if spec else list(PREFERRED)
+    body_font = "Helvetica"
+    for candidate in candidates:
+        regular, bold, italic, bold_italic = resolve_family(candidate)
+        if regular is None:
+            continue
         body_font = register(regular, bold, italic, bold_italic, "DocBody")
+        if body_font == "Helvetica":
+            continue
+        if spec is None and candidate != PREFERRED[0]:
+            print(f"note: no {PREFERRED[0]} found; using {regular.stem}", file=sys.stderr)
+        break
+    else:
+        print("warning: no embeddable font found; falling back to Helvetica.\n"
+              "         Install Lato (open licence) or pass --font <path.ttf>.",
+              file=sys.stderr)
 
     mono_files = [p for p in _font_files()
                   if any(_matches(p.stem, m) for m in MONO_CANDIDATES)]
