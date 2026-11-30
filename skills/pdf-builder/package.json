@@ -1,0 +1,18 @@
+{
+  "name": "pdf-builder",
+  "private": true,
+  "version": "2.0.0",
+  "description": "HTML/CSS paged-media PDF pipeline (Vivliostyle + Fira)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node scripts/render.mjs",
+    "specimen": "node scripts/specimen.mjs",
+    "inspect": "python3 scripts/inspect_pdf.py"
+  },
+  "dependencies": {
+    "@vivliostyle/cli": "11.6.0"
+  }
+}

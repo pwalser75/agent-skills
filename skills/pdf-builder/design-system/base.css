@@ -1,0 +1,311 @@
+/* ==========================================================================
+   pdf-builder design system — base
+   Page model, typography, layout and components. Themes override tokens only.
+   Rendering: Vivliostyle (Chromium + CSS Paged Media). Fonts: Fira.
+   ========================================================================== */
+
+/* --------------------------------------------------------------- fonts ---
+   Fira Sans / Fira Mono, bundled as TTF so Chromium embeds CID TrueType
+   rather than Type 3 subsets. OFL 1.1, see assets/fonts/OFL.txt. */
+
+@font-face { font-family: "Fira Sans"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Fira Sans"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraSans-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Fira Sans"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraSans-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Fira Sans"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Fira Sans"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Fira Mono"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraMono-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Fira Mono"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraMono-Bold.ttf") format("truetype"); font-weight: 700; }
+
+/* -------------------------------------------------------------- tokens --- */
+
+:root {
+  --paper: #ffffff;
+  --ink: #16181c;
+  --soft: #4a5058;
+  --muted: #7b828c;
+  --rule: #d6d9de;
+  --accent: #8c3a2b;
+  --accent-paper: #f5efe9;
+
+  --body: 10pt;
+  --leading: 1.55;
+  --measure: 66ch;
+  --h1: 26pt;
+  --h2: 14pt;
+  --h3: 11pt;
+
+  --mx: 22mm;
+  --my: 22mm;
+
+  --gutter: 8mm;
+  --note-size: 8.2pt;
+}
+
+/* ----------------------------------------------------------- page model --- */
+
+@page {
+  size: A4;
+  margin: var(--my) var(--mx) 20mm;
+
+  @top-left {
+    content: string(doctitle);
+    font-family: "Fira Sans"; font-size: 7pt; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    vertical-align: bottom; padding-bottom: 3mm;
+  }
+  @top-right {
+    content: string(section);
+    font-family: "Fira Sans"; font-size: 7pt; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    vertical-align: bottom; padding-bottom: 3mm;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: "Fira Sans"; font-size: 8pt; font-weight: 500;
+    color: var(--muted); vertical-align: top; padding-top: 4mm;
+  }
+  @footnote {
+    border-top: 0.4pt solid var(--rule);
+    margin-top: 6mm; padding-top: 2.5mm;
+    font-size: 7.6pt; line-height: 1.4; color: var(--soft);
+  }
+}
+
+@page cover {
+  margin: 0;
+  background: var(--cover-bg, #1b1d21);
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-right { content: none; }
+}
+
+@page plain {
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* The first page carries a masthead or cover; a running head would repeat it. */
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
+/* ----------------------------------------------------------- typography --- */
+
+html {
+  font-family: "Fira Sans", sans-serif;
+  color: var(--ink);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+
+body {
+  margin: 0;
+  font-size: var(--body);
+  line-height: var(--leading);
+  hyphens: auto;
+}
+
+p { margin: 0 0 0.55em; orphans: 2; widows: 2; }
+p + p { text-indent: 0; }
+
+a { color: var(--accent); text-decoration: none; }
+strong { font-weight: 600; }
+em { font-style: italic; }
+small, .small { font-size: var(--note-size); color: var(--soft); }
+
+code, kbd, pre {
+  font-family: "Fira Mono", monospace;
+  font-size: 0.9em;
+}
+code { background: #f2f3f5; padding: 0.1em 0.28em; border-radius: 1pt; }
+pre {
+  background: #f7f8f9; border-left: 1.2pt solid var(--rule);
+  padding: 4mm 5mm; line-height: 1.45; overflow-wrap: break-word;
+  break-inside: avoid;
+}
+pre code { background: none; padding: 0; }
+
+blockquote {
+  margin: 6mm 0; padding-left: 6mm;
+  border-left: 1.4pt solid var(--accent);
+  font-size: 1.12em; line-height: 1.4; color: var(--soft);
+}
+
+ul, ol { margin: 0 0 0.6em; padding-left: 1.15em; }
+li { margin-bottom: 0.18em; }
+li::marker { color: var(--muted); }
+
+hr { border: 0; border-top: 0.4pt solid var(--rule); margin: 6mm 0; }
+
+/* Headings: VFM sectionizes Markdown into section.level1/2/3. */
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  break-after: avoid;
+  margin: 0;
+}
+h1 { font-size: var(--h1); margin-bottom: 6mm; string-set: section content(); }
+h2 { font-size: var(--h2); margin: 7mm 0 2.5mm; }
+h3 { font-size: var(--h3); margin: 5mm 0 1.5mm; }
+h4 { font-size: var(--body); margin: 4mm 0 1mm; text-transform: uppercase; letter-spacing: 0.06em; font-size: 8pt; color: var(--soft); }
+
+/* --------------------------------------------------------------- pages --- */
+
+section.level1 {
+  break-before: page;
+  bookmark-level: 1;
+  bookmark-label: content(text);
+}
+section.level1:first-of-type { break-before: auto; }
+section.level2 > h2 { bookmark-level: 2; bookmark-label: content(text); }
+section.level3 > h3 { bookmark-level: 3; bookmark-label: content(text); }
+
+.chapter { break-before: page; }
+.chapter:first-of-type { break-before: auto; }
+.chapter h1 { string-set: section content(); bookmark-level: 1; bookmark-label: content(text); }
+
+.cover { page: cover; bookmark-level: none; }
+.cover-title { string-set: doctitle content(); }
+
+/* Masthead: the default opener for short documents, no separate cover. */
+.masthead {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 0.6pt solid var(--ink);
+  padding-bottom: 2.5mm; margin-bottom: 10mm;
+  font-size: 7.6pt; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--soft);
+}
+.masthead-title { font-weight: 600; color: var(--ink); string-set: doctitle content(); }
+
+/* --------------------------------------------------------------- cover --- */
+
+.cover {
+  height: 297mm; box-sizing: border-box;
+  padding: 34mm 26mm;
+  display: flex; flex-direction: column; justify-content: space-between;
+  color: var(--cover-ink, #f4f1ea);
+  background: var(--cover-bg, #1b1d21);
+}
+.cover-kicker { margin: 0; font-size: 8pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cover-muted, #b9a89a); }
+.cover-title { margin: 0; font-size: var(--cover-title, 60pt); line-height: 1.02; letter-spacing: -0.02em; font-weight: 700; }
+.cover-meta { margin: 0; font-size: 8.5pt; color: var(--cover-muted, #cfc6ba); }
+
+/* ----------------------------------------------------------------- toc --- */
+
+.toc { page: plain; bookmark-level: none; margin-top: 4mm; }
+.toc-title { font-size: 22pt; margin: 0 0 10mm; font-weight: 600; letter-spacing: -0.015em; string-set: section ""; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { border-bottom: 0.3pt solid var(--rule); padding: 3mm 0; }
+.toc li.l2 a { padding-left: 5mm; font-size: 9pt; color: var(--soft); }
+.toc li.l3 a { padding-left: 10mm; font-size: 8.4pt; color: var(--muted); }
+.toc a { color: var(--ink); }
+.toc a::after {
+  content: leader(".") " " target-counter(attr(href), page);
+  color: var(--muted); font-weight: 500;
+}
+
+/* --------------------------------------------------------- page pieces --- */
+
+.cols { columns: 2; column-gap: var(--gutter); }
+.cols p { margin-bottom: 0.6em; }
+.cols > h2:first-child { margin-top: 0; }
+
+.drop::first-letter {
+  initial-letter: 3;
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 1.2mm;
+}
+
+.margin-note {
+  float: right; clear: right;
+  width: 38mm; margin: 0 0 4mm 6mm;
+  font-size: var(--note-size); line-height: 1.4; color: var(--soft);
+}
+
+/* ------------------------------------------------------------- figures --- */
+
+figure { margin: 6mm 0; break-inside: avoid; }
+figure img { width: 100%; height: auto; display: block; }
+figcaption { margin-top: 2mm; font-size: var(--note-size); line-height: 1.35; color: var(--soft); }
+img { max-width: 100%; }
+
+/* -------------------------------------------------------------- tables --- */
+
+table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 4mm 0 5mm; }
+caption { caption-side: top; text-align: left; font-size: var(--note-size); color: var(--muted); padding-bottom: 2mm; }
+th, td { text-align: left; padding: 2.1mm 2mm; border-bottom: 0.3pt solid var(--rule); vertical-align: top; }
+thead th {
+  font-weight: 600; font-size: 7.4pt; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--soft); border-bottom: 0.7pt solid var(--ink);
+}
+tbody tr:last-child td { border-bottom: none; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------ callouts --- */
+
+.callout {
+  break-inside: avoid;
+  margin: 5mm 0; padding: 3mm 0 3mm 5mm;
+  border-left: 1.6pt solid var(--accent);
+  background: var(--accent-paper);
+}
+.callout p { margin: 0; }
+.callout-label {
+  font-size: 7.2pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.2mm !important;
+}
+.callout-note, .callout-info { border-left-color: var(--rule); background: #f7f8f9; }
+.callout-note .callout-label, .callout-info .callout-label { color: var(--soft); }
+.callout-warning, .callout-danger { border-left-color: #a8531f; background: #fbf3ec; }
+.callout-warning .callout-label, .callout-danger .callout-label { color: #a8531f; }
+.callout-tip, .callout-takeaway { border-left-color: #2f6b4f; background: #f1f6f2; }
+.callout-tip .callout-label, .callout-takeaway .callout-label { color: #2f6b4f; }
+
+/* ---------------------------------------------------------- components --- */
+
+.stats { display: flex; gap: 8mm; margin: 6mm 0; break-inside: avoid; }
+.stat { flex: 1; border-top: 1.2pt solid var(--ink); padding-top: 2.5mm; }
+.stat b { display: block; font-size: 20pt; line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; }
+.stat span { display: block; margin-top: 1.5mm; font-size: var(--note-size); color: var(--soft); }
+
+.bars { margin: 6mm 0; break-inside: avoid; }
+.bar-row { display: flex; align-items: center; gap: 4mm; padding: 1.6mm 0; border-bottom: 0.3pt solid var(--rule); font-size: 8.6pt; }
+.bar-row span { width: 60mm; }
+.bar-row i { display: block; height: 1.6mm; background: var(--accent); }
+.bar-row b { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.swatches { display: flex; gap: 4mm; margin: 6mm 0; break-inside: avoid; }
+.swatch-item { flex: 1; }
+.swatch { height: 22mm; display: flex; align-items: flex-end; padding: 2mm; font-size: 7pt; font-family: "Fira Mono", monospace; }
+.swatch span { color: #fff; mix-blend-mode: difference; }
+.swatch-name { margin-top: 2mm; font-size: 8.6pt; font-weight: 600; }
+.swatch-role { font-size: 7.6pt; color: var(--muted); }
+
+.pullquote {
+  margin: 8mm 0; padding: 0 0 0 6mm;
+  border-left: 2pt solid var(--accent);
+  font-size: 15pt; line-height: 1.3; letter-spacing: -0.01em;
+  color: var(--ink); break-inside: avoid;
+}
+
+.specimen { display: flex; align-items: baseline; gap: 6mm; margin: 6mm 0 2mm; }
+.specimen-glyph { font-size: 64pt; line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
+.specimen-family { font-size: 8pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.note { font-size: var(--note-size); color: var(--soft); }
+
+/* ------------------------------------------------------------ footnotes --- */
+
+.fn, .footnote { float: footnote; font-size: 7.6pt; line-height: 1.4; }
+::footnote-call { font-size: 62%; vertical-align: super; line-height: 0; color: var(--accent); font-weight: 600; }
+::footnote-marker { font-weight: 600; color: var(--accent); }
+
+/* -------------------------------------------------------------- print --- */
+
+@media print {
+  a { color: var(--ink); }
+  .callout-note, .callout-info { background: transparent; }
+}

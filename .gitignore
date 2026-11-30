@@ -27,3 +27,6 @@ desktop.ini
 
 # Note: skills/*/assets/fonts/*.ttf are intentionally NOT ignored.
 # If you commit a font for deterministic rendering, commit its licence too.
+
+# Node dependencies for skills that ship a package.json
+node_modules/

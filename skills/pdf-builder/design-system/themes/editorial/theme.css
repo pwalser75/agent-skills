@@ -1,0 +1,21 @@
+/* editorial — warm accent, generous margins, cover-led.
+   Token overrides only; structure lives in ../base.css. */
+
+:root {
+  --accent: #8c3a2b;
+  --accent-paper: #f6efe9;
+  --ink: #16181c;
+  --soft: #4a5058;
+  --muted: #7b828c;
+  --rule: #d9dade;
+
+  --body: 10pt;
+  --leading: 1.55;
+  --mx: 22mm;
+  --my: 22mm;
+
+  --cover-bg: #1b1d21;
+  --cover-ink: #f4f1ea;
+  --cover-muted: #c9beb2;
+  --cover-title: 58pt;
+}

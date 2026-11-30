@@ -1,28 +1,31 @@
 #!/usr/bin/env python3
-"""Smoke-test a PDF: fonts, metadata, outline, links, images, blank pages.
+"""Inspect a PDF before delivery: fonts, boxes, tagging, outline, text, images.
 
-Usage:
     python3 inspect_pdf.py document.pdf
-    python3 inspect_pdf.py document.pdf --strict   # non-embedded fonts are errors
+    python3 inspect_pdf.py document.pdf --json     # structured, for an agent
+    python3 inspect_pdf.py document.pdf --strict   # warnings become failures
+
+Exit codes: 0 pass (warnings allowed unless --strict), 1 failure, 2 unreadable.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
 try:
     from pypdf import PdfReader
 except ImportError:  # pragma: no cover
-    sys.exit("pypdf is not installed.\n  .venv/bin/pip install -r requirements.txt")
+    sys.exit("pypdf is not installed.\n  pip install -r scripts/requirements.txt")
 
-A4 = (595.0, 842.0)
-LETTER = (612.0, 792.0)
-A5 = (420.0, 595.0)
-SQUARE = (595.0, 595.0)
-KNOWN = (A4, (A4[1], A4[0]), LETTER, (LETTER[1], LETTER[0]), A5,
-         (A5[1], A5[0]), SQUARE)
+PAPERS = {
+    "A4": (595.0, 842.0),
+    "A5": (420.0, 595.0),
+    "Letter": (612.0, 792.0),
+    "Square 210": (595.0, 595.0),
+}
 BASE14 = {
     "Helvetica", "Helvetica-Bold", "Helvetica-Oblique", "Helvetica-BoldOblique",
     "Times-Roman", "Times-Bold", "Times-Italic", "Times-BoldItalic",
@@ -31,55 +34,68 @@ BASE14 = {
 }
 
 
+def obj(value):
+    return value.get_object() if hasattr(value, "get_object") else value
+
+
+def paper_name(width: float, height: float) -> str | None:
+    for name, (w, h) in PAPERS.items():
+        if (abs(width - w) < 2 and abs(height - h) < 2) or (abs(width - h) < 2 and abs(height - w) < 2):
+            return name
+    return None
+
+
 def walk_outline(items) -> int:
     count = 0
     for item in items or []:
-        if isinstance(item, list):
-            count += walk_outline(item)
-        else:
-            count += 1
+        count += walk_outline(item) if isinstance(item, list) else 1
     return count
 
 
-def font_report(reader: PdfReader):
-    fonts: dict[str, dict] = {}
+def font_report(reader: PdfReader) -> list[dict]:
+    found: dict[tuple[str, str], dict] = {}
     for page in reader.pages:
-        resources = page.get("/Resources") or {}
-        resource = resources.get_object() if hasattr(resources, "get_object") else resources
-        page_fonts = resource.get("/Font") or {}
-        page_fonts = page_fonts.get_object() if hasattr(page_fonts, "get_object") else page_fonts
-        for _, font in page_fonts.items():
-            f = font.get_object() if hasattr(font, "get_object") else font
+        resources = obj(page.get("/Resources")) or {}
+        for _, font in (obj(resources.get("/Font")) or {}).items():
+            f = obj(font)
+            subtype = str(f.get("/Subtype", "")).lstrip("/")
             base = str(f.get("/BaseFont", "")).lstrip("/")
             if "+" in base:
                 base = base.split("+", 1)[1]
-            descriptor = f.get("/FontDescriptor")
-            if descriptor is None and f.get("/Subtype") == "/Type0":
-                descendants = f.get("/DescendantFonts") or []
-                descendants = descendants.get_object() if hasattr(descendants, "get_object") else descendants
+            descriptor = obj(f.get("/FontDescriptor"))
+            if descriptor is None and subtype == "Type0":
+                descendants = obj(f.get("/DescendantFonts")) or []
                 if descendants:
-                    desc_font = descendants[0]
-                    desc_font = desc_font.get_object() if hasattr(desc_font, "get_object") else desc_font
-                    descriptor = desc_font.get("/FontDescriptor")
-            descriptor = descriptor.get_object() if hasattr(descriptor, "get_object") else descriptor
+                    descriptor = obj(obj(descendants[0]).get("/FontDescriptor"))
             embedded = bool(descriptor and any(
                 key in descriptor for key in ("/FontFile", "/FontFile2", "/FontFile3")
             ))
-            if f.get("/Subtype") == "/Type3":
-                embedded = True
-            entry = fonts.setdefault(base, {"embedded": embedded, "pages": set()})
+            entry = found.setdefault(
+                (base, subtype),
+                {"name": base, "type": subtype, "embedded": embedded},
+            )
             entry["embedded"] = entry["embedded"] or embedded
-            entry["pages"].add(page.page_number if hasattr(page, "page_number") else 0)
-    return fonts
+    return sorted(found.values(), key=lambda f: f["name"])
+
+
+def is_tagged(reader: PdfReader) -> bool:
+    root = reader.trailer.get("/Root")
+    mark_info = obj(obj(root).get("/MarkInfo")) if root else None
+    return bool(mark_info and mark_info.get("/Marked"))
+
+
+def page_box(page, key: str):
+    value = page.get(key)
+    return [round(float(v), 1) for v in obj(value)] if value else None
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Inspect a PDF before delivery.")
-    ap.add_argument("pdf", help="PDF file")
-    ap.add_argument("--strict", action="store_true",
-                    help="treat non-embedded fonts as errors")
-    ap.add_argument("--min-chars", type=int, default=20,
-                    help="flag pages with fewer extractable characters (default 20)")
+    ap.add_argument("pdf")
+    ap.add_argument("--json", action="store_true", help="machine-readable report")
+    ap.add_argument("--strict", action="store_true", help="warnings fail the run")
+    ap.add_argument("--min-chars", type=int, default=1,
+                    help="flag pages with fewer extractable characters (default 1)")
     args = ap.parse_args()
 
     path = Path(args.pdf)
@@ -89,92 +105,124 @@ def main() -> int:
         print(f"ERROR  cannot read {path}: {exc}")
         return 2
 
-    errors: list[str] = []
-    warnings: list[str] = []
-
     pages = len(reader.pages)
-    print(f"file       {path}")
-    print(f"pages      {pages}")
-    print(f"size       {path.stat().st_size / 1024:.0f} KiB")
+    issues: list[dict] = []
+
+    def add(severity: str, kind: str, description: str, page: int | None = None):
+        issues.append({"severity": severity, "type": kind, "page": page, "description": description})
 
     if pages == 0:
-        errors.append("document has no pages")
+        add("error", "structure", "document has no pages")
 
-    width = float(reader.pages[0].mediabox.width) if pages else 0
-    height = float(reader.pages[0].mediabox.height) if pages else 0
-    print(f"page size  {width:.0f} × {height:.0f} pt")
-    if pages and not any(abs(width - w) < 2 and abs(height - h) < 2 for w, h in KNOWN):
-        warnings.append("page size is not A4, A5 or Letter")
+    width = float(reader.pages[0].mediabox.width) if pages else 0.0
+    height = float(reader.pages[0].mediabox.height) if pages else 0.0
+    paper = paper_name(width, height)
+    if pages and not paper:
+        add("warning", "page-size", f"media box {width:.0f}×{height:.0f} pt is not a standard paper size")
 
     meta = reader.metadata or {}
     title = str(meta.get("/Title", "")).strip()
     author = str(meta.get("/Author", "")).strip()
-    print(f"title      {title or '(missing)'}")
-    print(f"author     {author or '(missing)'}")
     if not title:
-        warnings.append("missing document title in metadata")
+        add("warning", "metadata", "missing document title")
     if not author:
-        warnings.append("missing author in metadata")
+        add("info", "metadata", "missing author")
 
     outline = walk_outline(reader.outline)
-    print(f"bookmarks  {outline}")
     if pages > 10 and outline == 0:
-        warnings.append("document is over 10 pages but has no bookmarks")
+        add("warning", "bookmarks", "document is over 10 pages but has no PDF bookmarks")
 
     fonts = font_report(reader)
-    print("fonts")
-    for name, info in sorted(fonts.items()):
-        base14 = name.split("-")[0] in BASE14
-        status = "embedded" if info["embedded"] else ("base-14" if base14 else "NOT embedded")
-        print(f"  {status:<12} {name}")
-        if not info["embedded"] and not base14:
-            message = f"font not embedded: {name}"
-            if args.strict:
-                errors.append(message)
-            else:
-                warnings.append(message)
+    for font in fonts:
+        if not font["embedded"] and font["name"].split("-")[0] not in BASE14:
+            add("error" if args.strict else "warning", "font", f"font not embedded: {font['name']}")
+        if font["type"] == "Type3":
+            add("warning", "font",
+                f"Type 3 font: {font['name']} (prefer CID TrueType for print)")
 
-    links = 0
-    images = 0
-    low_pages: list[int] = []
+    tagged = is_tagged(reader)
+    if not tagged:
+        add("warning", "accessibility", "PDF is not tagged")
+
+    trim = page_box(reader.pages[0], "/TrimBox") if pages else None
+    bleed = page_box(reader.pages[0], "/BleedBox") if pages else None
+
+    links = images = 0
+    blank: list[int] = []
+    low: list[int] = []
     for index, page in enumerate(reader.pages, start=1):
-        text = page.extract_text() or ""
-        if len(text.strip()) < args.min_chars:
-            low_pages.append(index)
-        resources = page.get("/Resources") or {}
-        resource = resources.get_object() if hasattr(resources, "get_object") else resources
-        xobjects = resource.get("/XObject") or {}
-        xobjects = xobjects.get_object() if hasattr(xobjects, "get_object") else xobjects
-        for _, xobj in xobjects.items():
-            obj = xobj.get_object() if hasattr(xobj, "get_object") else xobj
-            if obj.get("/Subtype") == "/Image":
+        text = (page.extract_text() or "").strip()
+        if not text:
+            blank.append(index)
+        elif len(text) < args.min_chars:
+            low.append(index)
+        resources = obj(page.get("/Resources")) or {}
+        for _, xobj in (obj(resources.get("/XObject")) or {}).items():
+            if obj(xobj).get("/Subtype") == "/Image":
                 images += 1
-        annots = page.get("/Annots") or []
-        annots = annots.get_object() if hasattr(annots, "get_object") else annots
-        for annot in annots:
-            a = annot.get_object() if hasattr(annot, "get_object") else annot
-            if a.get("/Subtype") == "/Link":
-                links += 1
+        annots = obj(page.get("/Annots")) or []
+        links += sum(1 for a in annots if obj(a).get("/Subtype") == "/Link")
 
-    print(f"links      {links}")
-    print(f"images     {images}")
-    if low_pages:
-        print("low text   pages " + ", ".join(map(str, low_pages)))
-        warnings.append("pages with little extractable text: " + ", ".join(map(str, low_pages)))
+    for page in blank:
+        add("error", "blank-page", "page has no extractable text", page)
+    for page in low:
+        add("info", "text", "page has very little text (cover?)", page)
 
-    if errors:
-        print("\nERROR")
-        for message in errors:
-            print(f"  {message}")
-    if warnings:
-        print("\nWARN")
-        for message in warnings:
-            print(f"  {message}")
-    if not errors and not warnings:
-        print("\nPASS  no issues found")
-    elif not errors:
-        print("\nPASS WITH WARNINGS")
-    return 1 if errors else 0
+    report = {
+        "file": str(path),
+        "pages": pages,
+        "size": {"name": paper, "width_pt": round(width, 1), "height_pt": round(height, 1)},
+        "trim_box": trim,
+        "bleed_box": bleed,
+        "metadata": {"title": title, "author": author},
+        "bookmarks": outline,
+        "tagged": tagged,
+        "fonts": fonts,
+        "links": links,
+        "images": images,
+        "blank_pages": blank,
+        "issues": issues,
+        "status": "fail" if any(i["severity"] == "error" for i in issues)
+        else ("warning" if any(i["severity"] == "warning" for i in issues) else "pass"),
+    }
+
+    if args.json:
+        print(json.dumps(report, indent=2))
+    else:
+        print(f"file       {path}")
+        print(f"pages      {pages}")
+        print(f"size       {paper or 'custom'}  {width:.0f} × {height:.0f} pt  ({path.stat().st_size / 1024:.0f} KiB)")
+        if trim:
+            print(f"trim       {trim[2] - trim[0]:.0f} × {trim[3] - trim[1]:.0f} pt")
+        if bleed:
+            print(f"bleed      {bleed[2] - bleed[0]:.0f} × {bleed[3] - bleed[1]:.0f} pt")
+        print(f"title      {title or '(missing)'}")
+        print(f"author     {author or '(missing)'}")
+        print(f"bookmarks  {outline}")
+        print(f"tagged     {'yes' if tagged else 'no'}")
+        print("fonts")
+        for font in fonts:
+            status = "embedded" if font["embedded"] else "NOT embedded"
+            print(f"  {status:<12} {font['type']:<12} {font['name']}")
+        print(f"links      {links}")
+        print(f"images     {images}")
+        if blank:
+            print("blank      pages " + ", ".join(map(str, blank)))
+
+        errors = [i for i in issues if i["severity"] == "error"]
+        warnings = [i for i in issues if i["severity"] == "warning"]
+        for severity, group in (("ERROR", errors), ("WARN", warnings)):
+            if group:
+                print(f"\n{severity}")
+                for issue in group:
+                    where = f" (page {issue['page']})" if issue["page"] else ""
+                    print(f"  {issue['description']}{where}")
+        if not errors and not warnings:
+            print("\nPASS  no issues found")
+
+    if args.strict:
+        return 1 if any(i["severity"] in ("error", "warning") for i in issues) else 0
+    return 1 if any(i["severity"] == "error" for i in issues) else 0
 
 
 if __name__ == "__main__":
