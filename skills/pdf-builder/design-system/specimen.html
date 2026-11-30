@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PDF Builder — design specimen</title>
+<meta name="author" content="pdf-builder">
+</head>
+<body>
+
+<section class="cover">
+  <p class="cover-kicker">Design system · v2.0 · A4</p>
+  <h1 class="cover-title">The Fira <br>Specimen</h1>
+  <p class="cover-meta">pdf-builder · Vivliostyle 11.6 · seven weights of one family</p>
+</section>
+
+<nav class="toc">
+  <h1 class="toc-title">Contents</h1>
+  <ol>
+    <li class="l1"><a href="#typography">Typography</a></li>
+    <li class="l1"><a href="#furniture">Page furniture</a></li>
+    <li class="l1"><a href="#components">Components</a></li>
+    <li class="l1"><a href="#data">Data</a></li>
+    <li class="l1"><a href="#figures">Figures</a></li>
+    <li class="l1"><a href="#delivery">Delivery</a></li>
+  </ol>
+</nav>
+
+<section class="chapter" id="typography">
+  <p class="kicker">01 — Type</p>
+  <h1>Typography</h1>
+  <p class="lead">A specimen is not a brochure. It is the instrument panel: every
+  size, weight, rule and space the system can produce, shown once, on the paper
+  it was designed for.</p>
+
+  <div class="cols">
+    <p class="drop">The body is Fira Sans at ten points with one and a half
+    leading. Fira is wider than the humanist sans it replaces, so the measure
+    runs to about sixty-six characters and the type sits a little tighter.
+    <strong>Semibold</strong> carries emphasis, <em>italic</em> carries asides,
+    and <code>mono</code> carries anything a machine wrote.</p>
+    <p>Headings are the same family, one or two steps heavier, with tracking
+    pulled in at display sizes. There is no second typeface: hierarchy comes
+    from size, weight and space, never from a new face.</p>
+    <p>Quotation marks are curly, figures are tabular in tables, and hyphens are
+    left to the engine. The page is set ragged right, because justified text at
+    this measure opens rivers that no amount of tweaking closes.</p>
+  </div>
+
+  <h2>The scale</h2>
+  <p>Three levels are enough for a report. A fourth exists for the small
+  uppercase label that opens a section, and a fifth for the folio. If a document
+  needs six, it is two documents.</p>
+
+  <h3>Section heading</h3>
+  <p>Body paragraphs follow section headings at four millimetres. The gap
+  between paragraphs is slightly more than half a line, so a page of prose
+  reads as a block with rhythm rather than a list of fragments.</p>
+
+  <h4>LABEL HEADING</h4>
+  <p>Uppercase and tracked, used for the quiet furniture: table heads, callout
+  labels, running heads, the kicker above a title.</p>
+
+  <blockquote class="pullquote">One idea per page. If a page has two centres,
+  it has none.</blockquote>
+
+  <div class="specimen">
+    <span class="specimen-glyph">Aa</span>
+    <span class="specimen-family">Fira Sans · 400 / 500 / 600 / 700</span>
+  </div>
+  <p class="note">One family, four weights, a real italic and lining figures.
+  Fira Sans has no true small caps; labels are set in uppercase with tracking
+  rather than letting the browser synthesise a smaller capital.</p>
+</section>
+
+<section class="chapter" id="furniture">
+  <p class="kicker">02 — Page</p>
+  <h1>Page furniture</h1>
+  <p class="lead">The running head names the document on the left and the
+  chapter on the right. The folio sits at the outer bottom corner. None of it
+  appears on the cover, and none of it appears twice on the first page.</p>
+
+  <div class="chapter-body">
+    <div class="prose">
+      <p>Furniture is set at seven points, uppercase, tracked eight hundredths of an
+      em, in the muted grey. It should be almost invisible until someone looks for
+      it. When it competes with the text, the page has two voices and the text
+      loses.<span class="fn">Footnotes float to the foot of the page that calls
+      them: this one was set with <code>float: footnote</code>, not collected at
+      the end of the document.</span></p>
+
+      <p>The text block runs from a twenty-two millimetre margin on all four sides
+      at A4, which yields a measure of roughly one hundred and sixty millimetres.
+      Wider margins read as more considered, not as less content.</p>
+
+      <p>Where a note belongs beside the text rather than below it, the marginal
+      column carries it at eight point two, set against the same baseline as the
+      paragraph it qualifies.</p>
+
+      <h2>Pagination</h2>
+      <p>Chapters always start on a new page. Sections do not: a heading that
+      starts halfway down a page is normal, a heading stranded at the bottom is not.
+      The engine keeps two lines with every heading and two lines before every
+      break.</p>
+
+      <p class="small">Small print is for provenance, version numbers and the
+      colophon. It is never used for content the reader is expected to act on.</p>
+    </div>
+
+    <aside class="margin">A margin note is a footnote that never leaves the page.
+    Use one when the reader needs the aside at the exact line, and a footnote when
+    the aside would break the column.</aside>
+  </div>
+</section>
+
+<section class="chapter" id="components">
+  <p class="kicker">03 — Components</p>
+  <h1>Components</h1>
+  <p class="lead">Four callouts, one code block, one list. Each is legible in
+  greyscale and none relies on colour alone: the label says what it is, the rule
+  says how urgent it is.</p>
+
+  <aside class="callout callout-note">
+    <p class="callout-label">Note</p>
+    <p>Background information that qualifies the argument without changing it.
+    Neutral rule, neutral tint.</p>
+  </aside>
+
+  <aside class="callout callout-tip">
+    <p class="callout-label">Tip</p>
+    <p>A shortcut the reader can use immediately. Green rule, because green
+    survives greyscale as a darker value.</p>
+  </aside>
+
+  <aside class="callout callout-warning">
+    <p class="callout-label">Warning</p>
+    <p>Something that costs time or money if ignored. Amber rule, uppercase
+    label, no icon.</p>
+  </aside>
+
+  <aside class="callout callout-takeaway">
+    <p class="callout-label">Key takeaway</p>
+    <p>The one sentence a reader should remember if they read nothing else.</p>
+  </aside>
+
+  <h2>Code</h2>
+  <p>Code is set in Fira Mono at nine points with a hairline rule on the left.
+  No dark panel, no syntax rainbow: a report is not an IDE.</p>
+
+<pre><code>@page {
+  size: A4;
+  margin: 22mm 22mm 20mm;
+  @bottom-right { content: counter(page); }
+}
+
+h1 { string-set: section content(); }</code></pre>
+
+  <h2>Lists</h2>
+  <ul>
+    <li>Deliver the source with the PDF; the source is the editable original.</li>
+    <li>One accent, under five percent of the page.</li>
+    <li>Hairlines instead of boxes, space instead of rules.</li>
+  </ul>
+</section>
+
+<section class="chapter" id="data">
+  <p class="kicker">04 — Data</p>
+  <h1>Data</h1>
+  <p class="lead">Tables carry horizontal rules only, numbers align right with
+  tabular figures, and the caption states the reading rather than the label.</p>
+
+  <table>
+    <caption>Table 1. The system's dials. Values are defaults, not limits.</caption>
+    <thead>
+      <tr><th>Setting</th><th class="num">A4</th><th class="num">A5</th><th class="num">Change</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Body size</td><td class="num">10.0 pt</td><td class="num">9.2 pt</td><td class="num">−0.8</td></tr>
+      <tr><td>Leading</td><td class="num">1.55</td><td class="num">1.45</td><td class="num">−0.10</td></tr>
+      <tr><td>Measure</td><td class="num">66 ch</td><td class="num">48 ch</td><td class="num">−18</td></tr>
+      <tr><td>Margins</td><td class="num">22 mm</td><td class="num">18 mm</td><td class="num">−4</td></tr>
+    </tbody>
+  </table>
+
+  <div class="stats">
+    <div class="stat"><b>66</b><span>characters per line</span></div>
+    <div class="stat"><b>1.55</b><span>body leading</span></div>
+    <div class="stat"><b>4%</b><span>accent share</span></div>
+  </div>
+
+  <div class="bars">
+    <div class="bar-row"><span>Body text</span><span class="track"><i style="width:82%"></i></span><b>10.0 pt</b></div>
+    <div class="bar-row"><span>Captions</span><span class="track"><i style="width:68%"></i></span><b>8.2 pt</b></div>
+    <div class="bar-row"><span>Furniture</span><span class="track"><i style="width:56%"></i></span><b>7.0 pt</b></div>
+    <div class="bar-row"><span>Display</span><span class="track"><i style="width:100%"></i></span><b>30.0 pt</b></div>
+  </div>
+
+  <h2>Palette</h2>
+  <p>Five tokens. The accent is a signal, not a surface, and the paper is always
+  white on the interior.</p>
+
+  <div class="swatches">
+    <div class="swatch-item"><div class="swatch on-dark" style="background:var(--ink)"><span>--ink</span></div>
+      <div class="swatch-name">Ink</div><div class="swatch-role">Text</div></div>
+    <div class="swatch-item"><div class="swatch on-dark" style="background:var(--accent)"><span>--accent</span></div>
+      <div class="swatch-name">Accent</div><div class="swatch-role">Signal</div></div>
+    <div class="swatch-item"><div class="swatch on-dark" style="background:var(--muted)"><span>--muted</span></div>
+      <div class="swatch-name">Muted</div><div class="swatch-role">Furniture</div></div>
+    <div class="swatch-item"><div class="swatch" style="background:var(--rule)"><span>--rule</span></div>
+      <div class="swatch-name">Rule</div><div class="swatch-role">Hairline</div></div>
+    <div class="swatch-item"><div class="swatch" style="background:var(--paper); border:0.4pt solid var(--rule)"><span>--paper</span></div>
+      <div class="swatch-name">Paper</div><div class="swatch-role">Surface</div></div>
+  </div>
+</section>
+
+<section class="chapter" id="figures">
+  <p class="kicker">05 — Figures</p>
+  <h1>Figures</h1>
+  <p class="lead">A figure is evidence, not decoration. It sits inside the text
+  block, never full bleed on an interior page, and the caption says what to
+  read rather than what to look at.</p>
+
+  <figure>
+    <div class="figure-panels">
+      <div>
+        <p class="fig-label">Page grid · 12 columns</p>
+        <div class="grid-demo">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <div class="body-block"></div>
+          <em class="body-label">body 7 cols</em>
+          <em class="note-label">note 4</em>
+        </div>
+      </div>
+      <div>
+        <p class="fig-label">Measure · characters per line</p>
+        <div class="measure-row"><span>48</span><div class="track"><i style="width:53%; background:var(--rule)"></i></div></div>
+        <div class="measure-row"><span class="on">66</span><div class="track"><i style="width:74%; background:var(--accent)"></i></div></div>
+        <div class="measure-row"><span>90</span><div class="track"><i style="width:100%; background:var(--rule)"></i></div></div>
+        <div class="mini-rule"></div>
+        <p class="measure-note">66 characters is the working target. Below 50 the line
+        breaks too often; above 85 the eye loses the return.</p>
+      </div>
+    </div>
+    <figcaption>Figure 1. A seven-column body with a four-column note, and the
+    reading measure in context. The accent marks the chosen setting; the grey
+    bars are the alternatives it was chosen over.</figcaption>
+  </figure>
+
+  <p>Images are placed at three hundred dots per inch at their final size.
+  Photographs are cropped with intent, charts are built as HTML so their labels
+  stay real text, and no figure is split across a page break.</p>
+</section>
+
+<section class="chapter" id="delivery">
+  <p class="kicker">06 — Delivery</p>
+  <h1>Delivery</h1>
+  <p class="lead">The PDF is the reading copy. The source is the document.
+  Ship both, and ship the version of the design system that produced them.</p>
+
+  <p>Before delivery, the file is inspected: fonts embedded and not Type 3,
+  page size correct, bookmarks present, no blank pages, no text outside the
+  trim box. Then every page is looked at, at full size, in colour and in
+  greyscale.</p>
+
+  <div class="callout callout-takeaway">
+    <p class="callout-label">Key takeaway</p>
+    <p>A PDF that has not been looked at is a draft. A PDF that has been
+    inspected is a delivery.</p>
+  </div>
+
+  <h2>Colophon</h2>
+  <p class="small">Set in Fira Sans and Fira Mono (SIL OFL 1.1). Typeset with
+  Vivliostyle CLI 11.6 on Chromium 158 from HTML and CSS Paged Media. Specimen
+  version 2.0.0. This file was generated from
+  <code>design-system/specimen.html</code>.</p>
+</section>
+
+</body>
+</html>

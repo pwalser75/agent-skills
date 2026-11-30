@@ -107,7 +107,7 @@ function directive(kind, lines) {
       .filter((r) => r.length >= 3)
       .map((r) => {
         const n = Math.max(0, Math.min(100, parseFloat(r[1].replace(/[^0-9.]/g, "")) || 0));
-        return `<div class="bar-row"><span>${inline(r[0])}</span><i style="width:${n}%"></i><b>${inline(r[2])}</b></div>`;
+        return `<div class="bar-row"><span>${inline(r[0])}</span><span class="track"><i style="width:${n}%"></i></span><b>${inline(r[2])}</b></div>`;
       });
     return `<div class="bars">${bars.join("")}</div>`;
   }

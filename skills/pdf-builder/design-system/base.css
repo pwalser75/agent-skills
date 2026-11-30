@@ -180,6 +180,16 @@ section.level3 > h3 { bookmark-level: 3; bookmark-label: content(text); }
 }
 .masthead-title { font-weight: 600; color: var(--ink); string-set: doctitle content(); }
 
+/* Kicker and lead: the two devices that open a chapter. */
+.kicker {
+  margin: 0 0 3mm; font-size: 7.4pt; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+}
+.lead {
+  font-size: 12.5pt; line-height: 1.45; color: var(--soft);
+  margin-bottom: 6mm; max-width: 60ch;
+}
+
 /* --------------------------------------------------------------- cover --- */
 
 .cover {
@@ -226,10 +236,42 @@ section.level3 > h3 { bookmark-level: 3; bookmark-label: content(text); }
   font-size: var(--note-size); line-height: 1.4; color: var(--soft);
 }
 
+/* A chapter with a marginal column: prose left, notes right. Grid, not float,
+   because floats do not intrude into following blocks across page fragments. */
+.chapter-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38mm;
+  column-gap: 7mm;
+  align-items: start;
+}
+.chapter-body > .prose { min-width: 0; }
+.chapter-body > .prose:only-child { grid-column: 1 / -1; }
+.chapter-body > .margin {
+  font-size: var(--note-size); line-height: 1.4; color: var(--soft);
+  padding-top: 1mm;
+}
+
 /* ------------------------------------------------------------- figures --- */
 
 figure { margin: 6mm 0; break-inside: avoid; }
-figure img { width: 100%; height: auto; display: block; }
+figure img, figure svg { width: 100%; height: auto; display: block; }
+
+/* Figures are built from HTML so their labels stay as real text. Chromium
+   embeds text inside inline SVG as Type 3; keep SVG for shapes only. */
+.figure-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.fig-label { font-size: 7pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 2.5mm; }
+.grid-demo { position: relative; height: 44mm; border: 0.4pt solid var(--rule); display: flex; }
+.grid-demo > span { flex: 1; border-right: 0.3pt solid var(--rule); }
+.grid-demo > span:last-of-type { border-right: 0; }
+.grid-demo .body-block { position: absolute; left: 1.6mm; top: 7mm; width: 55%; height: 27mm; background: var(--accent); opacity: 0.12; }
+.grid-demo .body-label { position: absolute; left: 3mm; top: 9mm; font-size: 7pt; font-style: normal; color: var(--accent); }
+.grid-demo .note-label { position: absolute; right: 11mm; top: 9mm; font-size: 7pt; font-style: normal; color: var(--muted); }
+.measure-row { display: grid; grid-template-columns: 9mm minmax(0, 1fr); align-items: center; gap: 2mm; margin-bottom: 2.6mm; font-size: 7.5pt; color: var(--muted); }
+.measure-row .on { color: var(--ink); font-weight: 600; }
+.measure-row .track { height: 2.4mm; background: #eceef1; }
+.measure-row .track i { display: block; height: 100%; }
+.mini-rule { border-top: 0.4pt solid var(--rule); margin: 3.5mm 0 2.5mm; }
+.measure-note { font-size: 7.5pt; line-height: 1.45; color: var(--soft); margin: 0; }
 figcaption { margin-top: 2mm; font-size: var(--note-size); line-height: 1.35; color: var(--soft); }
 img { max-width: 100%; }
 
@@ -273,15 +315,23 @@ tbody tr:last-child td { border-bottom: none; }
 .stat span { display: block; margin-top: 1.5mm; font-size: var(--note-size); color: var(--soft); }
 
 .bars { margin: 6mm 0; break-inside: avoid; }
-.bar-row { display: flex; align-items: center; gap: 4mm; padding: 1.6mm 0; border-bottom: 0.3pt solid var(--rule); font-size: 8.6pt; }
-.bar-row span { width: 60mm; }
-.bar-row i { display: block; height: 1.6mm; background: var(--accent); }
-.bar-row b { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+.bar-row {
+  display: grid;
+  grid-template-columns: 42mm minmax(0, 1fr) 18mm;
+  align-items: center; gap: 4mm;
+  padding: 1.6mm 0; border-bottom: 0.3pt solid var(--rule); font-size: 8.6pt;
+}
+.bar-row .track { display: block; height: 1.6mm; background: #eceef1; }
+.bar-row .track i { display: block; height: 100%; background: var(--accent); }
+.bar-row b {
+  text-align: right; white-space: nowrap;
+  font-variant-numeric: tabular-nums; font-weight: 600;
+}
 
 .swatches { display: flex; gap: 4mm; margin: 6mm 0; break-inside: avoid; }
 .swatch-item { flex: 1; }
-.swatch { height: 22mm; display: flex; align-items: flex-end; padding: 2mm; font-size: 7pt; font-family: "Fira Mono", monospace; }
-.swatch span { color: #fff; mix-blend-mode: difference; }
+.swatch { height: 22mm; display: flex; align-items: flex-end; padding: 2mm; font-size: 7pt; font-family: "Fira Mono", monospace; color: var(--ink); }
+.swatch.on-dark { color: #ffffff; }
 .swatch-name { margin-top: 2mm; font-size: 8.6pt; font-weight: 600; }
 .swatch-role { font-size: 7.6pt; color: var(--muted); }
 

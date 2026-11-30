@@ -1,0 +1,10 @@
+{
+  "name": "Editorial",
+  "version": "2.0.0",
+  "status": "review",
+  "renderer": "vivliostyle",
+  "paper": "A4",
+  "body_font": "Fira Sans",
+  "mono_font": "Fira Mono",
+  "notes": "Token overrides only; structure lives in design-system/base.css."
+}

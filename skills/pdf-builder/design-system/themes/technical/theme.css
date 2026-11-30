@@ -1,0 +1,23 @@
+/* technical — cooler, denser, built for documentation and code. */
+
+:root {
+  --accent: #2f6b4f;
+  --accent-paper: #eff5f1;
+  --ink: #14181b;
+  --soft: #434b52;
+  --muted: #75808a;
+  --rule: #d3d8dd;
+
+  --body: 9.6pt;
+  --leading: 1.48;
+  --measure: 74ch;
+  --h1: 24pt;
+  --h2: 12.5pt;
+  --mx: 21mm;
+  --my: 21mm;
+
+  --cover-bg: #14181b;
+  --cover-ink: #eef2ef;
+  --cover-muted: #9db3a5;
+  --cover-title: 50pt;
+}

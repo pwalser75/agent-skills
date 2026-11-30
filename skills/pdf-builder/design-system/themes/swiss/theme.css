@@ -1,0 +1,21 @@
+/* swiss — one blue accent, tight grid, type does the work. */
+
+:root {
+  --accent: #00699e;
+  --accent-paper: #eef4f8;
+  --ink: #101418;
+  --soft: #3f474f;
+  --muted: #6f7883;
+  --rule: #cfd4da;
+
+  --body: 9.8pt;
+  --leading: 1.5;
+  --h1: 30pt;
+  --mx: 20mm;
+  --my: 20mm;
+
+  --cover-bg: #ffffff;
+  --cover-ink: #101418;
+  --cover-muted: #00699e;
+  --cover-title: 54pt;
+}
