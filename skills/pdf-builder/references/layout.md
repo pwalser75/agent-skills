@@ -133,7 +133,14 @@ and use H2s instead.
   padding are enough.
 - Right-align numbers; left-align text. Detect the numeric columns, do not guess
   per cell.
-- Repeat the header row when a table breaks across pages.
+- Bold the identifying column: names, labels, categories. It is the column the
+  eye scans; weight does the work a second colour would.
+- Size columns from content, not evenly. Each column needs at least its longest
+  word, or the cell breaks mid-word; the leftover goes to the prose column. In
+  CSS, omit the width on the column that should absorb and use `table-layout:
+  auto`, or set explicit `colgroup` widths and `table-layout: fixed`.
+- Repeat the header row when a table breaks across pages. Vivliostyle does not
+  repeat `<thead>` on its own, so prefer `break-inside: avoid` on the table.
 - Do not shrink type below 8 pt to fit columns. Split the table or shorten the
   cells.
 - If a table is longer than a page, move it to an appendix and summarise the point

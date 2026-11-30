@@ -285,9 +285,16 @@ img { max-width: 100%; }
 
 /* -------------------------------------------------------------- tables --- */
 
-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 4mm 0 5mm; }
+/* Tables size themselves from their content and hand the spare width to one
+   column, marked with col.grow — usually the prose column or the last one.
+   Never give every column the same width. */
+table { width: 100%; table-layout: auto; border-collapse: collapse; font-size: 9pt; margin: 4mm 0 5mm; }
+/* A long table repeats its head and never leaves it stranded at a page foot. */
+thead { display: table-header-group; break-after: avoid; }
 caption { caption-side: top; text-align: left; font-size: var(--note-size); color: var(--muted); padding-bottom: 2mm; }
 th, td { text-align: left; padding: 2.1mm 2mm; border-bottom: 0.3pt solid var(--rule); vertical-align: top; }
+/* The identifying column — names, labels, categories — carries the weight. */
+th:first-child, td:first-child { font-weight: 600; }
 thead th {
   font-weight: 600; font-size: 7.4pt; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--soft); border-bottom: 0.7pt solid var(--ink);

@@ -263,13 +263,21 @@ monograph, magenta feature, blue landscape report, warm square recipe book. Read
 ## Tables and data
 
 - Header aligned with the data; numeric columns right-aligned, text left.
-- Explicit column widths; the widest prose column takes the spare space, not all
-  columns equally.
+- **Bold the identifying column** — the names, labels or categories a reader
+  scans down. Numbers and prose stay regular.
+- **Never give every column an equal width.** Size columns from their content,
+  give each one at least the room its longest word needs so it does not break,
+  and hand whatever is left to the prose column (usually the widest text, often
+  the last). `colgroup` with explicit widths beats `width: 100%` on one cell,
+  which squeezes the rest to their minimum.
 - A header rule and light row rules; no vertical lines.
 - Numbers in a tight column, close to their labels. If a right-aligned number
   leaves a gap after a left-aligned label, narrow the numeric column or make it
   the last column.
 - Caption above the table, with the takeaway.
+- Keep a table on one page while it fits. If it must break, the header has to
+  repeat; Vivliostyle does not repeat `<thead>` itself, so a broken table loses
+  its labels — set `break-inside: avoid` and let it move.
 - Do not shrink below 8 pt. Split a wide table.
 
 ## Images
