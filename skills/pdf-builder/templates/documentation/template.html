@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>parcel — reference</title>
+<meta name="author" content="Platform team">
+</head>
+<body>
+
+<section class="cover">
+  <p class="cover-kicker">Reference · v2.4</p>
+  <div class="cover-block">
+    <h1 class="cover-title">parcel</h1>
+    <p class="cover-sub">Ship a document to a printer without leaving the
+    terminal</p>
+  </div>
+  <p class="cover-meta">Platform team · 2026</p>
+</section>
+
+<nav class="toc">
+  <h1 class="toc-title">Contents</h1>
+  <ol>
+    <li class="l1"><a href="#overview">Overview</a></li>
+    <li class="l1"><a href="#install">Install</a></li>
+    <li class="l1"><a href="#usage">Usage</a></li>
+    <li class="l1"><a href="#api">API reference</a></li>
+    <li class="l1"><a href="#errors">Errors</a></li>
+  </ol>
+</nav>
+
+<section class="chapter" id="overview">
+  <p class="kicker">01 — Overview</p>
+  <h1>Overview</h1>
+  <p class="lead"><code>parcel</code> takes a PDF and a print profile, checks the
+  file against the profile, and sends it to the printer's queue.</p>
+
+  <table>
+    <colgroup><col style="width:24%"><col></colgroup>
+    <tbody>
+      <tr><td>Version</td><td>2.4.1</td></tr>
+      <tr><td>Runtime</td><td>Node 22.12 or later</td></tr>
+      <tr><td>Input</td><td>PDF 1.7, one file per job</td></tr>
+      <tr><td>Output</td><td>Job ticket and a print-ready PDF</td></tr>
+    </tbody>
+  </table>
+
+  <aside class="callout callout-note">
+    <p class="callout-label">Note</p>
+    <p><code>parcel</code> never modifies the source PDF. Colour conversion
+    happens on a copy, and the original is kept for the audit trail.</p>
+  </aside>
+</section>
+
+<section class="chapter" id="install">
+  <p class="kicker">02 — Install</p>
+  <h1>Install</h1>
+  <p class="lead">One package, one binary, no global state beyond a config file
+  in your home directory.</p>
+
+<pre><code>npm install --global parcel-cli
+parcel --version
+# 2.4.1
+
+parcel init --profile a4-magazine</code></pre>
+
+  <p><code>parcel init</code> writes <code>~/.parcel/config.toml</code> and
+  prints the profile it selected. Edit the file to point at your printer's
+  queue.</p>
+</section>
+
+<section class="chapter" id="usage">
+  <p class="kicker">03 — Usage</p>
+  <h1>Usage</h1>
+  <p class="lead">The common path is one command with one file. Everything else
+  is a flag on that command.</p>
+
+<pre><code>parcel ship report.pdf --profile a4-magazine --ticket out/ticket.json
+
+# Dry run: check without sending
+parcel check report.pdf --profile a4-magazine
+
+# List available profiles
+parcel profiles</code></pre>
+
+  <p>A job succeeds when the check passes and the printer acknowledges the
+  ticket. The command exits non-zero on the first failure, so it is safe in a
+  pipeline.</p>
+</section>
+
+<section class="chapter" id="api">
+  <p class="kicker">04 — API</p>
+  <h1>API reference</h1>
+  <p class="lead">Four commands, one config file. Flags override the profile;
+  the profile overrides the global defaults.</p>
+
+  <table>
+    <colgroup>
+      <col style="width:22%"><col style="width:14%"><col style="width:12%"><col>
+    </colgroup>
+    <thead>
+      <tr><th>Command</th><th>Argument</th><th class="num">Required</th><th>Does</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>ship</code></td><td>pdf</td><td class="num">yes</td><td>Check, convert and queue a job</td></tr>
+      <tr><td><code>check</code></td><td>pdf</td><td class="num">yes</td><td>Validate without sending</td></tr>
+      <tr><td><code>profiles</code></td><td>—</td><td class="num">no</td><td>List the profiles in the config</td></tr>
+      <tr><td><code>init</code></td><td>—</td><td class="num">no</td><td>Write a starter config file</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Flags</h2>
+
+  <table>
+    <colgroup>
+      <col style="width:24%"><col style="width:16%"><col style="width:14%"><col>
+    </colgroup>
+    <thead>
+      <tr><th>Flag</th><th>Value</th><th class="num">Default</th><th>Effect</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>--profile</code></td><td>name</td><td class="num">a4</td><td>Print profile to check against</td></tr>
+      <tr><td><code>--ticket</code></td><td>path</td><td class="num">—</td><td>Write the job ticket to a file</td></tr>
+      <tr><td><code>--copies</code></td><td>integer</td><td class="num">1</td><td>Number of copies</td></tr>
+      <tr><td><code>--dry-run</code></td><td>—</td><td class="num">off</td><td>Same as <code>check</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter" id="errors">
+  <p class="kicker">05 — Errors</p>
+  <h1>Errors</h1>
+  <p class="lead">Every failure names the profile, the page and the check that
+  failed. If it does not, that is a bug.</p>
+
+  <table>
+    <colgroup><col style="width:26%"><col></colgroup>
+    <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>E_PROFILE</code></td><td>The profile name is not in the config</td></tr>
+      <tr><td><code>E_FONT</code></td><td>A font is not embedded, or is a Type 3 subset</td></tr>
+      <tr><td><code>E_BLEED</code></td><td>The page box has no bleed but the profile requires it</td></tr>
+      <tr><td><code>E_QUEUE</code></td><td>The printer refused the ticket</td></tr>
+    </tbody>
+  </table>
+
+  <aside class="callout callout-warning">
+    <p class="callout-label">Warning</p>
+    <p><code>E_FONT</code> is usually a design problem, not a tooling problem. Fix
+    the source document and re-export; do not patch the PDF.</p>
+  </aside>
+
+  <h2>Colophon</h2>
+  <p class="small">Set in Fira Sans and Fira Mono. Typeset with Vivliostyle.
+  Replace with your version and date.</p>
+</section>
+
+</body>
+</html>

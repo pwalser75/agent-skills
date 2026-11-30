@@ -1,0 +1,70 @@
+/* Guide template — procedural documents. Steps and checklists are the two
+   components a guide needs beyond the design system. */
+
+.cover-block { display: block; }
+.cover-sub {
+  margin: 5mm 0 0;
+  font-size: 13pt;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--cover-muted, var(--muted));
+  max-width: 120mm;
+}
+
+/* Numbered steps: the number is a marker, not a heading. */
+.steps { margin: 6mm 0 4mm; counter-reset: step; }
+
+.step {
+  position: relative;
+  padding-left: 14mm;
+  margin-bottom: 5mm;
+  break-inside: avoid;
+}
+
+.step::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.4mm;
+  width: 9mm;
+  height: 9mm;
+  border: 0.6pt solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 10pt;
+  font-weight: 600;
+  line-height: 9mm;
+  text-align: center;
+}
+
+.step-title {
+  font-weight: 600;
+  margin: 0 0 1mm;
+}
+
+.step p:last-child { margin-bottom: 0; }
+
+/* Checklist: square boxes drawn in CSS, no glyph dependency. */
+.checklist {
+  list-style: none;
+  margin: 6mm 0;
+  padding: 0;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 8mm;
+  margin-bottom: 3mm;
+  break-inside: avoid;
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 3mm;
+  height: 3mm;
+  border: 0.6pt solid var(--muted);
+}

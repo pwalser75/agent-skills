@@ -100,7 +100,8 @@ points at a system Chrome if you do not want the CLI's own download.
 | `scripts/render.mjs` | Markdown → directives → Vivliostyle → PDF |
 | `scripts/specimen.mjs` | Builds the specimen for one or all themes |
 | `scripts/build-html.mjs` | Page-level HTML template → PDF |
-| `templates/report/` | Six-page report composition to copy and cut |
+| `templates/` | `report`, `guide`, `cheatsheet`, `documentation` |
+| `examples/` | Three finished documents with source and PDF |
 | `scripts/inspect_pdf.py` | Fonts, boxes, tagging, bookmarks, palette (`--json`) |
 | `scripts/preview.py` | Page PNGs and contact sheets, colour and greyscale |
 | `scripts/cover_probe.py` | Crop and luminance proof for a cover image |

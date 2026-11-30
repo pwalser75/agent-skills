@@ -44,10 +44,15 @@ For a report, start from the template rather than a blank page:
 node scripts/build-html.mjs templates/report/template.html --theme editorial
 ```
 
-`templates/report/` is a complete six-page composition — cover, contents,
-summary with stats, a two-column section with a margin note, a table, a figure,
-a recommendation and a colophon. Copy it, cut what you do not need, and change
-the words.
+Four templates ship: `report` (cover, contents, summary, evidence,
+recommendation), `guide` (numbered steps, checklists, margin notes),
+`cheatsheet` (one dense page, six key blocks in three columns) and
+`documentation` (flowing sections, code blocks, API tables). Copy the closest
+one, cut what you do not need, and change the words.
+
+`examples/` holds three finished documents — an annual report, a magazine
+feature without a cover, and an A5 field guide — each with its source and its
+PDF.
 
 ## Why HTML/CSS, and why Vivliostyle
 
@@ -392,7 +397,8 @@ Then `node scripts/build-html.mjs page.html --theme editorial`, or copy
 | `design-system/themes/*` | Token overrides + `theme.json` per theme |
 | `scripts/render.mjs` | Markdown → directives → Vivliostyle → PDF |
 | `scripts/build-html.mjs` | Page-level HTML template → PDF |
-| `templates/report/` | Six-page report composition to copy and cut |
+| `templates/` | `report`, `guide`, `cheatsheet`, `documentation` |
+| `examples/` | Three finished documents with source and PDF |
 | `scripts/specimen.mjs` | Builds the specimen for one or all themes |
 | `scripts/inspect_pdf.py` | Fonts, boxes, tagging, bookmarks, colours (`--json`, `--palette`) |
 | `scripts/preview.py` | Page PNGs + colour and greyscale contact sheets |

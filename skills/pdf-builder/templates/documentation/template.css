@@ -1,0 +1,35 @@
+/* Documentation template — reference material. Code and tables carry the page;
+   the prose stays out of their way. */
+
+.cover-block { display: block; }
+.cover-sub {
+  margin: 5mm 0 0;
+  font-size: 13pt;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--cover-muted, var(--muted));
+  max-width: 120mm;
+}
+
+/* A code block that reads as a listing, not a screenshot. */
+pre {
+  font-size: 8.4pt;
+  line-height: 1.55;
+  padding: 4mm 5mm;
+  margin: 4mm 0 5mm;
+}
+
+code { font-size: 0.92em; }
+
+/* Inline code inside a table should not shift the baseline. */
+td code { font-size: 0.94em; padding: 0 0.2em; }
+
+/* Reference tables are read by scanning the first column. */
+#overview table td:first-child { color: var(--soft); }
+
+/* Section leads in a reference are shorter than in a report. */
+.lead { max-width: 68ch; }
+
+/* Reference material flows; it does not open a page per section. */
+.chapter { break-before: auto; }
+.chapter + .chapter { margin-top: 12mm; }

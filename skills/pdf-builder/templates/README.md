@@ -42,10 +42,12 @@ beside the document so Chromium embeds CID TrueType, and writes the PDF to
 
 ## Available
 
-| Template | For | Pages |
+| Template | For | Shape |
 | --- | --- | --- |
-| `report` | Reports, white papers, proposals, annual reviews | 6–20 |
+| `report` | Reports, white papers, proposals, annual reviews | Cover, contents, summary, evidence, recommendation |
+| `guide` | Handbooks, how-tos, procedures | Numbered steps, checklists, margin notes |
+| `cheatsheet` | One- or two-page reference cards | Six key blocks in three columns, one dense table |
+| `documentation` | Technical reference | Flowing sections, code blocks, API tables, errors |
 
-More are planned (guide, cheatsheet, documentation). Until they land, start from
-`report` and cut it back, or from `design-system/specimen.html` for a magazine
-spread.
+Start from the closest template and cut it back. For a magazine spread, start
+from `design-system/specimen.html` instead.

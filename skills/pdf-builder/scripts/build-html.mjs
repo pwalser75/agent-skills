@@ -55,9 +55,10 @@ async function main() {
     process.exit(2);
   }
   const dir = statSync(input).isDirectory() ? input : dirname(input);
-  const htmlPath = statSync(input).isDirectory() ? join(input, "template.html") : input;
-  if (!existsSync(htmlPath)) {
-    console.error(`no template.html in ${dir}`);
+  const pick = (names) => names.map((n) => join(dir, n)).find(existsSync);
+  const htmlPath = statSync(input).isDirectory() ? pick(["template.html", "document.html", "index.html"]) : input;
+  if (!htmlPath || !existsSync(htmlPath)) {
+    console.error(`no template.html, document.html or index.html in ${dir}`);
     process.exit(2);
   }
   if (!existsSync(join(THEMES, o.theme))) {
@@ -70,12 +71,14 @@ async function main() {
   const fontDirName = `.build-${stem}-fonts`;
   cpSync(join(SKILL, "assets", "fonts", "fira"), join(dir, fontDirName), { recursive: true });
 
-  const localCss = join(dir, "template.css");
+  const localCss = ["template.css", "document.css", "style.css"]
+    .map((n) => join(dir, n))
+    .find(existsSync);
   const css = [
     paletteCss(),
     readFileSync(join(SKILL, "design-system", "base.css"), "utf8"),
     readFileSync(join(THEMES, o.theme, "theme.css"), "utf8"),
-    existsSync(localCss) ? readFileSync(localCss, "utf8") : "",
+    existsSync(localCss ?? "") ? readFileSync(localCss, "utf8") : "",
   ]
     .join("\n")
     // Fonts must sit beside the document to stay same-origin (CID TrueType).

@@ -1,0 +1,43 @@
+/* 03 — A5 field notes, technical. Small page, one column, cards instead of
+   sections. The cover height must follow the paper. */
+
+@page { size: A5; }
+
+body { font-size: 9pt; line-height: 1.45; }
+
+.cover {
+  height: 210mm;
+  padding: 22mm 16mm;
+}
+
+.cover-title { font-size: 54pt; }
+.cover-sub { font-size: 11pt; }
+.cover-block { display: block; }
+.cover-sub {
+  margin: 4mm 0 0;
+  color: var(--cover-muted, var(--muted));
+  max-width: 100mm;
+}
+
+h1 { font-size: 24pt; margin-bottom: 4mm; }
+h2 { font-size: 12pt; margin: 0 0 1.5mm; }
+
+.note-grid { display: grid; gap: 5mm; margin: 6mm 0; }
+
+.note {
+  border-top: 1.2pt solid var(--accent);
+  padding-top: 2.5mm;
+  break-inside: avoid;
+}
+
+.note-num {
+  margin: 0 0 1mm;
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.note p:last-child { margin-bottom: 0; }
+
+table { font-size: 8.2pt; }

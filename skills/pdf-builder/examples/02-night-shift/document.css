@@ -1,0 +1,62 @@
+/* 02 — magazine feature, swiss. No cover: the masthead and the first essay page
+   are the opener. Two columns, a drop cap, one pull quote. */
+
+.masthead {
+  border-bottom: 1.2pt solid var(--ink);
+  margin-bottom: 12mm;
+}
+
+#feature h1 {
+  font-size: 44pt;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 15ch;
+  margin-bottom: 5mm;
+}
+
+#feature .lead {
+  font-size: 13.5pt;
+  max-width: 52ch;
+  margin-bottom: 8mm;
+}
+
+#feature .cols { column-gap: 9mm; }
+#feature .cols p { font-size: 9.4pt; line-height: 1.5; }
+
+.drop::first-letter {
+  initial-letter: 3;
+  color: var(--accent);
+  font-weight: 700;
+  margin-right: 1.4mm;
+}
+
+#feature .pullquote {
+  margin-top: 9mm;
+  font-size: 18pt;
+  max-width: 34ch;
+}
+
+#evidence .stats { margin: 8mm 0; }
+
+.checklist {
+  list-style: none;
+  margin: 5mm 0 6mm;
+  padding: 0;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 8mm;
+  margin-bottom: 2.6mm;
+  break-inside: avoid;
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 3mm;
+  height: 3mm;
+  border: 0.6pt solid var(--muted);
+}

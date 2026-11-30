@@ -1,0 +1,54 @@
+/* Cheatsheet — one dense page that has to survive a desk drawer.
+   Tighter page, smaller body, three columns of key blocks. */
+
+@page {
+  margin: 15mm 15mm 13mm;
+}
+
+body.cheatsheet {
+  font-size: 9.2pt;
+  line-height: 1.45;
+}
+
+body.cheatsheet .masthead { margin-bottom: 7mm; }
+
+body.cheatsheet .lead {
+  font-size: 11.5pt;
+  line-height: 1.4;
+  max-width: 95ch;
+  margin-bottom: 7mm;
+  color: var(--soft);
+}
+
+.cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7mm 8mm;
+  margin-bottom: 9mm;
+}
+
+.cheat { break-inside: avoid; }
+
+.cheat h2 {
+  font-size: 9.6pt;
+  margin: 0 0 2mm;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.5pt solid var(--rule);
+  letter-spacing: 0;
+}
+
+.cheat ul {
+  margin: 0;
+  padding-left: 3.8mm;
+  font-size: 8.6pt;
+  line-height: 1.4;
+}
+
+.cheat li { margin-bottom: 1.1mm; }
+.cheat li::marker { color: var(--accent); }
+
+.cheat-table { font-size: 8.4pt; margin: 0 0 6mm; }
+.cheat-table th, .cheat-table td { padding: 1.5mm 1.6mm; }
+
+body.cheatsheet .callout { margin: 0 0 5mm; }
+body.cheatsheet .small { font-size: 7.2pt; }
