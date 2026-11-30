@@ -68,10 +68,15 @@ differing in *syntax and policy*, never in instructions.
 The two renderers have no system dependencies, only PyPI packages.
 
 ```bash
+# pdf-builder: Node + Vivliostyle, then the Python inspection tools
+cd skills/pdf-builder && npm ci && pip install -r scripts/requirements.txt
+node scripts/render.mjs --help
+node scripts/specimen.mjs --themes swiss
+cd -
+
+# presentation-builder
 python3 -m venv .venv
-.venv/bin/pip install -r skills/pdf-builder/scripts/requirements.txt \
-                      -r skills/presentation-builder/scripts/requirements.txt
-.venv/bin/python skills/pdf-builder/scripts/make_pdf.py --help
+.venv/bin/pip install -r skills/presentation-builder/scripts/requirements.txt
 .venv/bin/python skills/presentation-builder/scripts/make_deck.py --help
 ```
 

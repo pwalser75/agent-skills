@@ -95,7 +95,7 @@ four decorative ones.
 
 ## Translating this to HTML/CSS
 
-| Magazine move | CSS / WeasyPrint |
+| Magazine move | CSS / Vivliostyle |
 | --- | --- |
 | 12-column asymmetric grid | `display:grid; grid-template-columns: repeat(12,1fr); gap:3mm` |
 | Body spans 7 columns | `.prose { grid-column: 1 / 8; }` |
@@ -107,7 +107,7 @@ four decorative ones.
 | Folio | `@bottom-right { content:counter(page); }` |
 | Contents page numbers | `.toc a::after { content:target-counter(attr(href),page); }` |
 | Bookmarks | `h1 { bookmark-level:1; bookmark-label:content(); }` |
-| Drop cap | `p::first-letter { font-size:3em; … }` (WeasyPrint supports a raised cap; avoid `float` in columns) |
+| Drop cap | `p::first-letter { initial-letter: 3; }` — native, and it wraps correctly inside a column |
 | Cover image | `position:absolute; inset:0; object-fit:cover;` |
 | Auto cover text | sample the image luminance in Python; add `.on-dark` or `.on-light` |
 
@@ -163,8 +163,8 @@ the reading layer. The lesson: the image is the argument; the page is a frame.
   Fast Company, It's Nice That); 12-column grid analysis.
 - Wired editorial design notes (condensed display, colour blocks, serif body).
 - Coffee-table book guidance, WhiteWall, Hadley House, Nancy Starkman.
-- WeasyPrint documentation: paged media, margin boxes, `string-set`,
-  `target-counter`, bookmarks.
+- Vivliostyle documentation: paged media, margin boxes, `string-set`,
+  `target-counter`, running elements, bookmarks.
 
 ## Failures a fresh reviewer will see first
 

@@ -1,76 +1,52 @@
 # Fonts
 
-The renderer searches this directory first, so a font kept here travels with the
-skill and renders identically on every machine.
+Fira Sans and Fira Mono ship with the skill and are embedded in every PDF, so a
+document looks identical on every machine. No installed font is required.
 
 ## Bundled
 
-| Directory | Family | Weights | Licence |
+| Directory | Family | Files | Licence |
 | --- | --- | --- | --- |
-| `source-sans-3/` | Source Sans 3 | Regular, Italic, Semibold, Semibold Italic, Bold, Bold Italic | SIL OFL 1.1 |
-| `source-code-pro/` | Source Code Pro | Regular, Bold | SIL OFL 1.1 |
+| `fira/` | Fira Sans | Regular, Italic, Medium, Medium Italic, SemiBold, SemiBold Italic, Bold, Bold Italic | SIL OFL 1.1 |
+| `fira/` | Fira Mono | Regular, Bold | SIL OFL 1.1 |
 
-Source Sans 3 is the default body and heading face. It is a humanist sans in the
-spirit of Frutiger: open apertures, a generous x-height, real italics, and enough
-weights for a complete document without a second family. Source Code Pro is used
-only for code.
+`OFL.txt` sits beside them. Fira Sans is the body, heading and display face;
+Fira Mono is used for code and figures in code blocks.
 
-The OFL licences are in each directory (`OFL.txt`). Both families can be embedded
-and redistributed with a document.
+## Why this family
 
-## Alternatives
+Fira Sans is a humanist sans with a large x-height, open apertures and a real
+italic at every weight. It is slightly wider and darker than the average report
+face, so the measure runs to 60–70 characters and body size sits at 9.6–10 pt.
 
-The renderer recognises these family names and will use them if installed or placed
-in this directory:
+It has **no true small caps**. Labels are set in uppercase with 0.08–0.14 em
+tracking; `font-variant-caps: small-caps` synthesises a shrunken capital and
+looks wrong at 8 pt.
 
-```
-source-sans → hind → fira → pt-sans → istok → lato → open-sans
-→ inter → plex → noto → dejavu
-```
+## Using another family
 
-| Name | `--font` | Notes |
-| --- | --- | --- |
-| Source Sans 3 | `source-sans` | Default; closest all-round free Frutiger alternative |
-| Hind | `hind` | Very close in temperament; signage-friendly |
-| Fira Sans | `fira` | Humanist, slightly more technical |
-| PT Sans | `pt-sans` | Warm, open, good Cyrillic |
-| Istok Web | `istok` | Quiet, compact humanist |
-| Lato | `lato` | Warm and polished, slightly more geometric |
-| Open Sans | `open-sans` | Neutral, ubiquitous |
-| Inter | `inter` | Neo-grotesque, more UI than document |
-| IBM Plex Sans | `plex` | Technical, distinctive |
-| Noto Sans | `noto` | Wide language coverage |
-| DejaVu Sans | `dejavu` | Fallback with broad glyph coverage |
+The design system loads `@font-face` rules from `design-system/base.css`. To
+change the family, add the files here and edit those rules — there is no
+runtime font switch.
 
-Install one system-wide, or drop the static `.ttf` files here. Keep the family
-prefix and a style word in each file name:
-
-```
-assets/fonts/
-├── Hind-Regular.ttf
-├── Hind-SemiBold.ttf
-├── Hind-Bold.ttf
-└── OFL.txt
+```css
+@font-face {
+  font-family: "My Face";
+  src: url("__SKILL_ROOT__/assets/fonts/my-face/MyFace-Regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal;
+}
 ```
 
-The renderer matches by file name: `Regular`, `Italic`, `Semibold`, `Bold`,
-`BoldItalic`. A missing italic or bold face reuses the closest available weight.
-
-```bash
-python3 scripts/make_pdf.py guide.md --font hind
-python3 scripts/make_pdf.py guide.md --font /path/to/MyFont-Regular.ttf
-```
+Then set `font-family` on `html` in `base.css`, or override it in a theme.
+`render.mjs` replaces `__SKILL_ROOT__` at build time and copies the directory
+beside the document so Chromium embeds it as CID TrueType rather than Type 3.
 
 ## Notes
 
-- **`.ttf` only.** reportlab cannot embed `.otf` files with PostScript (CFF)
-  outlines; it fails with `postscript outlines are not supported`.
-- **Variable fonts** embed at their default instance. Prefer static weights for
-  predictable output.
-- **Licensing:** if you commit a font, commit its licence. OFL families are
+- **`.ttf` only.** Chromium embeds OpenType/CFF fonts as Type 3 subsets, which
+  the inspector flags; a TrueType build keeps real glyph outlines.
+- **Variable fonts** embed at their default instance. Prefer static weights.
+- **Licensing:** if you commit a font, commit its licence. Fira is OFL 1.1 and
   redistributable; most commercial families are not.
-- **Fallback order:** this directory, `~/.local/share/fonts`, `~/.fonts`,
-  `/usr/share/fonts`, `/usr/local/share/fonts`, then the macOS and Windows font
-  directories. If nothing matches, the renderer warns and uses Helvetica.
-- **Check embedding** with `pdffonts document.pdf` or
-  `python3 scripts/inspect_pdf.py document.pdf`.
+- **Check embedding** with `pdffonts document.pdf`, or
+  `python3 scripts/inspect_pdf.py document.pdf --palette`.

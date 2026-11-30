@@ -6,10 +6,10 @@ a colleague's machine. This is the short list that prevents that.
 ## Fonts
 
 - **Embed every font.** A PDF that relies on a font being installed will look
-  different on the next machine. The renderer embeds Source Sans 3 and Source Code
-  Pro.
-- **Use TrueType outlines.** reportlab cannot embed `.otf` files with CFF outlines;
-  convert to `.ttf` or use a TTF release.
+  different on the next machine. The renderer embeds Fira Sans and Fira Mono.
+- **Bundle TrueType.** Chromium embeds OpenType/CFF fonts as Type 3 subsets, which
+  prepress tools flag; a TTF keeps real glyph outlines. `inspect_pdf.py` treats
+  Type 3 as a warning.
 - **Check with `pdffonts`.** Every font used for visible text should say `yes` in
   the `emb` column. A base-14 Helvetica resource may still appear from the PDF
   library's default state; check that no visible text uses it.
@@ -71,8 +71,8 @@ makes the file findable and citable; it takes seconds.
 A professional PDF is readable by people, not only by screens.
 
 - **Tagged PDF** carries the logical structure (headings, lists, tables, reading
-  order, alt text). reportlab does not produce tags; for accessibility-critical
-  documents, author in Word, LibreOffice, or HTML and export a tagged PDF.
+  order, alt text). Vivliostyle on Chromium writes a tagged PDF; confirm it with
+  `inspect_pdf.py`, which reports `tagged yes` or `no`.
 - **Alt text** for every meaningful image. Decorative images should be marked as
   artifacts.
 - **Reading order** must match the visual order. Multi-column layouts and floating

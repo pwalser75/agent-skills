@@ -26,7 +26,7 @@ const DEFAULT_THEME = "swiss";
 /* ------------------------------------------------------------------ args */
 
 function parseArgs(argv) {
-  const opts = { theme: null, output: null, accent: null, paper: null, touch: false, toc: false, help: false };
+  const opts = { theme: null, output: null, accent: null, paper: null, browser: null, touch: false, toc: false, help: false };
   const rest = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -35,6 +35,7 @@ function parseArgs(argv) {
     else if (a === "--theme" || a === "--style") opts.theme = argv[++i];
     else if (a === "--accent") opts.accent = argv[++i];
     else if (a === "--paper") opts.paper = argv[++i];
+    else if (a === "--browser") opts.browser = argv[++i];
     else if (a === "--touch") opts.touch = true;
     else if (a === "--toc") opts.toc = true;
     else rest.push(a);
@@ -250,7 +251,7 @@ async function main() {
   if (opts.help || !input) {
     process.stdout.write(
       `usage: render.mjs <input.md> [-o out.pdf] [--theme name] [--accent #hex]\n` +
-        `                  [--paper A4] [--toc] [--touch] [--help]\n\n` +
+        `                  [--paper A4] [--browser /path/to/chrome] [--toc] [--touch] [--help]\n\n` +
         `themes: ${themes().map((t) => (t === DEFAULT_THEME ? `${t} (default)` : t)).join(", ")}\n`,
     );
     process.exit(opts.help ? 0 : 2);
@@ -316,6 +317,7 @@ async function main() {
     "info",
   ];
   if (opts.touch || truthy(meta.bleed)) args.push("-m", "--bleed", meta.bleed || "3mm");
+  if (opts.browser || meta.browser) args.push("--executable-browser", opts.browser || meta.browser);
 
   // Run the locally pinned CLI. The working directory must be the source
   // directory so Vivliostyle serves (and resolves) the document's assets.

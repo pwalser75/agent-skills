@@ -24,9 +24,9 @@ All are open-licensed and available from Google Fonts or Adobe Fonts.
 
 | Family | Why it works | Watch out for |
 | --- | --- | --- |
-| **Source Sans 3** | The closest all-round free match: humanist skeleton, open apertures, real italics, 200–900 weights. Designed by Paul Hunt for screen legibility. | Slightly narrower than Frutiger; set the measure a little wider. |
+| **Fira Sans** | Bundled with the skill: humanist skeleton, large x-height, real italics, 400–700 plus matching italics. Slightly wider and darker than the average report face. | Set the measure to 60–70 characters; it runs wide. No true small caps. |
 | **Hind** | Very close in temperament; a signage-friendly humanist with a large x-height. Excellent at small sizes. | Fewer weights; check the italic. |
-| **Fira Sans** | Humanist with a slightly more technical flavour; strong figures and a good italic. | A little darker on the page; reduce weight, not size. |
+| **Source Sans 3** | Open apertures, real italics, 200–900 weights; designed by Paul Hunt for screen legibility. | Narrower than Fira; set the measure a little wider. |
 | **PT Sans** | Warm, open, very legible; a good choice for Russian/Cyrillic. | Narrower; avoid long measures. |
 | **Istok Web** | A quieter humanist with a compact footprint. | Limited weights; use for body only. |
 | **Lato** | Warm and polished, with a large family. | More geometric and slightly tighter than Frutiger. |
@@ -35,9 +35,9 @@ All are open-licensed and available from Google Fonts or Adobe Fonts.
 **Do not** use a display face for body text. **Do not** mix two sans-serifs "for
 contrast"; use weight and size. One family, three weights, is enough for a report.
 
-The renderer bundles **Source Sans 3** (regular, italic, semibold, semibold italic,
-bold, bold italic) and **Source Code Pro**. They are embedded in the PDF, so the
-document looks the same everywhere.
+The skill bundles **Fira Sans** (400, 500, 600, 700, each with an italic) and
+**Fira Mono** (400, 700). They are embedded in every PDF, so the document looks the
+same everywhere. Fira has no true small caps: uppercase with tracking instead.
 
 ## Sizes for print
 
@@ -97,7 +97,7 @@ loose, increase the measure or reduce paragraph spacing before shrinking leading
 
 ## Numerals and small details
 
-- Use **lining figures** in tables so columns align. Source Sans 3 uses lining
+- Use **lining figures** in tables so columns align. Fira Sans uses lining
   figures by default.
 - Right-align numeric columns; left-align text columns. Never centre a column of
   numbers.

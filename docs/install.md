@@ -71,21 +71,25 @@ Claude Code has no equivalent config key, so it still needs the symlink.
 | Piece | Needs |
 | --- | --- |
 | Skills, agents | Nothing beyond the harness |
-| `pdf-builder` | Python 3.9+, `reportlab`; optionally a TrueType font |
+| `pdf-builder` | Node 22.12+ (`npm ci` installs the pinned Vivliostyle CLI); Python 3.9+ with `pypdf` and `pillow` for inspection |
 | `presentation-builder` | Python 3.9+, `python-pptx` for PPTX and/or `reportlab` for PDF |
 
-The renderers have no system dependencies (no LaTeX, no Cairo, no LibreOffice), so they
-work on a bare machine and inside a container.
+Neither renderer needs LaTeX, Cairo or LibreOffice. `pdf-builder` does need Node and
+its pinned Vivliostyle CLI, which brings its own Chromium on first use.
 
 ```bash
+# pdf-builder: renderer, then the inspection tools
+cd skills/pdf-builder && npm ci && pip install -r scripts/requirements.txt
+
+# presentation-builder
 python3 -m venv .venv
-.venv/bin/pip install -r skills/pdf-builder/scripts/requirements.txt \
-                      -r skills/presentation-builder/scripts/requirements.txt
+.venv/bin/pip install -r skills/presentation-builder/scripts/requirements.txt
 ```
 
-For the intended typography, install an open humanist sans — **Lato** first, then
-Source Sans 3, Inter, IBM Plex Sans or Fira Sans. Without one, `pdf-builder` and PDF
-decks fall back to Helvetica and say so. See `skills/pdf-builder/assets/fonts/README.md`.
+`pdf-builder` bundles Fira Sans and Fira Mono, including every italic weight, so
+it needs no installed font. PDF decks from `presentation-builder` still look for a
+system humanist sans — **Lato** first, then Source Sans 3, Inter, IBM Plex Sans or
+Fira Sans — and fall back to Helvetica with a warning.
 
 ## Compatibility
 
