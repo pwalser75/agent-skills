@@ -56,8 +56,9 @@ asks you questions, writes files or spawns further agents, so several can run at
   Turns a knowledge base into a beginner guide, professional guide, slide deck or
   cheat sheet, and runs an independent review before delivery.
 - **[`pdf-builder`](docs/skills/pdf-builder.md)**
-  Renders a Markdown document to a modern, printable PDF — Lato or another humanist
-  sans, generous line spacing, tables, and captioned diagrams.
+  Creates magazine-grade PDFs with HTML/CSS paged media and WeasyPrint — five
+  complete example documents in different formats, 12-column grids, justified
+  text with hyphenation, running heads, bookmarks and a print preflight.
 - **[`presentation-builder`](docs/skills/presentation-builder.md)**
   Renders a Markdown outline to a modern 16:9 deck as PowerPoint or PDF, with
   speaker notes, images, and a restrained visual system.

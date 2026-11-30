@@ -1,0 +1,147 @@
+:root {
+  --body: 10.4pt;
+  --leading: 1.55;
+  --h1: 43pt;
+  --mx: 22mm;
+  --my: 22mm;
+  --accent: #a65900;
+}
+
+.cover h1 {
+  font-size: 126pt;
+  line-height: 0.87;
+  letter-spacing: -0.045em;
+}
+
+.cover-title {
+  top: 48mm;
+  left: 20mm;
+  right: 20mm;
+}
+
+.cover .subtitle {
+  font-size: 15pt;
+  margin-top: 14mm;
+  max-width: 132mm;
+  hyphens: none;
+}
+
+.cover-bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34mm;
+  padding: 0 22mm;
+  align-items: center;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 9pt;
+}
+
+.cover .kicker {
+  color: var(--ink);
+}
+
+.chapter-head h1 {
+  font-size: 48pt;
+}
+
+.chapter-body {
+  display: block;
+}
+
+.prose {
+  columns: 2;
+  column-gap: 8mm;
+}
+
+.prose p {
+}
+
+.margin {
+  margin-top: 8mm;
+}
+
+.margin .pullquote {
+  border-left: 3pt solid var(--accent);
+  font-size: 26pt;
+  line-height: 1.18;
+  max-width: 155mm;
+  margin: 0;
+}
+
+.margin .stats {
+  max-width: 155mm;
+}
+
+#structure .data {
+  margin-top: 7mm;
+}
+
+#quiet-page {
+  color: var(--ink);
+}
+
+#quiet-page .kicker,
+#quiet-page .standfirst {
+  color: var(--accent);
+}
+
+#quiet-page h1,
+#quiet-page .prose p,
+#quiet-page .principles li,
+#quiet-page .specimen,
+#quiet-page .specimen-label,
+#quiet-page .note {
+  color: var(--ink);
+}
+
+#quiet-page .prose {
+  columns: 2;
+}
+
+#quiet-page .chapter-body {
+  display: block;
+}
+
+#quiet-page .margin {
+  margin-top: 6mm;
+}
+
+#quiet-page .specimen {
+  font-size: 88pt;
+}
+
+#quiet-page .principles {
+  margin-top: 8mm;
+}
+
+#quiet-page .principles li {
+  border-color: #ffd5a8;
+}
+
+#quiet-page .principles li::before {
+  color: #ffffff;
+}
+
+#what-to-keep .prose {
+  columns: 1;
+}
+
+#what-to-keep .chapter-body {
+  display: grid;
+  grid-template-columns: 1fr 70mm;
+  gap: 14mm;
+}
+
+#what-to-keep .checklist {
+  margin-top: 0;
+}
+
+#what-to-keep .closing {
+  font-size: 26pt;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  margin-top: 14mm;
+  max-width: 158mm;
+}

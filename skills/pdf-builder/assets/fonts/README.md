@@ -1,61 +1,76 @@
 # Fonts
 
-The PDF renderer embeds a TrueType font when it can find one, so the document looks
-the same everywhere. This directory is the first place it searches.
+The renderer searches this directory first, so a font kept here travels with the
+skill and renders identically on every machine.
 
-## Recommended: Lato
+## Bundled
 
-[Lato](https://www.latofonts.com/) is a humanist sans by Łukasz Dziedzic, released
-under the SIL Open Font License. Open apertures, warm but neutral, real italics — the
-closest open relative of Frutiger's temperament. It is the default for this collection.
+| Directory | Family | Weights | Licence |
+| --- | --- | --- | --- |
+| `source-sans-3/` | Source Sans 3 | Regular, Italic, Semibold, Semibold Italic, Bold, Bold Italic | SIL OFL 1.1 |
+| `source-code-pro/` | Source Code Pro | Regular, Bold | SIL OFL 1.1 |
 
-### Option 1 — install system-wide
+Source Sans 3 is the default body and heading face. It is a humanist sans in the
+spirit of Frutiger: open apertures, a generous x-height, real italics, and enough
+weights for a complete document without a second family. Source Code Pro is used
+only for code.
 
-Use your package manager or your platform's font installer. The renderer knows these
-families by name and tries them in this order when `--font` is omitted:
+The OFL licences are in each directory (`OFL.txt`). Both families can be embedded
+and redistributed with a document.
+
+## Alternatives
+
+The renderer recognises these family names and will use them if installed or placed
+in this directory:
 
 ```
-lato → source-sans → inter → plex → fira → noto → dejavu
+source-sans → hind → fira → pt-sans → istok → lato → open-sans
+→ inter → plex → noto → dejavu
 ```
 
-```bash
-python3 scripts/make_pdf.py guide.md --font lato
-python3 scripts/make_pdf.py guide.md --font source-sans
-python3 scripts/make_pdf.py guide.md --font inter
-```
+| Name | `--font` | Notes |
+| --- | --- | --- |
+| Source Sans 3 | `source-sans` | Default; closest all-round free Frutiger alternative |
+| Hind | `hind` | Very close in temperament; signage-friendly |
+| Fira Sans | `fira` | Humanist, slightly more technical |
+| PT Sans | `pt-sans` | Warm, open, good Cyrillic |
+| Istok Web | `istok` | Quiet, compact humanist |
+| Lato | `lato` | Warm and polished, slightly more geometric |
+| Open Sans | `open-sans` | Neutral, ubiquitous |
+| Inter | `inter` | Neo-grotesque, more UI than document |
+| IBM Plex Sans | `plex` | Technical, distinctive |
+| Noto Sans | `noto` | Wide language coverage |
+| DejaVu Sans | `dejavu` | Fallback with broad glyph coverage |
 
-### Option 2 — drop the TTFs here
-
-Download the static `.ttf` files and keep the family prefix and a style word in each
-name:
+Install one system-wide, or drop the static `.ttf` files here. Keep the family
+prefix and a style word in each file name:
 
 ```
 assets/fonts/
-├── Lato-Regular.ttf
-├── Lato-Bold.ttf
-├── Lato-Italic.ttf
-├── Lato-BoldItalic.ttf
+├── Hind-Regular.ttf
+├── Hind-SemiBold.ttf
+├── Hind-Bold.ttf
 └── OFL.txt
 ```
 
-The renderer matches by filename. This makes rendering deterministic across machines,
-at the cost of a few hundred kilobytes in the repository.
-
-### Option 3 — point at a single file
+The renderer matches by file name: `Regular`, `Italic`, `Semibold`, `Bold`,
+`BoldItalic`. A missing italic or bold face reuses the closest available weight.
 
 ```bash
+python3 scripts/make_pdf.py guide.md --font hind
 python3 scripts/make_pdf.py guide.md --font /path/to/MyFont-Regular.ttf
 ```
 
-Bold and italic then reuse the regular face, so use this only for a quick check.
-
 ## Notes
 
-- **`.ttf` only.** reportlab cannot embed `.otf` files with PostScript (CFF) outlines;
-  it fails with `postscript outlines are not supported`.
-- **Variable fonts** embed at their default instance. Prefer static weights.
-- **Licensing:** if you commit a font, commit its licence too. Lato and Source Sans 3
-  are OFL and redistributable; most commercial families are not.
+- **`.ttf` only.** reportlab cannot embed `.otf` files with PostScript (CFF)
+  outlines; it fails with `postscript outlines are not supported`.
+- **Variable fonts** embed at their default instance. Prefer static weights for
+  predictable output.
+- **Licensing:** if you commit a font, commit its licence. OFL families are
+  redistributable; most commercial families are not.
 - **Fallback order:** this directory, `~/.local/share/fonts`, `~/.fonts`,
   `/usr/share/fonts`, `/usr/local/share/fonts`, then the macOS and Windows font
   directories. If nothing matches, the renderer warns and uses Helvetica.
+- **Check embedding** with `pdffonts document.pdf` or
+  `python3 scripts/inspect_pdf.py document.pdf`.

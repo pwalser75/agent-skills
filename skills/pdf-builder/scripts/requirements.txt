@@ -1,1 +1,4 @@
+weasyprint>=70.0
+pypdf>=4.0
+pillow>=10.0
 reportlab>=4.0

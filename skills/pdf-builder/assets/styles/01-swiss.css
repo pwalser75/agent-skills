@@ -1,0 +1,89 @@
+:root {
+  --body: 10.2pt;
+  --leading: 1.62;
+  --h1: 34pt;
+  --mx: 24mm;
+  --my: 24mm;
+  --accent: #00699e;
+}
+
+.cover-title {
+  bottom: 34mm;
+  right: 70mm;
+}
+
+.cover h1 {
+  font-size: 84pt;
+}
+
+.cover .subtitle {
+  max-width: 112mm;
+}
+
+.chapter-head h1 {
+  font-size: 36pt;
+}
+
+.chapter-body {
+  grid-template-columns: 1fr 34mm;
+  gap: 10mm;
+}
+
+.margin .pullquote {
+  font-size: 13pt;
+  line-height: 1.35;
+  margin-top: 0;
+}
+
+.margin .stats {
+  display: block;
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 8mm;
+}
+
+.margin .stat {
+  padding: 4mm 0;
+  border-top: 0.4pt solid var(--rule);
+}
+
+.margin .stat b {
+  font-size: 28pt;
+}
+
+.margin .note {
+  margin-top: 0;
+}
+
+#structure .chapter-extra {
+  margin-top: 2mm;
+}
+
+#structure .data {
+  width: 100%;
+}
+
+#quiet-page .specimen {
+  font-size: 96pt;
+}
+
+#quiet-page .margin .specimen {
+  font-size: 72pt;
+  margin-top: 0;
+}
+
+#quiet-page .principles {
+  margin-top: 5mm;
+}
+
+#what-to-keep .chapter-body {
+  grid-template-columns: 1fr 40mm;
+}
+
+#what-to-keep .closing {
+  font-size: 19pt;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-top: 10mm;
+  max-width: 118mm;
+}
