@@ -14,11 +14,11 @@ import { fileURLToPath } from "node:url";
 
 import { assertInPalette, paletteCss } from "./palette.mjs";
 import { fontCss, resolveFont } from "./fonts.mjs";
+import { runVivliostyle } from "./engine.mjs";
 
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(SKILL, "..", "..");
 const THEMES = join(SKILL, "design-system", "themes");
-const BIN = join(SKILL, "node_modules", ".bin", "vivliostyle");
 const PYTHON = process.env.PDF_PYTHON || "python3";
 
 function args() {
@@ -61,10 +61,6 @@ function inlineCss(theme, font, fontDirName) {
 
 async function main() {
   const o = args();
-  if (!existsSync(BIN)) {
-    console.error(`vivliostyle is not installed.\n  cd ${SKILL} && npm ci`);
-    process.exit(2);
-  }
   mkdirSync(o.out, { recursive: true });
 
   const font = await resolveFont({
@@ -92,11 +88,11 @@ async function main() {
       "utf8",
     );
     try {
-      await run(
-        BIN,
+      await runVivliostyle(
         ["build", tmp, "-o", pdf, "--title", "PDF Builder — design specimen",
          "--author", "pdf-builder", "--language", "en", "--log-level", "info"],
         SKILL,
+        { offline: o.offline },
       );
     } finally {
       rmSync(tmp, { force: true });

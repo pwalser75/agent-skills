@@ -71,15 +71,15 @@ Claude Code has no equivalent config key, so it still needs the symlink.
 | Piece | Needs |
 | --- | --- |
 | Skills, agents | Nothing beyond the harness |
-| `pdf-builder` | Node 22.12+ (`npm ci` installs the pinned Vivliostyle CLI); Python 3.9+ with `pypdf` and `pillow` for inspection |
+| `pdf-builder` | Node 22.12+ (the Vivliostyle CLI is fetched through npx, pinned to 11.6.0); Python 3.9+ with `pypdf` and `pillow` for inspection |
 | `presentation-builder` | Python 3.9+, `python-pptx` for PPTX and/or `reportlab` for PDF |
 
 Neither renderer needs LaTeX, Cairo or LibreOffice. `pdf-builder` does need Node and
 its pinned Vivliostyle CLI, which brings its own Chromium on first use.
 
 ```bash
-# pdf-builder: renderer, then the inspection tools
-cd skills/pdf-builder && npm ci && pip install -r scripts/requirements.txt
+# pdf-builder: no install step, the CLI arrives through npx on first build
+cd skills/pdf-builder && pip install -r scripts/requirements.txt
 
 # presentation-builder
 python3 -m venv .venv

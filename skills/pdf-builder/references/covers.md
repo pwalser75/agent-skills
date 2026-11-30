@@ -108,13 +108,13 @@ title colour and the crop are decided from the image rather than by taste.
 - The back of the cover (page 2) does not repeat the cover.
 - No decorative element is there "because covers have it".
 
-## Case notes from the examples
+## Case notes from the templates
 
-| Document | Cover |
+| Template | Cover |
 | --- | --- |
-| `examples/01-long-view` | Typographic cover: dark field, 76 pt white title, subtitle in the muted cover tone, meta at the foot. No image. |
-| `examples/03-field-notes` | Same idea at A5: a colour field, one word as the title, a sentence beneath it. |
-| `examples/02-night-shift` | No cover: a masthead and a 44 pt feature opener. The right default under ten pages. |
+| `templates/report` | Typographic cover: dark field, large title, subtitle in the muted cover tone, meta at the foot. No image. |
+| `templates/guide` | Same idea, shorter title, one line of subtitle. |
+| `templates/cheatsheet` | No cover: a masthead and six blocks. The right default under ten pages. |
 
 ## Sources
 

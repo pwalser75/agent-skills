@@ -12,13 +12,13 @@
  *   node scripts/render.mjs guide.md -o guide.pdf --touch   # bleed + crop marks
  */
 
-import { spawn } from "node:child_process";
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { assertInPalette, paletteCss } from "./palette.mjs";
 import { fontCss, resolveFont } from "./fonts.mjs";
+import { runVivliostyle } from "./engine.mjs";
 
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const THEMES = join(SKILL, "design-system", "themes");
@@ -241,14 +241,6 @@ function css(theme, accent, font, fontDirRel) {
   return text;
 }
 
-function run(cmd, args, cwd) {
-  return new Promise((res, rej) => {
-    const p = spawn(cmd, args, { cwd, stdio: ["ignore", "inherit", "inherit"] });
-    p.on("error", rej);
-    p.on("close", (code) => (code === 0 ? res() : rej(new Error(`${cmd} exited ${code}`))));
-  });
-}
-
 async function main() {
   const { opts, input } = parseArgs(process.argv.slice(2));
   if (opts.help || !input) {
@@ -329,16 +321,10 @@ async function main() {
   if (opts.touch || truthy(meta.bleed)) args.push("-m", "--bleed", meta.bleed || "3mm");
   if (opts.browser || meta.browser) args.push("--executable-browser", opts.browser || meta.browser);
 
-  // Run the locally pinned CLI. The working directory must be the source
-  // directory so Vivliostyle serves (and resolves) the document's assets.
-  const bin = join(SKILL, "node_modules", ".bin", "vivliostyle");
-  if (!existsSync(bin)) {
-    console.error(`vivliostyle is not installed.\n  cd ${SKILL} && npm ci`);
-    process.exit(2);
-  }
-
+  // The working directory must be the source directory so Vivliostyle serves
+  // (and resolves) the document's assets.
   try {
-    await run(bin, args, dir);
+    await runVivliostyle(args, dir, { offline: opts.offline });
   } finally {
     rmSync(tmpMd, { force: true });
     rmSync(tmpCss, { force: true });

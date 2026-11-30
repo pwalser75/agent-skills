@@ -1,10 +1,11 @@
 # `pdf-builder`
 
-**Type:** skill · **Requires:** Node 22.12+ and the pinned `@vivliostyle/cli`
-(`npm ci`); Python 3.9+ with `pypdf` and `pillow` for inspection only ·
+**Type:** skill · **Requires:** Node 22.12+ (the CLI is fetched through npx on
+first build, pinned to 11.6.0); Python 3.9+ with `pypdf` and `pillow` for
+inspection only ·
 **Bundles:** `render.mjs`, `build-html.mjs`, `specimen.mjs`, `inspect_pdf.py`,
-`preview.py`, `cover_probe.py`, `check_palette.py`, `fonts.mjs`, the design system with three
-approved themes, a specimen, four templates and three examples
+`preview.py`, `cover_probe.py`, `check_palette.py`, `fonts.mjs`, `engine.mjs`, the design system
+with three approved themes, a specimen and four templates
 
 ## What it is
 
@@ -42,7 +43,6 @@ fillable forms, signatures, OCR, or editing an existing PDF.
 
 ```bash
 cd skills/pdf-builder
-npm ci
 pip install -r scripts/requirements.txt
 
 # Markdown → PDF, contents page included
@@ -60,9 +60,12 @@ python3 scripts/preview.py report.pdf --grey
 ```
 
 `--theme` accepts `swiss` (default), `editorial` and `technical`. `--browser`
-points at a system Chrome if you do not want the CLI's own download.
+points at a system Chrome if you do not want the CLI's own download. Nothing is
+installed ahead of time: the CLI comes through `npx`, pinned to 11.6.0. Behind a
+private registry set `NPM_CONFIG_REGISTRY=https://registry.npmjs.org/`; for
+offline work install it once globally.
 
-## Templates and examples
+## Templates
 
 Four compositions ship; copy the closest one and cut it back. Each is
 `template.html` plus `template.css`, built with `build-html.mjs`.
@@ -74,13 +77,9 @@ Four compositions ship; copy the closest one and cut it back. Each is
 | `cheatsheet` | One- or two-page reference cards | 1 |
 | `documentation` | Technical reference, API docs | 5 |
 
-`examples/` holds three finished documents with source and PDF, one per theme:
-`01-long-view` (editorial, A4, 4 pp), `02-night-shift` (swiss, A4, masthead
-instead of a cover, 2 pp) and `03-field-notes` (technical, A5, 3 pp).
-
 ```bash
 node scripts/build-html.mjs templates/report/template.html --theme editorial
-node scripts/build-html.mjs examples/03-field-notes --theme technical --paper A5
+node scripts/specimen.mjs --themes editorial
 ```
 
 ## Frontmatter
@@ -123,7 +122,7 @@ node scripts/build-html.mjs examples/03-field-notes --theme technical --paper A5
 | `scripts/specimen.mjs` | Builds the specimen for one or all themes |
 | `scripts/build-html.mjs` | Page-level HTML template → PDF |
 | `templates/` | `report`, `guide`, `cheatsheet`, `documentation` |
-| `examples/` | Three finished documents with source and PDF |
+| `scripts/engine.mjs` | Runs the pinned CLI through npx; no install step |
 | `scripts/inspect_pdf.py` | Fonts, boxes, tagging, bookmarks, palette (`--json`) |
 | `scripts/preview.py` | Page PNGs and contact sheets, colour and greyscale |
 | `scripts/cover_probe.py` | Crop and luminance proof for a cover image |

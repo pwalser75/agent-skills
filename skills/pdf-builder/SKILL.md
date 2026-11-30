@@ -19,8 +19,8 @@ page boxes, running heads and bookmarks.
 
 ```bash
 cd skills/pdf-builder
-npm ci                                   # Node 22.12+; installs the pinned Vivliostyle CLI
 pip install -r scripts/requirements.txt  # pypdf + pillow, for inspection only
+# No install step: the CLI comes through npx on first build, pinned to 11.6.0.
 
 node scripts/render.mjs report.md --theme editorial --toc
 python3 scripts/inspect_pdf.py report.pdf --palette
@@ -28,7 +28,11 @@ python3 scripts/preview.py report.pdf --grey      # page PNGs + contact sheet
 ```
 
 The first build fetches the Fira pack (about 3.7 MB, checksum-verified) and a
-Chromium; both are cached afterwards. `--offline` refuses to download.
+Chromium; both are cached afterwards. There is no install step and no lockfile:
+the CLI comes through `npx`, pinned to 11.6.0. Behind a private registry set
+`NPM_CONFIG_REGISTRY=https://registry.npmjs.org/`; for offline work install it
+once with `npm i -g @vivliostyle/cli@11.6.0`. `--offline` then refuses to
+download anything.
 
 Themes: `swiss` (default, petrol), `editorial` (red, warm margins), `technical`
 (teal, denser). The first build downloads a Chromium; afterwards it runs offline.
@@ -53,9 +57,8 @@ recommendation), `guide` (numbered steps, checklists, margin notes),
 `documentation` (flowing sections, code blocks, API tables). Copy the closest
 one, cut what you do not need, and change the words.
 
-`examples/` holds three finished documents — an annual report, a magazine
-feature without a cover, and an A5 field guide — each with its source and its
-PDF.
+The specimen is the only finished document in the repository; build it first to
+see what the system produces.
 
 ## Why HTML/CSS, and why Vivliostyle
 
@@ -404,7 +407,6 @@ Then `node scripts/build-html.mjs page.html --theme editorial`, or copy
 | `scripts/render.mjs` | Markdown → directives → Vivliostyle → PDF |
 | `scripts/build-html.mjs` | Page-level HTML template → PDF |
 | `templates/` | `report`, `guide`, `cheatsheet`, `documentation` |
-| `examples/` | Three finished documents with source and PDF |
 | `scripts/specimen.mjs` | Builds the specimen for one or all themes |
 | `scripts/inspect_pdf.py` | Fonts, boxes, tagging, bookmarks, colours (`--json`, `--palette`) |
 | `scripts/preview.py` | Page PNGs + colour and greyscale contact sheets |

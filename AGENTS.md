@@ -68,8 +68,8 @@ differing in *syntax and policy*, never in instructions.
 `presentation-builder` needs only PyPI packages; `pdf-builder` needs Node and its pinned Vivliostyle CLI, which downloads a Chromium on first use.
 
 ```bash
-# pdf-builder: Node + Vivliostyle, then the Python inspection tools
-cd skills/pdf-builder && npm ci && pip install -r scripts/requirements.txt
+# pdf-builder: Node + npx (pinned CLI), then the Python inspection tools
+cd skills/pdf-builder && pip install -r scripts/requirements.txt
 node scripts/render.mjs --help
 node scripts/specimen.mjs --themes swiss
 cd -

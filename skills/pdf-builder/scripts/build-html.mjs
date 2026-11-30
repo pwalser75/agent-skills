@@ -10,13 +10,13 @@
  *   node scripts/build-html.mjs templates/report -o out/report.pdf
  */
 
-import { spawn } from "node:child_process";
 import { cpSync, existsSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { assertInPalette, paletteCss } from "./palette.mjs";
 import { fontCss, resolveFont } from "./fonts.mjs";
+import { runVivliostyle } from "./engine.mjs";
 
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const THEMES = join(SKILL, "design-system", "themes");
@@ -37,14 +37,6 @@ function parseArgs(argv) {
     else if (!a.startsWith("-")) o.input = a;
   }
   return o;
-}
-
-function run(cmd, args, cwd) {
-  return new Promise((res, rej) => {
-    const p = spawn(cmd, args, { cwd, stdio: ["ignore", "inherit", "inherit"] });
-    p.on("error", rej);
-    p.on("close", (code) => (code === 0 ? res() : rej(new Error(`${cmd} exited ${code}`))));
-  });
 }
 
 async function main() {
@@ -107,7 +99,6 @@ async function main() {
 
   try {
     writeFileSync(tmpHtml, withCss, "utf8");
-    const cli = join(SKILL, "node_modules", ".bin", "vivliostyle");
     const args = [
       "build", tmpHtml, "-o", out,
       "-s", o.paper,
@@ -117,7 +108,7 @@ async function main() {
       "--log-level", "info",
     ];
     if (o.browser) args.push("--executable-browser", o.browser);
-    await run(cli, args, dir);
+    await runVivliostyle(args, dir, { offline: o.offline });
   } finally {
     rmSync(tmpHtml, { force: true });
     rmSync(join(dir, fontDirName), { recursive: true, force: true });
