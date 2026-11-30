@@ -3,7 +3,14 @@
    references/color-palette.css. */
 
 :root {
-  --accent: var(--color-red-800, #871906);
+  --accent-50: var(--color-red-50);
+  --accent-100: var(--color-red-100);
+  --accent-300: var(--color-red-300);
+  --accent-500: var(--color-red-500);
+  --accent-700: var(--color-red-700);
+  --accent-800: var(--color-red-800);
+  --accent-900: var(--color-red-900);
+  --accent: var(--color-red-800);
   --accent-paper: var(--color-red-50, #fde3dc);
 
   --body: 10pt;

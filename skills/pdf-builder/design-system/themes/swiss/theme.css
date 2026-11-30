@@ -3,7 +3,14 @@
    references/color-palette.css. */
 
 :root {
-  --accent: var(--color-blue-700, #00699e);
+  --accent-50: var(--color-blue-50);
+  --accent-100: var(--color-blue-100);
+  --accent-300: var(--color-blue-300);
+  --accent-500: var(--color-blue-500);
+  --accent-700: var(--color-blue-700);
+  --accent-800: var(--color-blue-800);
+  --accent-900: var(--color-blue-900);
+  --accent: var(--color-blue-700);
   --accent-paper: var(--color-blue-50, #d9f1ff);
 
   --body: 9.8pt;

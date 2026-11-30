@@ -292,25 +292,33 @@ tbody tr:last-child td { border-bottom: none; }
 
 /* ------------------------------------------------------------ callouts --- */
 
+/* Callouts share one hue: the theme accent, taken in steps of the same ramp.
+   The label names the kind; rule weight and tint step carry the urgency.
+   No second colour is introduced. */
 .callout {
   break-inside: avoid;
   margin: 5mm 0; padding: 3mm 0 3mm 5mm;
-  border-left: 1.6pt solid var(--accent);
-  background: var(--accent-paper);
+  border-left: 1.2pt solid var(--accent-300, var(--accent));
+  background: var(--accent-50, var(--accent-paper));
 }
 .callout p { margin: 0; }
 .callout-label {
   font-size: 7.2pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 1.2mm !important;
+  color: var(--accent-700, var(--accent)); margin-bottom: 1.2mm !important;
 }
-.callout-note, .callout-info { border-left-color: var(--rule); background: var(--surface); }
-.callout-note .callout-label, .callout-info .callout-label { color: var(--soft); }
-.callout-warning, .callout-danger { border-left-color: var(--color-orange-700, #a65900); background: var(--color-orange-50, #ffe9cf); }
-.callout-warning .callout-label, .callout-danger .callout-label { color: var(--color-orange-700, #a65900); }
-.callout-tip { border-left-color: var(--color-green-800, #436f00); background: var(--color-green-50, #e9ffdb); }
-.callout-takeaway { border-left-color: var(--accent); background: var(--accent-paper); }
-.callout-tip .callout-label { color: var(--color-green-800, #436f00); }
-.callout-takeaway .callout-label { color: var(--accent); }
+.callout-note, .callout-info {
+  border-left-color: var(--accent-100, var(--rule));
+}
+.callout-note .callout-label, .callout-info .callout-label { color: var(--accent-700, var(--soft)); }
+.callout-tip { border-left-width: 1.6pt; border-left-color: var(--accent-500, var(--accent)); }
+.callout-takeaway { border-left-width: 1.6pt; border-left-color: var(--accent-800, var(--accent)); }
+.callout-takeaway .callout-label { color: var(--accent-800, var(--accent)); }
+.callout-warning, .callout-danger {
+  border-left-width: 2.4pt;
+  border-left-color: var(--accent-800, var(--accent));
+  background: var(--accent-100, var(--accent-paper));
+}
+.callout-warning .callout-label, .callout-danger .callout-label { color: var(--accent-900, var(--ink)); }
 
 /* ---------------------------------------------------------- components --- */
 
