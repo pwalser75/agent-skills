@@ -105,7 +105,14 @@ def rendered_colours(reader: PdfReader) -> set[str]:
         for m in re.finditer(r"([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(?:rg|sc|scn)\b", data):
             # Chromium sets a colour before painting a transparency group or an
             # image; that value never reaches paper. Skip it.
-            if re.match(r"\s*(?:/[A-Z]\d+\s+gs\s*)?/[A-Z]\d+\s+Do\b", data[m.end():m.end() + 60]):
+            tail = data[m.end():m.end() + 160]
+            if re.match(
+                r"\s*(?:/[A-Z]\d+\s+gs\s*)?"
+                r"(?:EMC\s*)?"
+                r"(?:/Figure\s*<</MCID\s*\d+\s*>>BDC\s*)?"
+                r"/[A-Z]\d+\s+Do\b",
+                tail,
+            ):
                 continue
             rgb = tuple(round(float(m.group(i)) * 255) for i in (1, 2, 3))
             if 0 <= min(rgb) and max(rgb) <= 255:

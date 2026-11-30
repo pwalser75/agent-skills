@@ -13,6 +13,9 @@
 @font-face { font-family: "Fira Sans"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraSans-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
 @font-face { font-family: "Fira Sans"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
 @font-face { font-family: "Fira Sans"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Fira Sans"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraSans-MediumItalic.ttf") format("truetype"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "Fira Sans"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraSans-SemiBoldItalic.ttf") format("truetype"); font-weight: 600; font-style: italic; }
+@font-face { font-family: "Fira Sans"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraSans-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; }
 @font-face { font-family: "Fira Mono"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraMono-Regular.ttf") format("truetype"); font-weight: 400; }
 @font-face { font-family: "Fira Mono"; src: url("__SKILL_ROOT__/assets/fonts/fira/FiraMono-Bold.ttf") format("truetype"); font-weight: 700; }
 
