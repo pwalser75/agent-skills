@@ -12,7 +12,7 @@
       "name": "agent-skills",
       "source": "./",
       "description": "A research agent that scopes the topic with you, researches within a depth budget, keeps a provisional answer and status checkpoint, and produces reviewed PDF guides, cheat sheets or PowerPoint decks.",
-      "version": "0.8.0"
+      "version": "2.0.0"
     }
   ]
 }

@@ -4,7 +4,7 @@ The cover is the one page that has to work before the reader has agreed to read
 anything. It is also optional. A short document can start with a masthead and a
 content page; that is often the more professional choice. Use a separate cover
 when the document is long or formal, or when a cover image/background has been
-supplied or requested. The references in `Cover Page Design/` are a useful vocabulary, not a
+supplied or requested. The pattern language below is a vocabulary, not a
 template to copy wholesale.
 
 ## The pattern language
@@ -64,30 +64,36 @@ The reference set uses a small number of moves, repeated with discipline:
 
 ## Implementing it in this skill
 
-The covers are **paintings** composed by `examples/make_covers.py`, then overlaid
-with live HTML text. That split matters:
+A cover is an HTML section, not a painting. The theme supplies the field and the
+ink; the composition supplies the geometry.
 
-- Text stays editable, searchable and accessible.
-- The image/geometry is a 300 dpi raster (`cover-art.jpg`), so it prints
-  predictably and does not depend on browser `clip-path` or `filter` support.
-- The geometry is described in millimetres in Python, so it can be reproduced
-  and changed.
-
-The pattern in `make_covers.py`:
-
-```python
-poly = [(98, 0), (210, 0), (210, 174), (112, 188)]   # image container, mm
-shadow(base, poly, offset=(2.5, 3), blur=5)           # layered sheet
-polygon(base, poly, None, duotone(image, dark, light))
-polygon(base, [(0, 188), (210, 184), (210, 297), (0, 297)], accent)
+```html
+<section class="cover">
+  <p class="cover-kicker">Annual report · 2026</p>
+  <div class="cover-block">
+    <h1 class="cover-title">The long view</h1>
+    <p class="cover-sub">Ten years of reading, measured honestly</p>
+  </div>
+  <p class="cover-meta">The Reading Room · February 2026</p>
+</section>
 ```
 
-Then CSS positions the live title in the flat field:
+- `--cover-bg`, `--cover-ink`, `--cover-muted`, `--cover-title` come from the
+  theme. Never hard-code a cover colour; the palette audit will reject it.
+- Text stays live and searchable. Set it in the quiet zone of the image, and use
+  a flat panel or a scrim when the zone is mid-tone.
+- An image cover is one `<img>` with `object-fit: cover`, plus a scrim
+  (`background` on the section, `opacity` on the image) — not a CSS filter
+  stack. Chromium renders what the PDF shows.
+- For a duotone, convert the image once with Pillow and place the bitmap
+  (`ImageOps.grayscale` then `ImageOps.colorize`). Blend modes print as
+  transparency and prepress tools may flatten them differently.
+- Size the field in millimetres and check it against the trim: the cover is
+  `210 × 297` for A4, `148 × 210` for A5, and the section height must change with
+  the paper.
 
-```css
-.cover-title { top: 198mm; left: 24mm; right: 44mm; }
-.cover h1 { color: #ffffff; font-size: 62pt; }
-```
+`scripts/cover_probe.py image.jpg --page a4` writes a 3×3 luminance proof, so the
+title colour and the crop are decided from the image rather than by taste.
 
 ## Cover checklist
 
@@ -104,19 +110,15 @@ Then CSS positions the live title in the flat field:
 
 ## Case notes from the examples
 
-| Cover | Move |
+| Document | Cover |
 | --- | --- |
-| `01-long-view` | Charcoal/copper annual report; duotone coast in an angled container; white title in the copper foot. |
-| `02-concrete-spring` | A5 monograph; full-bleed duotone architecture; white title field at the foot. |
-| `03-night-shift` | No cover: masthead and feature opener; the circuit image is an interior inset. |
-| `04-surface` | No cover: masthead and three-column opener; no cover image. |
-| `05-salt-smoke` | Square recipe book; warm cream/orange; mushroom duotone; white title in the orange foot. |
+| `examples/01-long-view` | Typographic cover: dark field, 76 pt white title, subtitle in the muted cover tone, meta at the foot. No image. |
+| `examples/03-field-notes` | Same idea at A5: a colour field, one word as the title, a sentence beneath it. |
+| `examples/02-night-shift` | No cover: a masthead and a 44 pt feature opener. The right default under ten pages. |
 
 ## Sources
 
-- The 26 cover references in `Cover Page Design/`, especially the geometric
-  brochure and annual-report covers.
-- `_patterns.txt`: geometric shapes, dark grey + one colour, 30/45/60° angles,
-  subdivision, layered sheets, title colour rules, desaturated images.
+- Geometric brochure and annual-report covers: dark grey plus one colour,
+  30/45/60° angles, subdivision, layered sheets.
 - Monocle, Kinfolk, MIT Technology Review and coffee-table book covers for the
   restrained end of the same language.

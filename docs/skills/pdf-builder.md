@@ -2,9 +2,10 @@
 
 **Type:** skill · **Requires:** Node 22.12+ and the pinned `@vivliostyle/cli`
 (`npm ci`); Python 3.9+ with `pypdf` and `pillow` for inspection only ·
-**Bundles:** `render.mjs`, `specimen.mjs`, `inspect_pdf.py`, `preview.py`,
-`cover_probe.py`, `check_palette.py`, the design system with three themes, a
-specimen document, and Fira Sans + Fira Mono
+**Bundles:** `render.mjs`, `build-html.mjs`, `specimen.mjs`, `inspect_pdf.py`,
+`preview.py`, `cover_probe.py`, `check_palette.py`, the design system with three
+approved themes, a specimen, four templates, three examples, and Fira Sans +
+Fira Mono
 
 ## What it is
 

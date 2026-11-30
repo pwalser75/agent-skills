@@ -65,7 +65,7 @@ differing in *syntax and policy*, never in instructions.
 
 ## Testing the scripts
 
-The two renderers have no system dependencies, only PyPI packages.
+`presentation-builder` needs only PyPI packages; `pdf-builder` needs Node and its pinned Vivliostyle CLI, which downloads a Chromium on first use.
 
 ```bash
 # pdf-builder: Node + Vivliostyle, then the Python inspection tools
