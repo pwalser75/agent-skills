@@ -292,39 +292,40 @@ tbody tr:last-child td { border-bottom: none; }
 
 /* ------------------------------------------------------------ callouts --- */
 
-/* One hue per callout, two steps of its own palette ramp: a primary for the
-   rule and label, a tint for the ground. Note is blue, tip green, warning
-   orange, takeaway warm grey. Rule weight adds urgency without a second colour.
-   Label contrast on the tint is at least 4.5:1 for every pair. */
+/* One hue per callout, two steps of its own palette ramp: the 100 shade as
+   ground, the 600 shade for the rule and label. Note is blue, tip green,
+   warning orange, takeaway warm grey. Rule weight adds urgency.
+   Note: 600 on 100 lands between 2.1:1 and 3.4:1; use the 800 step if a
+   document must meet 4.5:1. */
 .callout {
   break-inside: avoid;
   margin: 5mm 0; padding: 3mm 0 3mm 5mm;
-  border-left: 1.2pt solid var(--color-blue-700, #00699e);
-  background: var(--color-blue-50, #d9f1ff);
+  border-left: 1.2pt solid var(--color-blue-600, #007ebc);
+  background: var(--color-blue-100, #aee1ff);
 }
 .callout p { margin: 0; }
 .callout-label {
   font-size: 7.2pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--color-blue-700, #00699e); margin-bottom: 1.2mm !important;
+  color: var(--color-blue-600, #007ebc); margin-bottom: 1.2mm !important;
 }
 .callout-tip {
   border-left-width: 1.6pt;
-  border-left-color: var(--color-green-800, #436f00);
-  background: var(--color-green-50, #e9ffdb);
+  border-left-color: var(--color-green-600, #6ab925);
+  background: var(--color-green-100, #cbfdaa);
 }
-.callout-tip .callout-label { color: var(--color-green-800, #436f00); }
+.callout-tip .callout-label { color: var(--color-green-600, #6ab925); }
 .callout-warning, .callout-danger {
   border-left-width: 2.4pt;
-  border-left-color: var(--color-orange-800, #814400);
-  background: var(--color-orange-50, #ffe9cf);
+  border-left-color: var(--color-orange-600, #ca6d00);
+  background: var(--color-orange-100, #ffd5a8);
 }
-.callout-warning .callout-label, .callout-danger .callout-label { color: var(--color-orange-800, #814400); }
+.callout-warning .callout-label, .callout-danger .callout-label { color: var(--color-orange-600, #ca6d00); }
 .callout-takeaway {
   border-left-width: 1.6pt;
-  border-left-color: var(--color-warm-gray-800, #473e33);
-  background: var(--color-warm-gray-50, #f3f1ef);
+  border-left-color: var(--color-warm-gray-600, #7e7366);
+  background: var(--color-warm-gray-100, #e1ddd7);
 }
-.callout-takeaway .callout-label { color: var(--color-warm-gray-800, #473e33); }
+.callout-takeaway .callout-label { color: var(--color-warm-gray-600, #7e7366); }
 
 /* ---------------------------------------------------------- components --- */
 
