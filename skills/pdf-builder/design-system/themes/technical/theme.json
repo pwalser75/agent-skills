@@ -1,7 +1,7 @@
 {
   "name": "Technical",
   "version": "2.0.0",
-  "status": "review",
+  "status": "approved",
   "renderer": "vivliostyle",
   "paper": "A4",
   "body_font": "Fira Sans",

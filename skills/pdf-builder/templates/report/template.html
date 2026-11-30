@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Quiet Page — report template</title>
+<meta name="author" content="Your name">
+</head>
+<body>
+
+<!-- A cover is optional. Delete this section for a short document and the
+     first chapter will open with a masthead instead. -->
+<section class="cover">
+  <p class="cover-kicker">Annual review · 2026</p>
+  <div class="cover-block">
+    <h1 class="cover-title">The quiet page</h1>
+    <p class="cover-sub">What a report owes the ten minutes it asks for</p>
+  </div>
+  <p class="cover-meta">Research &amp; Design · February 2026</p>
+</section>
+
+<!-- Contents: the page numbers come from target-counter, so they stay true. -->
+<nav class="toc">
+  <h1 class="toc-title">Contents</h1>
+  <ol>
+    <li class="l1"><a href="#summary">Summary</a></li>
+    <li class="l1"><a href="#situation">The situation</a></li>
+    <li class="l2"><a href="#evidence">What the evidence shows</a></li>
+    <li class="l1"><a href="#recommendation">Recommendation</a></li>
+  </ol>
+</nav>
+
+<section class="chapter" id="summary">
+  <p class="kicker">01 — Summary</p>
+  <h1>Summary</h1>
+  <p class="lead">A report is read once, by someone who was not in the room. This
+  page says what it is, who it is for, and what to do with it.</p>
+
+  <p>Three sentences are enough for a summary: the finding, the cost of ignoring
+  it, and the decision you are asking for. Everything after this page is
+  evidence.<span class="fn">Footnotes float to the foot of the page that calls
+  them, so a caveat never travels away from its claim.</span></p>
+
+  <div class="stats">
+    <div class="stat"><b>66</b><span>characters per line</span></div>
+    <div class="stat"><b>4%</b><span>accent share</span></div>
+    <div class="stat"><b>10</b><span>minutes to read</span></div>
+  </div>
+
+  <aside class="callout callout-takeaway">
+    <p class="callout-label">Key takeaway</p>
+    <p>Lead with the decision. The reader can stop after the summary and still
+    act correctly.</p>
+  </aside>
+</section>
+
+<section class="chapter" id="situation">
+  <p class="kicker">02 — Context</p>
+  <h1>The situation</h1>
+  <p class="lead">Context is not history. Give the reader only the facts that
+  change how they read the recommendation.</p>
+
+  <div class="chapter-body">
+    <div class="prose">
+      <p>Body copy stays in one column at this length. When a section needs an
+      aside, the marginal column keeps it beside the paragraph it qualifies
+      without breaking the measure.</p>
+
+      <p>The page is a budget: roughly three hundred words per page at this size,
+      less when a figure or a table takes the room. Plan the page budget before
+      writing, not after.</p>
+
+      <h2>What changed</h2>
+      <p>A section can carry one claim and the two or three facts that support
+      it. If it needs a second claim, it is a second section.</p>
+
+      <blockquote class="pullquote">One idea per page. If a page has two centres,
+      it has none.</blockquote>
+    </div>
+    <aside class="margin">A marginal note is a footnote that never leaves the
+    page. Use it when the reader needs the aside at the exact line.</aside>
+  </div>
+</section>
+
+<section class="chapter" id="evidence">
+  <p class="kicker">03 — Evidence</p>
+  <h1>What the evidence shows</h1>
+  <p class="lead">One table, one figure, one reading each. A page of numbers
+  without a caption is a puzzle, not a report.</p>
+
+  <!-- Columns are sized by content, not evenly. Give the widest prose column
+       the slack; the numeric columns stay narrow. -->
+  <table>
+    <colgroup>
+      <col style="width:38%"><col style="width:14%"><col style="width:14%"><col>
+    </colgroup>
+    <caption>Table 1. Three settings and what they buy. Values are defaults.</caption>
+    <thead>
+      <tr><th>Setting</th><th class="num">Baseline</th><th class="num">Now</th><th>Effect</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Body size</td><td class="num">9.4 pt</td><td class="num">10.0 pt</td><td>Readable at arm's length</td></tr>
+      <tr><td>Leading</td><td class="num">1.45</td><td class="num">1.55</td><td>Fewer lost lines</td></tr>
+      <tr><td>Measure</td><td class="num">82 ch</td><td class="num">66 ch</td><td>The eye returns cleanly</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <div class="figure-placeholder">Figure: place an image or an HTML chart here</div>
+    <figcaption>Figure 1. Caption the reading, not the label: say what the
+    reader should take from the picture.</figcaption>
+  </figure>
+
+  <p>Numbers in a table sit close to their labels and align on the decimal. If a
+  right-aligned column leaves a gap after its label, narrow it.</p>
+</section>
+
+<section class="chapter" id="recommendation">
+  <p class="kicker">04 — Recommendation</p>
+  <h1>Recommendation</h1>
+  <p class="lead">End with the next step, not a summary of the summary.</p>
+
+  <ol>
+    <li>Adopt the design system for every report, so the reader learns one page
+    grammar rather than five.</li>
+    <li>Approve a theme once, in the specimen, not per document.</li>
+    <li>Deliver the source with the PDF; the PDF is the reading copy.</li>
+  </ol>
+
+  <aside class="callout callout-warning">
+    <p class="callout-label">Warning</p>
+    <p>A report that has not been looked at is a draft. Render, inspect, then
+    read every page before delivery.</p>
+  </aside>
+
+  <h2>Colophon</h2>
+  <p class="small">Set in Fira Sans and Fira Mono. Typeset with Vivliostyle on
+  Chromium from HTML and CSS Paged Media. Replace this line with the version of
+  the design system and the date of issue.</p>
+</section>
+
+</body>
+</html>

@@ -210,7 +210,7 @@ section.level3 > h3 { bookmark-level: 3; bookmark-label: content(text); }
   background: var(--cover-bg, var(--color-cold-gray-900, #161b22));
 }
 .cover-kicker { margin: 0; font-size: 8pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cover-muted, var(--color-warm-gray-300, #bfb6aa)); }
-.cover-title { margin: 0; font-size: var(--cover-title, 60pt); line-height: 1.02; letter-spacing: -0.02em; font-weight: 700; }
+.cover-title { margin: 0; font-size: var(--cover-title, 60pt); line-height: 1.02; letter-spacing: -0.02em; font-weight: 700; color: var(--cover-ink, #ffffff); }
 .cover-meta { margin: 0; font-size: 8.5pt; color: var(--cover-muted, var(--color-warm-gray-300, #bfb6aa)); }
 
 /* ----------------------------------------------------------------- toc --- */

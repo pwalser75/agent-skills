@@ -50,6 +50,9 @@ node scripts/render.mjs report.md --theme editorial --toc
 # The visual contract, all themes
 node scripts/specimen.mjs            # writes out/pdf-builder/specimen-*.pdf
 
+# A page-level template instead of Markdown
+node scripts/build-html.mjs templates/report/template.html --theme editorial
+
 # Inspect and preview
 python3 scripts/inspect_pdf.py report.pdf --palette
 python3 scripts/preview.py report.pdf --grey
@@ -96,6 +99,8 @@ points at a system Chrome if you do not want the CLI's own download.
 | `design-system/themes/*` | Token overrides + `theme.json` per theme |
 | `scripts/render.mjs` | Markdown → directives → Vivliostyle → PDF |
 | `scripts/specimen.mjs` | Builds the specimen for one or all themes |
+| `scripts/build-html.mjs` | Page-level HTML template → PDF |
+| `templates/report/` | Six-page report composition to copy and cut |
 | `scripts/inspect_pdf.py` | Fonts, boxes, tagging, bookmarks, palette (`--json`) |
 | `scripts/preview.py` | Page PNGs and contact sheets, colour and greyscale |
 | `scripts/cover_probe.py` | Crop and luminance proof for a cover image |

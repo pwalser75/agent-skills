@@ -1,0 +1,31 @@
+/* Report template — document-level additions only.
+   The design system provides the page model, type and components; this file
+   holds what is specific to a report and should survive a theme change. */
+
+.cover-block { display: block; }
+
+.cover-sub {
+  margin: 4mm 0 0;
+  font-size: 13pt;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--cover-muted, var(--muted));
+  max-width: 120mm;
+}
+
+/* A placeholder that reads as a deliberate grey field rather than a broken
+   image. Replace the div with <img src="…" alt="…"> when you have artwork. */
+.figure-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 62mm;
+  background: var(--surface);
+  border: 0.3pt solid var(--rule);
+  color: var(--muted);
+  font-size: 8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* The summary's stat row breathes more than the default. */
+#summary .stats { margin: 8mm 0 9mm; }

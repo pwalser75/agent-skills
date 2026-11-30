@@ -11,7 +11,8 @@
     "build": "node scripts/render.mjs",
     "specimen": "node scripts/specimen.mjs",
     "inspect": "python3 scripts/inspect_pdf.py",
-    "check": "python3 scripts/check_palette.py"
+    "check": "python3 scripts/check_palette.py",
+    "build:html": "node scripts/build-html.mjs"
   },
   "dependencies": {
     "@vivliostyle/cli": "11.6.0"

@@ -38,6 +38,17 @@ node scripts/specimen.mjs            # every theme → out/pdf-builder/
 node scripts/specimen.mjs --themes swiss
 ```
 
+For a report, start from the template rather than a blank page:
+
+```bash
+node scripts/build-html.mjs templates/report/template.html --theme editorial
+```
+
+`templates/report/` is a complete six-page composition — cover, contents,
+summary with stats, a two-column section with a margin note, a table, a figure,
+a recommendation and a colophon. Copy it, cut what you do not need, and change
+the words.
+
 ## Why HTML/CSS, and why Vivliostyle
 
 | Engine | Strength | Weakness for editorial work |
@@ -342,8 +353,8 @@ is what `design-system/specimen.html` does:
 </section>
 ```
 
-Then `vivliostyle build page.html -o page.pdf --style page.css`. Copy the
-specimen's structure; change tokens, not rules.
+Then `node scripts/build-html.mjs page.html --theme editorial`, or copy
+`templates/report/` and edit it. Change the composition, not the type scale.
 
 ## Preflight
 
@@ -380,6 +391,8 @@ specimen's structure; change tokens, not rules.
 | `design-system/specimen.html` | Every component once; the visual contract |
 | `design-system/themes/*` | Token overrides + `theme.json` per theme |
 | `scripts/render.mjs` | Markdown → directives → Vivliostyle → PDF |
+| `scripts/build-html.mjs` | Page-level HTML template → PDF |
+| `templates/report/` | Six-page report composition to copy and cut |
 | `scripts/specimen.mjs` | Builds the specimen for one or all themes |
 | `scripts/inspect_pdf.py` | Fonts, boxes, tagging, bookmarks, colours (`--json`, `--palette`) |
 | `scripts/preview.py` | Page PNGs + colour and greyscale contact sheets |
