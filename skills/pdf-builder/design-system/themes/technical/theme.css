@@ -9,10 +9,10 @@
   --body: 9.6pt;
   --leading: 1.48;
   --measure: 74ch;
-  --h1: 24pt;
+  --h1: 28pt;
   --h2: 12.5pt;
   --mx: 21mm;
-  --my: 21mm;
+  --my: 25mm;
 
   --cover-bg: var(--color-cold-gray-900, #161b22);
   --cover-ink: var(--color-cold-gray-50, #edeef0);
