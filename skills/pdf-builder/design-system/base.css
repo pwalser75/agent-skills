@@ -30,8 +30,10 @@
   --muted: var(--color-cold-gray-500, #79818c);
   --rule: var(--color-cold-gray-100, #d5d8dd);
   --surface: var(--color-cold-gray-50, #edeef0);
-  --accent: var(--color-blue-700, #00699e);
-  --accent-paper: var(--color-blue-50, #d9f1ff);
+  --accent: var(--color-petrol-700, #295073);
+  --accent-700: var(--color-petrol-700, #295073);
+  --accent-800: var(--color-petrol-800, #133f64);
+  --accent-paper: var(--color-petrol-50, #ddeefa);
 
   --body: 10pt;
   --leading: 1.55;
@@ -155,9 +157,9 @@ h1, h2, h3, h4 {
   break-after: avoid;
   margin: 0;
 }
-h1 { font-size: var(--h1); margin-bottom: 6mm; string-set: section content(); }
-h2 { font-size: var(--h2); margin: 7mm 0 2.5mm; }
-h3 { font-size: var(--h3); margin: 5mm 0 1.5mm; }
+h1 { font-size: var(--h1); margin-bottom: 6mm; color: var(--accent-800, var(--accent)); string-set: section content(); }
+h2 { font-size: var(--h2); margin: 7mm 0 2.5mm; color: var(--accent-700, var(--accent)); }
+h3 { font-size: var(--h3); margin: 5mm 0 1.5mm; color: var(--accent-700, var(--accent)); }
 h4 { font-weight: 600; font-size: var(--body); margin: 4mm 0 1mm; text-transform: uppercase; letter-spacing: 0.06em; font-size: 8pt; color: var(--soft); }
 
 /* --------------------------------------------------------------- pages --- */

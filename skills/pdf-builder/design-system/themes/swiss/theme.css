@@ -3,8 +3,10 @@
    references/color-palette.css. */
 
 :root {
-  --accent: var(--color-blue-700);
-  --accent-paper: var(--color-blue-50, #d9f1ff);
+  --accent-700: var(--color-petrol-700);
+  --accent-800: var(--color-petrol-800);
+  --accent: var(--color-petrol-700);
+  --accent-paper: var(--color-petrol-50, #ddeefa);
 
   --body: 9.8pt;
   --leading: 1.5;
@@ -14,6 +16,6 @@
 
   --cover-bg: #ffffff;
   --cover-ink: var(--color-cold-gray-900, #161b22);
-  --cover-muted: var(--color-blue-700, #00699e);
+  --cover-muted: var(--color-petrol-700, #295073);
   --cover-title: 54pt;
 }

@@ -3,6 +3,8 @@
    references/color-palette.css. */
 
 :root {
+  --accent-700: var(--color-teal-700);
+  --accent-800: var(--color-teal-800);
   --accent: var(--color-teal-800);
   --accent-paper: var(--color-teal-50, #dfffe5);
 

@@ -1,5 +1,5 @@
 /* idx Color Palette Generator */
-/* Generated from 16 palettes. */
+/* Generated from 17 palettes. */
 
 :root {
   /* Red — hue 32°, chroma 0.205, L 94/63/33% */
@@ -193,4 +193,16 @@
   --color-warm-gray-700: #62594c;
   --color-warm-gray-800: #473e33;
   --color-warm-gray-900: #2e261d;
+
+  /* Petrol — hue 248°, chroma 0.06, L 94/55/30% */
+  --color-petrol-50: #ddeefa;
+  --color-petrol-100: #c0d4e4;
+  --color-petrol-200: #a3bbcf;
+  --color-petrol-300: #88a2ba;
+  --color-petrol-400: #6e8aa6;
+  --color-petrol-500: #557593;
+  --color-petrol-600: #3f6283;
+  --color-petrol-700: #295073;
+  --color-petrol-800: #133f64;
+  --color-petrol-900: #002e52;
 }
