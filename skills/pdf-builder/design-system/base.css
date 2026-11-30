@@ -292,16 +292,16 @@ tbody tr:last-child td { border-bottom: none; }
 
 /* ------------------------------------------------------------ callouts --- */
 
-/* One hue per callout, two steps of its own palette ramp: the 100 shade as
+/* One hue per callout, two steps of its own palette ramp: the 50 shade as
    ground, the 600 shade for the rule and label. Note is blue, tip green,
-   warning orange, takeaway warm grey. Rule weight adds urgency.
-   Note: 600 on 100 lands between 2.1:1 and 3.4:1; use the 800 step if a
-   document must meet 4.5:1. */
+   warning orange, takeaway indigo. Rule weight adds urgency.
+   Note: 600 on 50 runs 2.3:1 (green) to 4.4:1 (indigo); the 800 step is the
+   one that reaches 4.5:1. */
 .callout {
   break-inside: avoid;
   margin: 5mm 0; padding: 3mm 0 3mm 5mm;
   border-left: 1.2pt solid var(--color-blue-600, #007ebc);
-  background: var(--color-blue-100, #aee1ff);
+  background: var(--color-blue-50, #d9f1ff);
 }
 .callout p { margin: 0; }
 .callout-label {
@@ -311,21 +311,21 @@ tbody tr:last-child td { border-bottom: none; }
 .callout-tip {
   border-left-width: 1.6pt;
   border-left-color: var(--color-green-600, #6ab925);
-  background: var(--color-green-100, #cbfdaa);
+  background: var(--color-green-50, #e9ffdb);
 }
 .callout-tip .callout-label { color: var(--color-green-600, #6ab925); }
 .callout-warning, .callout-danger {
   border-left-width: 2.4pt;
   border-left-color: var(--color-orange-600, #ca6d00);
-  background: var(--color-orange-100, #ffd5a8);
+  background: var(--color-orange-50, #ffe9cf);
 }
 .callout-warning .callout-label, .callout-danger .callout-label { color: var(--color-orange-600, #ca6d00); }
 .callout-takeaway {
   border-left-width: 1.6pt;
-  border-left-color: var(--color-warm-gray-600, #7e7366);
-  background: var(--color-warm-gray-100, #e1ddd7);
+  border-left-color: var(--color-indigo-600, #5b67a6);
+  background: var(--color-indigo-50, #dee9f9);
 }
-.callout-takeaway .callout-label { color: var(--color-warm-gray-600, #7e7366); }
+.callout-takeaway .callout-label { color: var(--color-indigo-600, #5b67a6); }
 
 /* ---------------------------------------------------------- components --- */
 
