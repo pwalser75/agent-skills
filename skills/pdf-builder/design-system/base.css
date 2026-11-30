@@ -376,6 +376,7 @@ tbody tr:last-child td { border-bottom: none; }
 /* -------------------------------------------------------------- print --- */
 
 @media print {
+  /* Links print in ink: blue underline text reads as a web artefact.
+     Callout grounds print in full; they are part of the component. */
   a { color: var(--ink); }
-  .callout-note, .callout-info { background: transparent; }
 }

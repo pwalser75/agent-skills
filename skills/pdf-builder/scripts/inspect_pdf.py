@@ -3,6 +3,7 @@
 
     python3 inspect_pdf.py document.pdf
     python3 inspect_pdf.py document.pdf --json     # structured, for an agent
+    python3 inspect_pdf.py document.pdf --palette  # fill colours vs the palette
     python3 inspect_pdf.py document.pdf --strict   # warnings become failures
 
 Exit codes: 0 pass (warnings allowed unless --strict), 1 failure, 2 unreadable.
@@ -89,6 +90,34 @@ def page_box(page, key: str):
     return [round(float(v), 1) for v in obj(value)] if value else None
 
 
+def rendered_colours(reader: PdfReader) -> set[str]:
+    """Non-stroking RGB fills actually painted in the PDF."""
+    import re
+    found: set[str] = set()
+    for page in reader.pages:
+        contents = page.get_contents()
+        if contents is None:
+            continue
+        try:
+            data = contents.get_data().decode("latin-1")
+        except Exception:  # noqa: BLE001
+            continue
+        for m in re.finditer(r"([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(?:rg|sc|scn)\b", data):
+            # Chromium sets a colour before painting a transparency group or an
+            # image; that value never reaches paper. Skip it.
+            if re.match(r"\s*(?:/[A-Z]\d+\s+gs\s*)?/[A-Z]\d+\s+Do\b", data[m.end():m.end() + 60]):
+                continue
+            rgb = tuple(round(float(m.group(i)) * 255) for i in (1, 2, 3))
+            if 0 <= min(rgb) and max(rgb) <= 255:
+                found.add("#%02x%02x%02x" % rgb)
+    return found
+
+
+def palette_hexes(path: Path) -> set[str]:
+    import re
+    return {h.lower() for h in re.findall(r"#[0-9a-fA-F]{6}", path.read_text(encoding="utf-8"))}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Inspect a PDF before delivery.")
     ap.add_argument("pdf")
@@ -96,6 +125,8 @@ def main() -> int:
     ap.add_argument("--strict", action="store_true", help="warnings fail the run")
     ap.add_argument("--min-chars", type=int, default=1,
                     help="flag pages with fewer extractable characters (default 1)")
+    ap.add_argument("--palette", nargs="?", const="auto", default=None,
+                    help="verify rendered fill colours against references/color-palette.css")
     args = ap.parse_args()
 
     path = Path(args.pdf)
@@ -168,6 +199,18 @@ def main() -> int:
     for page in low:
         add("info", "text", "page has very little text (cover?)", page)
 
+    if args.palette:
+        palette_path = Path(__file__).resolve().parent.parent / "references" / "color-palette.css"
+        if args.palette not in (None, "auto"):
+            palette_path = Path(args.palette)
+        colours = rendered_colours(reader)
+        stray = sorted(c for c in colours if c not in palette_hexes(palette_path) | {"#ffffff"})
+        for colour in stray:
+            add("warning", "palette", f"rendered colour {colour} is not in {palette_path.name}")
+        report_extra = {"rendered_colours": sorted(colours), "stray_colours": stray}
+    else:
+        report_extra = {}
+
     report = {
         "file": str(path),
         "pages": pages,
@@ -182,6 +225,7 @@ def main() -> int:
         "images": images,
         "blank_pages": blank,
         "issues": issues,
+        **report_extra,
         "status": "fail" if any(i["severity"] == "error" for i in issues)
         else ("warning" if any(i["severity"] == "warning" for i in issues) else "pass"),
     }
@@ -204,6 +248,9 @@ def main() -> int:
         for font in fonts:
             status = "embedded" if font["embedded"] else "NOT embedded"
             print(f"  {status:<12} {font['type']:<12} {font['name']}")
+        if args.palette and report_extra:
+            print(f"colours    {len(report_extra['rendered_colours'])} rendered, "
+                  f"{len(report_extra['stray_colours'])} outside the palette")
         print(f"links      {links}")
         print(f"images     {images}")
         if blank:
