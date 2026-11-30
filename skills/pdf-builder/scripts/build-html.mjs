@@ -16,6 +16,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { assertInPalette, paletteCss } from "./palette.mjs";
+import { fontCss, resolveFont } from "./fonts.mjs";
 
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const THEMES = join(SKILL, "design-system", "themes");
@@ -23,13 +24,16 @@ const ROOT = resolve(SKILL, "..", "..");
 const DEFAULT_THEME = "swiss";
 
 function parseArgs(argv) {
-  const o = { input: null, out: null, theme: DEFAULT_THEME, paper: "A4", browser: null };
+  const o = { input: null, out: null, theme: DEFAULT_THEME, paper: "A4", browser: null, font: null, fontDir: null, offline: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "-o" || a === "--out") o.out = argv[++i];
     else if (a === "--theme") o.theme = argv[++i];
     else if (a === "--paper") o.paper = argv[++i];
     else if (a === "--browser") o.browser = argv[++i];
+    else if (a === "--font") o.font = argv[++i];
+    else if (a === "--font-dir") o.fontDir = argv[++i];
+    else if (a === "--offline") o.offline = true;
     else if (!a.startsWith("-")) o.input = a;
   }
   return o;
@@ -69,20 +73,26 @@ async function main() {
   const stem = basename(dir);
   const tmpHtml = join(dir, `.build-${stem}.html`);
   const fontDirName = `.build-${stem}-fonts`;
-  cpSync(join(SKILL, "assets", "fonts", "fira"), join(dir, fontDirName), { recursive: true });
+  const font = await resolveFont({
+    name: o.font || "fira",
+    dir: o.fontDir || null,
+    offline: o.offline,
+  });
+  for (const warning of font.warnings) console.warn(`font: ${warning}`);
+  cpSync(font.dir, join(dir, fontDirName), { recursive: true });
 
   const localCss = ["template.css", "document.css", "style.css"]
     .map((n) => join(dir, n))
     .find(existsSync);
   const css = [
     paletteCss(),
+    fontCss(font, fontDirName + "/"),
     readFileSync(join(SKILL, "design-system", "base.css"), "utf8"),
     readFileSync(join(THEMES, o.theme, "theme.css"), "utf8"),
     existsSync(localCss ?? "") ? readFileSync(localCss, "utf8") : "",
   ]
     .join("\n")
-    // Fonts must sit beside the document to stay same-origin (CID TrueType).
-    .replaceAll("__SKILL_ROOT__/assets/fonts/fira", fontDirName)
+    // Fonts sit beside the document to stay same-origin (CID TrueType).
     .replaceAll("__SKILL_ROOT__", ".");
   assertInPalette(css, `${basename(dir)} with theme ${o.theme}`);
 

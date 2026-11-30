@@ -35,9 +35,12 @@ All are open-licensed and available from Google Fonts or Adobe Fonts.
 **Do not** use a display face for body text. **Do not** mix two sans-serifs "for
 contrast"; use weight and size. One family, three weights, is enough for a report.
 
-The skill bundles **Fira Sans** (400, 500, 600, 700, each with an italic) and
-**Fira Mono** (400, 700). They are embedded in every PDF, so the document looks the
-same everywhere. Fira has no true small caps: uppercase with tracking instead.
+The skill downloads **Fira Sans** (400, 500, 600, 700, each with an italic) and
+**Fira Mono** (400, 700) on first use, verifies their SHA-256 against
+`scripts/fonts.mjs`, and caches them in `~/.cache/pdf-builder/fonts`. They are
+embedded in every PDF, so the document looks the same everywhere. Fira has no true
+small caps: uppercase with tracking instead. Use `--font-dir` for another family;
+a modern humanist sans is the only real requirement.
 
 ## Sizes for print
 

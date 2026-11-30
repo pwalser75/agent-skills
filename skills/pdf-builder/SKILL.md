@@ -27,6 +27,9 @@ python3 scripts/inspect_pdf.py report.pdf --palette
 python3 scripts/preview.py report.pdf --grey      # page PNGs + contact sheet
 ```
 
+The first build fetches the Fira pack (about 3.7 MB, checksum-verified) and a
+Chromium; both are cached afterwards. `--offline` refuses to download.
+
 Themes: `swiss` (default, petrol), `editorial` (red, warm margins), `technical`
 (teal, denser). The first build downloads a Chromium; afterwards it runs offline.
 `--browser /path/to/chrome` reuses a system browser instead.
@@ -66,7 +69,7 @@ PDF.
 | ReportLab | Precise low-level drawing | You draw every page; no text flow |
 
 Vivliostyle gives the browser's layout and the paged-media vocabulary in one
-pipeline. Keep it deterministic: HTML + CSS + bundled fonts, no JavaScript.
+pipeline. Keep it deterministic: HTML + CSS + resolved fonts, no JavaScript.
 
 ## The design system
 
@@ -87,8 +90,11 @@ design-system/
 - **Approval.** A theme is `"status": "review"` until a human has looked at its
   specimen, then `"approved"`. Production documents use approved themes; new
   visual work happens in a new theme, not inline in a document.
-- **Fonts.** Fira Sans and Fira Mono, bundled as TTF with every weight and
-  italic, `OFL.txt` beside them. Never rely on installed fonts.
+- **Fonts.** No font files ship with the skill. The first build downloads Fira
+  Sans and Fira Mono from a pinned, checksummed source into
+  `~/.cache/pdf-builder/fonts`, then embeds subsets. `--font fira` selects a
+  pack, `--font-dir DIR` uses a local family; a missing weight is synthesised,
+  which can surface as a Type 3 font. Never rely on installed fonts.
 
 ## Workflow
 
@@ -405,7 +411,7 @@ Then `node scripts/build-html.mjs page.html --theme editorial`, or copy
 | `scripts/cover_probe.py` | Crop and luminance proof for a cover image |
 | `scripts/check_palette.py` | Repo-wide palette audit |
 | `scripts/palette.mjs` | Palette contract enforced at build time |
-| `assets/fonts/fira/` | Fira Sans + Fira Mono, all weights, OFL |
+| `scripts/fonts.mjs` | Resolves, downloads and checksums the font pack |
 | `references/color-palette.css` | The only source of colour |
 | `references/editorial.md` | Magazine art direction |
 | `references/layout.md` | Page geometry, grid, tables, figures |

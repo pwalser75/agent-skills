@@ -30,3 +30,14 @@ desktop.ini
 
 # Node dependencies for skills that ship a package.json
 node_modules/
+
+# Font cache if PDF_BUILDER_CACHE points inside the repository; the default
+# lives in ~/.cache/pdf-builder and never touches the tree.
+.cache/
+
+# pdf-builder transient build output: copied fonts and temp sources
+.build-*/
+.build-*.html
+.build-*.css
+.specimen-*.html
+.specimen-fonts/

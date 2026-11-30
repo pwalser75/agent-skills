@@ -8,11 +8,12 @@
  */
 
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { assertInPalette, paletteCss } from "./palette.mjs";
+import { fontCss, resolveFont } from "./fonts.mjs";
 
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(SKILL, "..", "..");
@@ -21,12 +22,15 @@ const BIN = join(SKILL, "node_modules", ".bin", "vivliostyle");
 const PYTHON = process.env.PDF_PYTHON || "python3";
 
 function args() {
-  const o = { themes: null, out: join(ROOT, "out", "pdf-builder"), preview: true };
+  const o = { themes: null, out: join(ROOT, "out", "pdf-builder"), preview: true, font: null, fontDir: null, offline: false };
   const argv = process.argv.slice(2);
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--themes") o.themes = argv[++i].split(",").map((s) => s.trim()).filter(Boolean);
     else if (argv[i] === "--out") o.out = resolve(argv[++i]);
     else if (argv[i] === "--no-preview") o.preview = false;
+    else if (argv[i] === "--font") o.font = argv[++i];
+    else if (argv[i] === "--font-dir") o.fontDir = argv[++i];
+    else if (argv[i] === "--offline") o.offline = true;
   }
   if (!o.themes) {
     o.themes = readdirSync(THEMES, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
@@ -42,13 +46,15 @@ function run(cmd, argv, cwd) {
   });
 }
 
-function inlineCss(theme) {
+function inlineCss(theme, font, fontDirName) {
   const base = readFileSync(join(SKILL, "design-system", "base.css"), "utf8");
   const themePath = join(THEMES, theme, "theme.css");
   const themeCss = existsSync(themePath) ? readFileSync(themePath, "utf8") : "";
   // The temporary document sits at the skill root, so relative asset URLs work
   // and the fonts stay same-origin (Chromium would embed file:// fonts as Type 3).
-  const text = paletteCss() + "\n" + (base + "\n" + themeCss).replaceAll("__SKILL_ROOT__", ".");
+  const text =
+    paletteCss() + "\n" + fontCss(font, fontDirName + "/") + "\n" +
+    (base + "\n" + themeCss).replaceAll("__SKILL_ROOT__", ".");
   assertInPalette(text, `specimen theme ${theme}`);
   return text;
 }
@@ -60,6 +66,15 @@ async function main() {
     process.exit(2);
   }
   mkdirSync(o.out, { recursive: true });
+
+  const font = await resolveFont({
+    name: o.font || "fira",
+    dir: o.fontDir || null,
+    offline: o.offline,
+  });
+  for (const warning of font.warnings) console.warn(`font: ${warning}`);
+  const fontDirName = ".specimen-fonts";
+  cpSync(font.dir, join(SKILL, fontDirName), { recursive: true });
 
   const source = readFileSync(join(SKILL, "design-system", "specimen.html"), "utf8");
   const built = [];
@@ -73,7 +88,7 @@ async function main() {
     const pdf = join(o.out, `specimen-${theme}.pdf`);
     writeFileSync(
       tmp,
-      source.replace("</head>", `<style>\n${inlineCss(theme)}\n</style>\n</head>`),
+      source.replace("</head>", `<style>\n${inlineCss(theme, font, fontDirName)}\n</style>\n</head>`),
       "utf8",
     );
     try {
@@ -89,6 +104,8 @@ async function main() {
     built.push({ theme, pdf });
     console.log(`specimen  ${pdf}`);
   }
+
+  rmSync(join(SKILL, fontDirName), { recursive: true, force: true });
 
   if (o.preview) {
     for (const { pdf } of built) {

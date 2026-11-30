@@ -3,9 +3,8 @@
 **Type:** skill · **Requires:** Node 22.12+ and the pinned `@vivliostyle/cli`
 (`npm ci`); Python 3.9+ with `pypdf` and `pillow` for inspection only ·
 **Bundles:** `render.mjs`, `build-html.mjs`, `specimen.mjs`, `inspect_pdf.py`,
-`preview.py`, `cover_probe.py`, `check_palette.py`, the design system with three
-approved themes, a specimen, four templates, three examples, and Fira Sans +
-Fira Mono
+`preview.py`, `cover_probe.py`, `check_palette.py`, `fonts.mjs`, the design system with three
+approved themes, a specimen, four templates and three examples
 
 ## What it is
 
@@ -18,8 +17,9 @@ It is a design system before it is a renderer:
 - **Design system** — one `base.css` with the page model, type scale, layout and
   components; three themes that override tokens only (`swiss`, `editorial`,
   `technical`); every component shown once in `specimen.html`.
-- **Typography** — Fira Sans and Fira Mono, bundled as TTF with all weights and
-  italics. No installed font is required.
+- **Typography** — Fira Sans and Fira Mono, fetched once from a pinned,
+  checksummed source into a cache, then embedded as subsets. No installed font
+  is required and none ships in the repository.
 - **Colour** — one palette, `references/color-palette.css`, with 16 ramps. The
   build prepends it and refuses any hex outside it.
 - **Structure** — archetypes, page budgets, front matter, contents, endings.
@@ -129,7 +129,7 @@ node scripts/build-html.mjs examples/03-field-notes --theme technical --paper A5
 | `scripts/cover_probe.py` | Crop and luminance proof for a cover image |
 | `scripts/check_palette.py` | Repo-wide palette audit |
 | `scripts/palette.mjs` | Palette contract enforced at build time |
-| `assets/fonts/fira/` | Fira Sans + Fira Mono, all weights, OFL |
+| `scripts/fonts.mjs` | Resolves, downloads and checksums the font pack |
 | `references/color-palette.css` | The only source of colour |
 | `references/*.md` | Editorial, layout, covers, typography, structure, production |
 

@@ -86,10 +86,11 @@ python3 -m venv .venv
 .venv/bin/pip install -r skills/presentation-builder/scripts/requirements.txt
 ```
 
-`pdf-builder` bundles Fira Sans and Fira Mono, including every italic weight, so
-it needs no installed font. PDF decks from `presentation-builder` still look for a
-system humanist sans — **Lato** first, then Source Sans 3, Inter, IBM Plex Sans or
-Fira Sans — and fall back to Helvetica with a warning.
+`pdf-builder` ships no font files: its first build downloads the Fira pack into
+`~/.cache/pdf-builder/fonts` (checksum-verified) and embeds subsets, so it needs no
+installed font but does need network once. PDF decks from `presentation-builder`
+still look for a system humanist sans — **Lato** first, then Source Sans 3, Inter,
+IBM Plex Sans or Fira Sans — and fall back to Helvetica with a warning.
 
 ## Compatibility
 

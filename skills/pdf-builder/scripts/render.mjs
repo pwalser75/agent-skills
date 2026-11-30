@@ -18,6 +18,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { assertInPalette, paletteCss } from "./palette.mjs";
+import { fontCss, resolveFont } from "./fonts.mjs";
 
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const THEMES = join(SKILL, "design-system", "themes");
@@ -26,7 +27,7 @@ const DEFAULT_THEME = "swiss";
 /* ------------------------------------------------------------------ args */
 
 function parseArgs(argv) {
-  const opts = { theme: null, output: null, accent: null, paper: null, browser: null, touch: false, toc: false, help: false };
+  const opts = { theme: null, output: null, accent: null, paper: null, browser: null, font: null, fontDir: null, offline: false, touch: false, toc: false, help: false };
   const rest = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -36,6 +37,9 @@ function parseArgs(argv) {
     else if (a === "--accent") opts.accent = argv[++i];
     else if (a === "--paper") opts.paper = argv[++i];
     else if (a === "--browser") opts.browser = argv[++i];
+    else if (a === "--font") opts.font = argv[++i];
+    else if (a === "--font-dir") opts.fontDir = argv[++i];
+    else if (a === "--offline") opts.offline = true;
     else if (a === "--touch") opts.touch = true;
     else if (a === "--toc") opts.toc = true;
     else rest.push(a);
@@ -222,17 +226,16 @@ function vfmHeader(meta) {
 
 /* ------------------------------------------------------------------ build */
 
-function css(theme, accent, fontDirRel) {
+function css(theme, accent, font, fontDirRel) {
   const base = readFileSync(join(SKILL, "design-system", "base.css"), "utf8");
   const themePath = join(THEMES, theme, "theme.css");
   const themeCss = existsSync(themePath) ? readFileSync(themePath, "utf8") : "";
   // Fonts must be served from the document's own origin. Chromium embeds
   // file:// fonts as Type 3; same-origin TTFs stay CID TrueType.
-  const localise = (s) =>
-    s
-      .replaceAll("__SKILL_ROOT__/assets/fonts/fira", fontDirRel)
-      .replaceAll("__SKILL_ROOT__", pathToFileURL(SKILL).href);
-  let text = paletteCss() + "\n" + localise(base) + "\n" + localise(themeCss);
+  const localise = (s) => s.replaceAll("__SKILL_ROOT__", pathToFileURL(SKILL).href);
+  let text =
+    paletteCss() + "\n" + fontCss(font, fontDirRel + "/") + "\n" +
+    localise(base) + "\n" + localise(themeCss);
   if (accent) text += `\n:root { --accent: ${accent}; }\n`;
   assertInPalette(text, `theme ${theme}`);
   return text;
@@ -251,7 +254,8 @@ async function main() {
   if (opts.help || !input) {
     process.stdout.write(
       `usage: render.mjs <input.md> [-o out.pdf] [--theme name] [--accent #hex]\n` +
-        `                  [--paper A4] [--browser /path/to/chrome] [--toc] [--touch] [--help]\n\n` +
+        `                  [--paper A4] [--browser /path/to/chrome] [--font fira|--font-dir DIR]\n` +
+        `                  [--offline] [--toc] [--touch] [--help]\n\n` +
         `themes: ${themes().map((t) => (t === DEFAULT_THEME ? `${t} (default)` : t)).join(", ")}\n`,
     );
     process.exit(opts.help ? 0 : 2);
@@ -292,11 +296,17 @@ async function main() {
   const fontDirName = `.build-${stem}-fonts`;
   const fontDir = join(dir, fontDirName);
 
-  // Copy the bundled fonts beside the document so they share its origin.
-  cpSync(join(SKILL, "assets", "fonts", "fira"), fontDir, { recursive: true });
+  const font = await resolveFont({
+    name: opts.font || meta.font || "fira",
+    dir: opts.fontDir || null,
+    offline: opts.offline,
+  });
+  for (const warning of font.warnings) console.warn(`font: ${warning}`);
+  // Copy the resolved faces beside the document so they share its origin.
+  cpSync(font.dir, fontDir, { recursive: true });
 
   writeFileSync(tmpMd, vfmHeader(meta) + chrome + markdown, "utf8");
-  writeFileSync(tmpCss, css(theme, opts.accent || meta.accent || null, fontDirName), "utf8");
+  writeFileSync(tmpCss, css(theme, opts.accent || meta.accent || null, font, fontDirName), "utf8");
 
   const args = [
     "build",
