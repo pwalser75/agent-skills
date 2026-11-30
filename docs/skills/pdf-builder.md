@@ -61,6 +61,27 @@ python3 scripts/preview.py report.pdf --grey
 `--theme` accepts `swiss` (default), `editorial` and `technical`. `--browser`
 points at a system Chrome if you do not want the CLI's own download.
 
+## Templates and examples
+
+Four compositions ship; copy the closest one and cut it back. Each is
+`template.html` plus `template.css`, built with `build-html.mjs`.
+
+| Template | For | Pages |
+| --- | --- | --- |
+| `report` | Reports, white papers, proposals, annual reviews | 6 |
+| `guide` | Handbooks, how-tos, procedures | 5 |
+| `cheatsheet` | One- or two-page reference cards | 1 |
+| `documentation` | Technical reference, API docs | 5 |
+
+`examples/` holds three finished documents with source and PDF, one per theme:
+`01-long-view` (editorial, A4, 4 pp), `02-night-shift` (swiss, A4, masthead
+instead of a cover, 2 pp) and `03-field-notes` (technical, A5, 3 pp).
+
+```bash
+node scripts/build-html.mjs templates/report/template.html --theme editorial
+node scripts/build-html.mjs examples/03-field-notes --theme technical --paper A5
+```
+
 ## Frontmatter
 
 | Key | Effect |
