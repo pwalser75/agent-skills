@@ -21,7 +21,7 @@ import { assertInPalette, paletteCss } from "./palette.mjs";
 
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const THEMES = join(SKILL, "design-system", "themes");
-const DEFAULT_THEME = "editorial";
+const DEFAULT_THEME = "swiss";
 
 /* ------------------------------------------------------------------ args */
 
@@ -250,7 +250,8 @@ async function main() {
   if (opts.help || !input) {
     process.stdout.write(
       `usage: render.mjs <input.md> [-o out.pdf] [--theme name] [--accent #hex]\n` +
-        `                  [--paper A4] [--toc] [--touch] [--help]\n\nthemes: ${themes().join(", ")}\n`,
+        `                  [--paper A4] [--toc] [--touch] [--help]\n\n` +
+        `themes: ${themes().map((t) => (t === DEFAULT_THEME ? `${t} (default)` : t)).join(", ")}\n`,
     );
     process.exit(opts.help ? 0 : 2);
   }
