@@ -12,6 +12,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { assertInPalette, paletteCss } from "./palette.mjs";
+
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(SKILL, "..", "..");
 const THEMES = join(SKILL, "design-system", "themes");
@@ -46,7 +48,9 @@ function inlineCss(theme) {
   const themeCss = existsSync(themePath) ? readFileSync(themePath, "utf8") : "";
   // The temporary document sits at the skill root, so relative asset URLs work
   // and the fonts stay same-origin (Chromium would embed file:// fonts as Type 3).
-  return (base + "\n" + themeCss).replaceAll("__SKILL_ROOT__", ".");
+  const text = paletteCss() + "\n" + (base + "\n" + themeCss).replaceAll("__SKILL_ROOT__", ".");
+  assertInPalette(text, `specimen theme ${theme}`);
+  return text;
 }
 
 async function main() {

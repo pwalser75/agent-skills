@@ -1,12 +1,10 @@
-/* technical — cooler, denser, built for documentation and code. */
+/* technical — cooler, denser, built for documentation and code.
+   Token overrides only; structure lives in ../base.css, colour in
+   references/color-palette.css. */
 
 :root {
-  --accent: #2f6b4f;
-  --accent-paper: #eff5f1;
-  --ink: #14181b;
-  --soft: #434b52;
-  --muted: #75808a;
-  --rule: #d3d8dd;
+  --accent: var(--color-teal-800, #006a58);
+  --accent-paper: var(--color-teal-50, #dfffe5);
 
   --body: 9.6pt;
   --leading: 1.48;
@@ -16,8 +14,8 @@
   --mx: 21mm;
   --my: 21mm;
 
-  --cover-bg: #14181b;
-  --cover-ink: #eef2ef;
-  --cover-muted: #9db3a5;
+  --cover-bg: var(--color-cold-gray-900, #161b22);
+  --cover-ink: var(--color-cold-gray-50, #edeef0);
+  --cover-muted: var(--color-teal-200, #a4e8be);
   --cover-title: 50pt;
 }

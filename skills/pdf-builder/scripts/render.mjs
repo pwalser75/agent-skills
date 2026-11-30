@@ -17,6 +17,8 @@ import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } 
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { assertInPalette, paletteCss } from "./palette.mjs";
+
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const THEMES = join(SKILL, "design-system", "themes");
 const DEFAULT_THEME = "editorial";
@@ -229,8 +231,9 @@ function css(theme, accent, fontDirRel) {
     s
       .replaceAll("__SKILL_ROOT__/assets/fonts/fira", fontDirRel)
       .replaceAll("__SKILL_ROOT__", pathToFileURL(SKILL).href);
-  let text = localise(base) + "\n" + localise(themeCss);
+  let text = paletteCss() + "\n" + localise(base) + "\n" + localise(themeCss);
   if (accent) text += `\n:root { --accent: ${accent}; }\n`;
+  assertInPalette(text, `theme ${theme}`);
   return text;
 }
 

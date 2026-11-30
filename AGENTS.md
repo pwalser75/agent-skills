@@ -54,6 +54,9 @@ differing in *syntax and policy*, never in instructions.
 ## Skill writing rules
 
 - Imperative voice. Explain *why* a step matters; don't stack `ALWAYS`/`NEVER`.
+- Colour comes from the skill's palette file (`references/color-palette.css`
+  where it exists). Never invent a hex value; a skill that ships a palette must
+  enforce it in its build.
 - `SKILL.md` under ~500 lines. Push detail into `references/` and say when to read it.
 - Supporting files are not loaded automatically — reference them by relative path.
 - Put anything deterministic in `scripts/`, so runs don't reinvent it.

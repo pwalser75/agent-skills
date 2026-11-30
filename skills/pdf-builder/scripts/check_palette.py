@@ -4,7 +4,7 @@
 The canonical palette is references/color-palette.css. White (#fff/#ffffff) is
 allowed as paper. Everything else must be one of the palette tokens.
 
-    python3 scripts/check_palette.py examples assets/styles
+    python3 scripts/check_palette.py design-system templates examples
 """
 
 from __future__ import annotations
@@ -25,15 +25,17 @@ def palette() -> set[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Check colours against the palette.")
-    ap.add_argument("paths", nargs="*", default=["examples", "assets/styles"])
+    ap.add_argument("paths", nargs="*", default=["design-system", "templates", "examples"])
     args = ap.parse_args()
 
     allowed = palette() | WHITE
     violations = 0
     for raw in args.paths:
         path = Path(raw)
+        if not path.exists():
+            continue
         files = [path] if path.is_file() else [
-            p for p in path.rglob("*") if p.suffix in {".css", ".html", ".py"}
+            p for p in path.rglob("*") if p.suffix in {".css", ".html", ".py", ".mjs", ".js", ".json"}
         ]
         for file in files:
             if file.resolve() == PALETTE.resolve():

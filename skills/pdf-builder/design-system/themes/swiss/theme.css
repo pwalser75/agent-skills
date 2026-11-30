@@ -1,12 +1,10 @@
-/* swiss — one blue accent, tight grid, type does the work. */
+/* swiss — one blue accent, tight grid, type does the work.
+   Token overrides only; structure lives in ../base.css, colour in
+   references/color-palette.css. */
 
 :root {
-  --accent: #00699e;
-  --accent-paper: #eef4f8;
-  --ink: #101418;
-  --soft: #3f474f;
-  --muted: #6f7883;
-  --rule: #cfd4da;
+  --accent: var(--color-blue-700, #00699e);
+  --accent-paper: var(--color-blue-50, #d9f1ff);
 
   --body: 9.8pt;
   --leading: 1.5;
@@ -15,7 +13,7 @@
   --my: 20mm;
 
   --cover-bg: #ffffff;
-  --cover-ink: #101418;
-  --cover-muted: #00699e;
+  --cover-ink: var(--color-cold-gray-900, #161b22);
+  --cover-muted: var(--color-blue-700, #00699e);
   --cover-title: 54pt;
 }
