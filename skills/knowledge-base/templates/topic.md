@@ -4,6 +4,7 @@
 **Created:** YYYY-MM-DD
 **Updated:** YYYY-MM-DD
 **Knowledge base:** [knowledge-base/index.md](knowledge-base/index.md)
+**Plan:** [process/plan.md](process/plan.md)
 **Budget:** quick | standard | deep
 
 ## Requested

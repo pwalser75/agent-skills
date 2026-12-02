@@ -1,12 +1,24 @@
 /* swiss — one blue accent, tight grid, type does the work.
    Token overrides only; structure lives in ../base.css, colour in
-   references/color-palette.css. */
+   references/colors.css. */
 
 :root {
+  --accent-50: var(--color-petrol-50);
+  --accent-100: var(--color-petrol-100);
+  --accent-200: var(--color-petrol-200);
+  --accent-300: var(--color-petrol-300);
+  --accent-400: var(--color-petrol-400);
+  --accent-500: var(--color-petrol-500);
+  --accent-600: var(--color-petrol-600);
   --accent-700: var(--color-petrol-700);
   --accent-800: var(--color-petrol-800);
+  --accent-900: var(--color-petrol-900);
   --accent: var(--color-petrol-700);
-  --accent-paper: var(--color-petrol-50, #ddeefa);
+  --heading-ink: var(--color-petrol-800);
+  --tint: var(--color-cold-gray-50);
+
+  --display-weight: 700;
+  --h2-weight: 600;
 
   --body: 9.8pt;
   --leading: 1.5;
@@ -15,7 +27,9 @@
   --my: 26mm;
 
   --cover-bg: #ffffff;
-  --cover-ink: var(--color-cold-gray-900, #161b22);
-  --cover-muted: var(--color-petrol-700, #295073);
+  --cover-ink: var(--color-petrol-800);
+  --cover-muted: var(--color-petrol-700);
   --cover-title: 54pt;
+  --band-bg: var(--color-petrol-800);
+  --band-muted: var(--color-petrol-100);
 }

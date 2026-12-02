@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book template</title>
+<meta name="author" content="pdf-builder">
+<meta name="pdf-theme" content="book">
+<meta name="pdf-paper" content="A4">
+</head>
+<body>
+
+<section class="cover book-cover">
+  <div class="book-spine"><span>A field guide · 2026</span></div>
+  <div class="book-content">
+    <p class="book-kicker">A field guide</p>
+    <h1 class="book-title">The subject<br><em>in one line</em></h1>
+    <p class="book-deck">A single sentence that tells the reader what this is,
+    who it is for, and why it matters.</p>
+    <div class="book-rule"></div>
+    <p class="book-meta">For <b>senior engineers</b> · A4 · 2026</p>
+  </div>
+</section>
+
+<nav class="toc book-toc">
+  <p class="kicker">Contents</p>
+  <h1 class="toc-title">Contents</h1>
+  <ol>
+    <li class="l1"><a href="#chapter-one">01 · The first chapter</a></li>
+    <li class="l1"><a href="#chapter-two">02 · The second chapter</a></li>
+    <li class="l1"><a href="#field-notes">Field notes</a></li>
+  </ol>
+  <p class="book-epigraph">One idea per page.<br><em>One accent, used once.</em></p>
+</nav>
+
+<section class="chapter" id="chapter-one">
+  <p class="kicker">01 — Foundations</p>
+  <h1>The chapter <em>title</em></h1>
+  <p class="lead">A lead is two sentences, set larger and lighter, that give the
+  reader the claim before the evidence.</p>
+
+  <p>Body copy stays in one column. Keep the measure around 66–72 characters,
+  the leading generous, and the paragraphs connected: a lecture, not a list of
+  bullet points. Define a term the first time it appears and use it consistently
+  afterwards.</p>
+
+  <h2>A section heading</h2>
+  <p>A section carries one claim and the evidence that supports it. Tables are
+  open: no top or bottom frame, only a header rule and row hairlines.</p>
+
+  <table class="open">
+    <colgroup><col style="width:34%"><col style="width:22%"><col></colgroup>
+    <caption>Table 1. A caption states the reading, not the label.</caption>
+    <thead><tr><th>Item</th><th>Value</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>First item</td><td>10 pt</td><td>The reason this row is here.</td></tr>
+      <tr><td>Second item</td><td>1.45</td><td>The consequence for the reader.</td></tr>
+      <tr><td>Third item</td><td>72 ch</td><td>What changes when it moves.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="rail">
+    <div class="rail-stop"><span>1</span><b>First</b><small>what it is</small></div>
+    <div class="rail-stop"><span>2</span><b>Second</b><small>when it loads</small></div>
+    <div class="rail-stop"><span>3</span><b>Third</b><small>what it guarantees</small></div>
+  </div>
+  <p class="rail-caption">Read left to right: each step adds a stronger guarantee
+  and a higher maintenance cost.</p>
+
+  <blockquote class="pullquote">A short display quote should have an even rag,
+  not a long first line and a two-word last line.</blockquote>
+</section>
+
+<section class="chapter" id="chapter-two">
+  <p class="kicker">02 — Practice</p>
+  <h1>The second <em>chapter</em></h1>
+  <p class="lead">A second chapter proves the rhythm: opener, lead, prose, one
+  table or diagram, and a field note.</p>
+
+  <p>The page is a budget. Decide what the reader must be able to do, give that
+  the space, and cut the rest. A diagram earns its place only when it explains
+  something the prose cannot.</p>
+
+  <aside class="fieldnote">
+    <p class="fieldnote-label">Field note · one report</p>
+    <p>A team tried the obvious approach and found the boundary that mattered.
+    The lesson is stated as a report, not as a universal law.
+    <span class="src">— Source, 2026</span></p>
+  </aside>
+</section>
+
+<section class="chapter" id="field-notes">
+  <p class="kicker">Interlude</p>
+  <h1>Field notes</h1>
+  <p class="lead">Practitioner evidence belongs on its own page, not in a
+  footnote at the bottom of another chapter.</p>
+
+  <div class="fieldnote-grid">
+    <aside class="fnote"><p class="fnote-label">The first report</p><p>What the
+    team tried, what happened, and the lesson they drew.
+    <span class="src">— Source, 2026</span></p></aside>
+    <aside class="fnote"><p class="fnote-label">The second report</p><p>A second
+    case that qualifies the first rather than repeating it.
+    <span class="src">— Source, 2026</span></p></aside>
+    <aside class="fnote"><p class="fnote-label">The third report</p><p>A
+    disagreement about degree, not direction.
+    <span class="src">— Source, 2026</span></p></aside>
+    <aside class="fnote"><p class="fnote-label">The fourth report</p><p>What
+    changed when the team moved from one mechanism to another.
+    <span class="src">— Source, 2026</span></p></aside>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* Brief template — composition only. The design system supplies the page
+   model, type scale and components; this file is what makes it a brief:
+   a title page that carries the summary, and a summary block with a claim
+   beside two columns of support. */
+
+.brief-opener { page: plain; display: flex; flex-direction: column; }
+.brief-opener .masthead { margin-bottom: 16mm; }
+
+.brief-title {
+  font-size: var(--h1);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin: 0 0 6mm;
+}
+
+.brief-deck { max-width: 44ch; margin-bottom: 10mm; }
+
+.brief-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: 4mm var(--gutter);
+  padding-top: 5mm;
+  border-top: 0.8pt solid var(--ink);
+}
+.brief-claim {
+  margin: 0;
+  font-family: var(--font-lead);
+  font-size: 12.5pt;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.brief-copy { columns: 2; column-gap: var(--gutter); }
+.brief-copy p { font-size: 9pt; line-height: 1.5; }
+
+.brief-opener .stats { margin: 9mm 0 7mm; }
+.brief-sentence {
+  margin: 0; padding-top: 4mm; border-top: 0.4pt solid var(--rule);
+  font-size: 9pt; color: var(--soft);
+}
+.brief-sentence span {
+  margin-right: 4mm; font-family: var(--font-label); font-size: 7.2pt;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}

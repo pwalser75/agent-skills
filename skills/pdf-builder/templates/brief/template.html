@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ledger Bridge — product brief template</title>
+<meta name="author" content="Your name">
+</head>
+<body>
+
+<!-- PAGE 1 — title and summary on one page. .page-fill takes its height from
+     the page tokens, so it still works on A5 or Letter. -->
+<section class="brief-opener page-fill page-fill-page">
+  <header class="masthead">
+    <span class="masthead-title">Northwind Platform</span>
+    <span>Product brief · v4 · 2026</span>
+  </header>
+
+  <p class="kicker">Northwind Suite</p>
+  <h1 class="brief-title">The Ledger<br>Bridge</h1>
+  <p class="lead brief-deck">One stable contract between the ledger and every
+  service that depends on it.</p>
+
+  <div class="brief-summary">
+    <p class="brief-claim">Services need ledger data the moment it changes, and
+    need to send instructions back without waiting. The bridge does both.</p>
+    <div class="brief-copy">
+      <p>It reads events from the ledger, validates them and publishes them to
+      the message bus. In the other direction it delivers commands and reports
+      their outcome. Services build against a versioned contract, not against
+      the ledger's internals.</p>
+      <p>A ledger upgrade therefore stays behind the bridge. The contract is
+      the seam, and the seam is the product.</p>
+      <p>The bridge keeps no database of its own. State lives in the ledger,
+      in the bus, or in the services; the bridge moves it without becoming a
+      second copy of it.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>140+</b><span>message types across 17 domains</span></div>
+    <div class="stat"><b>4</b><span>transports: bus, JDBC, MQ, REST</span></div>
+    <div class="stat"><b>0</b><span>databases of its own</span></div>
+    <div class="stat"><b>2016</b><span>in continuous production</span></div>
+  </div>
+
+  <p class="brief-sentence"><span>In one sentence</span> A proven, stateless
+  integration layer that keeps channels independent of the ledger, and the
+  ledger safe from them.</p>
+</section>
+
+<section class="chapter" id="context">
+  <p class="kicker">01 — Context</p>
+  <h1>Two speeds, one seam</h1>
+  <p class="lead">The ledger is built for consistency. Digital services are
+  built for change. The bridge translates between them in both directions.</p>
+
+  <figure>
+    <div class="diagram">
+      <div class="diagram-row diagram-context">
+        <div class="diagram-side">
+          <p class="diagram-label">Ledger side</p>
+          <div class="diagram-node">
+            <b>Core ledger</b>
+            <span>Customers, positions, payments, orders</span>
+          </div>
+          <div class="diagram-node is-tint">
+            <b>Core adapters</b>
+            <span>Two vendors, one contract</span>
+          </div>
+        </div>
+        <div class="rail is-both">
+          <span class="rail-label">JDBC · MQ</span>
+          <span class="rail-line"></span>
+          <span class="rail-label">Commands</span>
+        </div>
+        <div class="diagram-hub">
+          <span class="hub-kicker">Northwind</span>
+          <strong>Ledger<br>Bridge</strong>
+          <small>read · validate<br>route · deliver</small>
+        </div>
+        <div class="rail is-both">
+          <span class="rail-label">Bus</span>
+          <span class="rail-line"></span>
+          <span class="rail-label">Commands</span>
+        </div>
+        <div class="diagram-side is-right">
+          <p class="diagram-label">Service side</p>
+          <div class="diagram-node">
+            <b>Domain services</b>
+            <span>Product modules</span>
+          </div>
+          <div class="diagram-node is-solid">
+            <b>Data APIs</b>
+            <span>Joined events over REST</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Figure 1. Every message on the service side follows a published
+    contract, so consumers never see the ledger's own format.</figcaption>
+  </figure>
+
+  <div class="cols">
+    <p><strong>Events out.</strong> Data leaves the ledger as an initial load,
+    incrementally on every change, or periodically for rates and evaluations.
+    A version sequence lets consumers keep only the newest state.</p>
+    <p><strong>Commands in.</strong> Services act by publishing commands.
+    Commands are asynchronous, and every one is answered by a processed event:
+    delivered, succeeded, pending or failed.</p>
+  </div>
+
+  <div class="figure-panels">
+    <div>
+      <p class="fig-label">What travels out</p>
+      <ul>
+        <li><strong>Objects</strong> — contracts, persons, portfolios, positions.</li>
+        <li><strong>Orders</strong> — payments, standing orders, trade orders.</li>
+        <li><strong>Reference</strong> — code tables, directories, holidays.</li>
+        <li><strong>Temporal</strong> — evaluations, performance, projections.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="fig-label">What comes back</p>
+      <ul>
+        <li><strong>Create or update</strong> — an object the ledger owns.</li>
+        <li><strong>Place or change</strong> — an order the service owns.</li>
+        <li><strong>Expire</strong> — a stale instruction the core must ignore.</li>
+        <li><strong>Answer</strong> — one processed event for every command.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="facts">
+  <p class="kicker">02 — Facts</p>
+  <h1>At a glance</h1>
+  <p class="lead">The facts a decision needs, on one page.</p>
+
+  <div class="spec-sheet">
+    <section class="spec-group">
+      <h3>Product</h3>
+      <dl>
+        <div class="spec-row"><dt>Role</dt><dd>Ledger-agnostic integration platform</dd></div>
+        <div class="spec-row"><dt>Suite</dt><dd>Northwind Platform, built on ChannelSuite</dd></div>
+        <div class="spec-row"><dt>Release</dt><dd>4 (4.1 in development)</dd></div>
+        <div class="spec-row"><dt>Since</dt><dd>2016</dd></div>
+        <div class="spec-row"><dt>Model</dt><dd>Major and minor releases; fixes backported</dd></div>
+      </dl>
+    </section>
+    <section class="spec-group">
+      <h3>Integration</h3>
+      <dl>
+        <div class="spec-row"><dt>Ledgers</dt><dd>Two vendors, plus any ledger that emits the contracts</dd></div>
+        <div class="spec-row"><dt>Inbound</dt><dd>JDBC, IBM MQ, ActiveMQ, Kafka</dd></div>
+        <div class="spec-row"><dt>Outbound</dt><dd>Kafka, JDBC, IBM MQ, ActiveMQ</dd></div>
+        <div class="spec-row"><dt>Formats</dt><dd>XML (XSD) and JSON (OpenAPI 3)</dd></div>
+        <div class="spec-row"><dt>Catalogue</dt><dd>100+ events, 40+ commands, 17 domains</dd></div>
+      </dl>
+    </section>
+    <section class="spec-group">
+      <h3>Operations</h3>
+      <dl>
+        <div class="spec-row"><dt>Delivery</dt><dd>At least once; ordered per partition</dd></div>
+        <div class="spec-row"><dt>Scaling</dt><dd>Partition locking for redundant instances</dd></div>
+        <div class="spec-row"><dt>Resilience</dt><dd>Circuit breakers, dead-letter topic</dd></div>
+        <div class="spec-row"><dt>Insight</dt><dd>Health, metrics, message logs</dd></div>
+        <div class="spec-row"><dt>State</dt><dd>No database of its own</dd></div>
+      </dl>
+    </section>
+    <section class="spec-group">
+      <h3>Technology</h3>
+      <dl>
+        <div class="spec-row"><dt>Languages</dt><dd>Kotlin and Java</dd></div>
+        <div class="spec-row"><dt>Runtime</dt><dd>Java 25, Spring Boot 4</dd></div>
+        <div class="spec-row"><dt>Shipping</dt><dd>Container image; local development kit</dd></div>
+        <div class="spec-row"><dt>Security</dt><dd>JWT or SAML, TLS, per-source allow-lists</dd></div>
+        <div class="spec-row"><dt>Docs</dt><dd>Handbook, message reference, OpenAPI</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <p class="fig-label">The seventeen domains</p>
+  <div class="tags">
+    <span class="tag">Core</span><span class="tag">Base</span><span class="tag">Commons</span>
+    <span class="tag">Organization</span><span class="tag">CRM</span><span class="tag">Instruments</span>
+    <span class="tag">Trading</span><span class="tag">Payments</span><span class="tag">Bookings</span>
+    <span class="tag">Credit</span><span class="tag">Cashier</span><span class="tag">Documents</span>
+    <span class="tag">Secure inbox</span><span class="tag">PFM</span><span class="tag">SDS</span>
+    <span class="tag">System</span><span class="tag">Generic</span>
+  </div>
+</section>
+
+<section class="chapter" id="capabilities">
+  <p class="kicker">03 — Capabilities</p>
+  <h1>What it does for the bank</h1>
+  <p class="lead">Six capabilities, each answering a question an architect, an
+  operator or an auditor will ask.</p>
+
+  <div class="feature-grid">
+    <div class="feature"><span class="n">01</span><b>Contract-first integration</b>
+      <p>Every message is an OpenAPI contract, published and versioned. Services
+      build against the contract, never against the ledger.</p></div>
+    <div class="feature"><span class="n">02</span><b>Format bridging</b>
+      <p>XML from the ledger becomes JSON for services, and back again. Bulk
+      payloads are split; one record can feed several events.</p></div>
+    <div class="feature"><span class="n">03</span><b>High-throughput import</b>
+      <p>Bulk reads from a shared schema outpace messaging, while order is kept
+      inside each partition.</p></div>
+    <div class="feature"><span class="n">04</span><b>Commands with feedback</b>
+      <p>Every command is answered: delivered, succeeded, pending or failed.
+      Expiry stops stale instructions.</p></div>
+    <div class="feature"><span class="n">05</span><b>Resilience by design</b>
+      <p>Circuit breakers pause a failing source or sink, log once and resume
+      without losing a message.</p></div>
+    <div class="feature"><span class="n">06</span><b>Extensible without forking</b>
+      <p>Banks add messages, strategies and routes through configuration and
+      keep taking upgrades.</p></div>
+    <div class="feature"><span class="n">07</span><b>Hardened by default</b>
+      <p>Allow-lists bind each source and channel to the message types it may
+      carry. Identity tokens, TLS, no test endpoints in production.</p></div>
+    <div class="feature"><span class="n">08</span><b>Operable in production</b>
+      <p>Health checks, metrics, logs for incoming, outgoing and failed traffic,
+      and a documented code for every error.</p></div>
+    <div class="feature"><span class="n">09</span><b>One contract, many cores</b>
+      <p>Swap the ledger behind the adapter without touching the services that
+      depend on it.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="pipeline">
+  <p class="kicker">04 — Architecture</p>
+  <h1>One pipeline, many ports</h1>
+  <p class="lead">Sources submit raw messages to a single pipeline; sinks
+  deliver the results. A new transport is a new adapter, not a new product.</p>
+
+  <div class="diagram-panel">
+    <p class="diagram-label">The pipeline · eight stages</p>
+    <div class="stages">
+      <div class="stage-row">
+        <div class="stage"><b>Detect format</b><span>XML or JSON</span></div>
+        <div class="stage"><b>Parse</b><span>Split the payload</span></div>
+        <div class="stage"><b>Identify type</b><span>From the contract</span></div>
+        <div class="stage"><b>Resolve strategy</b><span>Declared once</span></div>
+      </div>
+      <div class="stage-row">
+        <div class="stage"><b>Validate</b><span>Schema and DTO</span></div>
+        <div class="stage"><b>Convert</b><span>JSON and XML</span></div>
+        <div class="stage"><b>Resolve channel</b><span>Allow-lists</span></div>
+        <div class="stage"><b>Assemble</b><span>One publisher per sink</span></div>
+      </div>
+    </div>
+    <p class="stage-note">Parallel workers, one publisher thread per sink. Each
+    message returns a future, so its source decides whether to acknowledge,
+    retry or skip.</p>
+  </div>
+
+  <div class="cols">
+    <p><strong>Type strategies.</strong> Each message type is declared once,
+    with its XML and JSON forms and the conversion between them. Strategies are
+    discovered at start-up; one message may fan out into several events.</p>
+    <p><strong>Failure, classified.</strong> Every exception is retryable (a
+    timeout, a sink outage) or permanent (invalid, unsupported). Only the first
+    is tried again; the second goes to a dead-letter topic.</p>
+    <p><strong>Partitioned import.</strong> The JDBC source reads spooling tables
+    in bulk, partition by partition. Each partition is locked, so redundant
+    instances share the work without processing a message twice.</p>
+  </div>
+</section>
+
+<section class="chapter" id="next">
+  <p class="kicker">05 — Next step</p>
+  <h1>Where to start</h1>
+  <p class="lead">A brief ends with a decision, not a summary of the summary.</p>
+
+  <ol>
+    <li>Read the contract catalogue and confirm the domains in scope.</li>
+    <li>Run the development kit against one ledger and one service.</li>
+    <li>Agree the transport for the first wave, then the release date.</li>
+  </ol>
+
+  <aside class="callout callout-takeaway">
+    <p class="callout-label">Decision requested</p>
+    <p>Approve the bridge as the sole path between the ledger and digital
+    services, and fund the first two adapters.</p>
+  </aside>
+
+  <h2>Colophon</h2>
+  <p class="small">Set in Fira Sans and Spectral. Typeset with Vivliostyle from
+  HTML and CSS Paged Media. Replace this line with the version of the design
+  system and the date of issue.</p>
+
+  <div class="figure-panels">
+    <div>
+      <p class="fig-label">Document</p>
+      <p class="small">Product brief · version 4 · December 2026.<br>
+      Owner: Platform product management.</p>
+    </div>
+    <div>
+      <p class="fig-label">Contact</p>
+      <p class="small">platform@example.com<br>
+      Handbook, message reference and OpenAPI downloads in the developer portal.</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

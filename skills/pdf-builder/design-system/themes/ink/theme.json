@@ -1,0 +1,13 @@
+{
+  "name": "Ink",
+  "version": "1.0.0",
+  "status": "approved",
+  "renderer": "vivliostyle",
+  "paper": "A4",
+  "body_font": "Lato",
+  "mono_font": "Fira Mono",
+  "notes": "The house default: ink-navy accent, Lato sans, tight grid. Use it unless the brief asks for another colour or voice.",
+  "font_packs": [
+    "lato"
+  ]
+}

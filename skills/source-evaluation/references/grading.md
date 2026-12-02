@@ -78,4 +78,5 @@ one hop further before citing it.
 In the note frontmatter: `grade: A|B|C|D`. In the evidence table: the same letter,
 plus the tier in words if the reader may not know the scale. When a source is
 authoritative on one claim and interested on another, write that down in the note
-rather than splitting it into two notes.
+rather than splitting it into two notes: `grade` is the dominant grade, and
+`grade_exceptions` records the rest.

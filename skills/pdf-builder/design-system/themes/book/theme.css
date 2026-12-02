@@ -1,0 +1,56 @@
+/* book — ivory cover, navy cloth spine, brass hairlines, serif cover only.
+   Token overrides only; structure lives in ../base.css, colour in
+   references/colors.css. */
+
+:root {
+  --paper: #ffffff;
+  --surface: var(--color-navy-50);
+  --tint: var(--color-navy-50);
+  --ink: var(--color-navy-900);
+  --soft: var(--color-navy-700);
+  --muted: var(--color-navy-600);
+  --rule: var(--color-navy-100);
+  --rule-strong: var(--color-navy-300);
+
+  --accent-50: var(--color-navy-50);
+  --accent-100: var(--color-navy-100);
+  --accent-200: var(--color-navy-200);
+  --accent-300: var(--color-navy-300);
+  --accent-400: var(--color-navy-400);
+  --accent-500: var(--color-navy-500);
+  --accent-600: var(--color-navy-600);
+  --accent-700: var(--color-navy-700);
+  --accent-800: var(--color-navy-800);
+  --accent-900: var(--color-navy-900);
+  --accent: var(--color-navy-700);
+  --heading-ink: var(--color-navy-900);
+  --on-accent: #ffffff;
+
+  --brass: var(--color-brass-500);
+  --brass-ink: var(--color-brass-700);
+
+  /* Serif on the cover and display titles only; the lead and body are sans. */
+  --font-display: "Document Serif", "Document Sans", serif;
+  --font-heading: var(--font-body);
+  --font-lead: var(--font-body);
+  --display-weight: 400;
+  --h2-weight: 700;
+
+  --body: 9.4pt;
+  --leading: 1.42;
+  --measure: 72ch;
+  --h1: 30pt;
+  --h2: 13.5pt;
+  --lead: 11.4pt;
+  --mx: 21mm;
+  --my: 23mm;
+  --mb: 19mm;
+
+  --cover-bg: #faf6ee;
+  --cover-ink: var(--color-navy-900);
+  --cover-muted: var(--color-brass-700);
+  --cover-title: 74pt;
+  --band-bg: var(--color-navy-900);
+  --band-ink: #ffffff;
+  --band-muted: var(--color-brass-100);
+}

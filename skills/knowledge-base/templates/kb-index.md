@@ -3,6 +3,7 @@
 **Status:** draft | answered | partial | contested
 **As of:** YYYY-MM-DD
 **Scope:** [../index.md](../index.md)
+**Plan:** [../process/plan.md](../process/plan.md)
 **Questions:** [questions.md](questions.md)
 **Source register:** [sources/index.md](sources/index.md)
 

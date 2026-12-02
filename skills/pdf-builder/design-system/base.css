@@ -1,68 +1,133 @@
 /* ==========================================================================
    pdf-builder design system — base
    Page model, typography, layout and components. Themes override tokens only.
-   Rendering: Vivliostyle (Chromium + CSS Paged Media). Fonts: Fira.
+   Rendering: Vivliostyle (Chromium + CSS Paged Media), or plain Chromium for
+   fixed-page layouts. Fonts: Fira (sans + mono), Noto Serif Display (display).
    ========================================================================== */
 
 /* --------------------------------------------------------------- fonts ---
-   No font files ship with the skill. The build resolves a family through
-   scripts/fonts.mjs and injects @font-face rules for "Document Sans" and
-   "Document Mono" — default Fira Sans, downloaded once into a cache and
-   checksum-verified. See references/typography.md. */
+   No font files ship with the skill. The build resolves one or more packs
+   through scripts/fonts.mjs and injects @font-face rules for "Document Sans",
+   "Document Serif" and "Document Mono". Themes opt into the serif with
+   `"font_packs": ["fira", "serif"]` in theme.json. See references/typography.md. */
 
 /* -------------------------------------------------------------- tokens --- */
 
 :root {
-  /* Palette: references/color-palette.css is the only source of colour.
-     Every value below is a token from it; themes override --accent only. */
+  /* Palette: references/colors.css is the only source of colour.
+     Themes set the accent ramp; everything else derives from these tokens. */
   --paper: #ffffff;
-  --ink: var(--color-cold-gray-900, #161b22);
-  --soft: var(--color-cold-gray-700, #464d57);
-  --muted: var(--color-cold-gray-500, #79818c);
-  --rule: var(--color-cold-gray-100, #d5d8dd);
-  --surface: var(--color-cold-gray-50, #edeef0);
-  --accent: var(--color-petrol-700, #295073);
-  --accent-700: var(--color-petrol-700, #295073);
-  --accent-800: var(--color-petrol-800, #133f64);
-  --accent-paper: var(--color-petrol-50, #ddeefa);
+  --ink: var(--color-cold-gray-900);
+  --soft: var(--color-cold-gray-700);
+  --muted: var(--color-cold-gray-600);
+  --rule: var(--color-cold-gray-100);
+  --rule-strong: var(--color-cold-gray-300);
+  --surface: var(--color-cold-gray-50);
+  --tint: var(--color-warm-gray-50);
 
+  /* One accent ramp, 50–900. Themes remap the ramp, not the components. */
+  --accent-50: var(--color-petrol-50);
+  --accent-100: var(--color-petrol-100);
+  --accent-200: var(--color-petrol-200);
+  --accent-300: var(--color-petrol-300);
+  --accent-400: var(--color-petrol-400);
+  --accent-500: var(--color-petrol-500);
+  --accent-600: var(--color-petrol-600);
+  --accent-700: var(--color-petrol-700);
+  --accent-800: var(--color-petrol-800);
+  --accent-900: var(--color-petrol-900);
+  --accent: var(--accent-700);
+  --on-accent: #ffffff;
+  --heading-ink: var(--accent-800);
+
+  /* Type roles. A theme may put a serif on display and keep the sans for text. */
+  --font-body: "Document Sans", sans-serif;
+  --font-display: var(--font-body);
+  --font-lead: var(--font-body);
+  --font-label: var(--font-body);
+  --font-mono: "Document Mono", monospace;
+  --display-weight: 500;
+  --h2-weight: 500;
+
+  /* The scale. These are starting points, not limits: a cover may run to 96 pt,
+     a footnote to 7 pt. What must hold is the ratio between the steps. */
   --body: 10pt;
   --leading: 1.55;
+  --baseline: calc(var(--body) * var(--leading));
   --measure: 66ch;
+  --display: 32pt;
   --h1: 30pt;
   --h2: 16pt;
   --h3: 12pt;
+  --lead: 12.5pt;
+  --note-size: 8.2pt;
+  --caption-size: 8pt;
+  --label-size: 7.4pt;
+  --tracking-caps: 0.1em;
 
+  /* A ratio ladder for anyone who wants one: 1.2 for text, 1.333 for display.
+     Off by default (the named tokens above are what components use). */
+  --step-1: 12pt;
+  --step-2: 14.4pt;
+  --step-3: 17.3pt;
+  --step-4: 20.7pt;
+  --step-5: 24.9pt;
+  --step-6: 29.9pt;
+  --display-1: 42pt;
+  --display-2: 56pt;
+  --display-3: 75pt;
+  --display-4: 96pt;
+
+  /* Page geometry. --content-h is what .page-fill uses, so it follows the
+     margins instead of a hard-coded millimetre value. */
+  --page-w: 210mm;
+  --page-h: 297mm;
   --mx: 22mm;
   --my: 22mm;
-
+  --mb: 20mm;
+  --content-h: calc(var(--page-h) - var(--my) - var(--mb));
   --gutter: 8mm;
-  --note-size: 8.2pt;
+
+  /* Rule weights: three, and no more. 0.25pt is the raster floor in print. */
+  --rule-hair: 0.25pt;
+  --rule-line: 0.5pt;
+  --rule-heavy: 2pt;
+
+  --cover-x: 26mm;
+  --cover-bg: var(--paper);
+  --cover-ink: var(--accent-800);
+  --cover-muted: var(--accent-700);
+  --cover-title: 58pt;
+  --band-bg: var(--accent-800);
+  --band-ink: var(--on-accent);
+  --band-muted: var(--accent-100);
+  --band-accent: var(--accent-200);
 }
 
 /* ----------------------------------------------------------- page model --- */
 
 @page {
   size: A4;
-  margin: var(--my) var(--mx) 20mm;
+  margin: var(--my) var(--mx) var(--mb);
+  background: var(--paper);
 
   @top-left {
     content: string(doctitle);
-    font-family: "Document Sans"; font-size: 7pt; font-weight: 600;
+    font-family: var(--font-label); font-size: 7pt; font-weight: 600;
     letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
     vertical-align: bottom;
     padding-bottom: calc(var(--body) * var(--leading) * 2 + 1mm);
   }
   @top-right {
     content: string(section);
-    font-family: "Document Sans"; font-size: 7pt; font-weight: 600;
+    font-family: var(--font-label); font-size: 7pt; font-weight: 600;
     letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
     vertical-align: bottom;
     padding-bottom: calc(var(--body) * var(--leading) * 2 + 1mm);
   }
   @bottom-right {
     content: counter(page);
-    font-family: "Document Sans"; font-size: 8pt; font-weight: 500;
+    font-family: var(--font-label); font-size: 8pt; font-weight: 500;
     color: var(--muted); vertical-align: top; padding-top: 4mm;
   }
   @footnote {
@@ -74,7 +139,7 @@
 
 @page cover {
   margin: 0;
-  background: var(--cover-bg, var(--color-cold-gray-900, #161b22));
+  background: var(--cover-bg, var(--paper, #ffffff));
   @top-left { content: none; }
   @top-right { content: none; }
   @bottom-right { content: none; }
@@ -83,6 +148,36 @@
 @page plain {
   @top-left { content: none; }
   @top-right { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* Verso pages carry the folio in the outer (left) corner. */
+@page :left {
+  @bottom-left {
+    content: counter(page);
+    font-family: var(--font-label); font-size: 8pt; font-weight: 500;
+    color: var(--muted); vertical-align: top; padding-top: 4mm;
+  }
+  @bottom-right { content: none; }
+}
+
+/* A section divider: full-page ground, no furniture. */
+@page divider {
+  margin: 0;
+  background: var(--divider-bg, var(--paper));
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* A full-measure plate: the image owns the page; the caption sits in the
+   bottom margin, outside the image. */
+@page plate {
+  margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
   @bottom-right { content: none; }
 }
 
@@ -95,21 +190,33 @@
 /* ----------------------------------------------------------- typography --- */
 
 html {
-  font-family: "Document Sans", sans-serif;
+  font-family: var(--font-body);
   color: var(--ink);
   font-kerning: normal;
   font-variant-ligatures: common-ligatures;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 body {
   margin: 0;
   font-size: var(--body);
   line-height: var(--leading);
-  hyphens: auto;
+  /* Ragged-right setting: hyphens only where a theme or a block asks for them.
+     The old default produced "con-sumers" and "re-lease" in captions. */
+  hyphens: manual;
 }
 
-p { margin: 0 0 0.55em; orphans: 2; widows: 2; }
+/* Opt-in for a narrow column where hyphenation genuinely helps. The limits stop
+   two- and three-letter fragments from starting or ending a line. */
+.hyphenate { hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+
+p { margin: 0 0 0.55em; orphans: 2; widows: 2; text-wrap: pretty; }
 p + p { text-indent: 0; }
+
+/* Keep headings and short display lines from leaving one word on the last line. */
+h1, h2, h3, h4, .cover-title, .band-title, .lead, .stat b,
+.callout-label, .kicker, figcaption, .lead, blockquote, .callout p { text-wrap: balance; }
 
 a { color: var(--accent); text-decoration: none; }
 strong { font-weight: 600; }
@@ -117,7 +224,7 @@ em { font-style: italic; }
 small, .small { font-size: var(--note-size); color: var(--soft); }
 
 code, kbd, pre {
-  font-family: "Document Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 0.9em;
 }
 code { background: var(--surface); padding: 0.1em 0.28em; border-radius: 1pt; }
@@ -135,23 +242,37 @@ blockquote {
 }
 
 ul, ol { margin: 0 0 0.6em; padding-left: 1.15em; }
-li { margin-bottom: 0.18em; }
+li { margin-bottom: 0.18em; text-wrap: pretty; }
 li::marker { color: var(--muted); }
 
 hr { border: 0; border-top: 0.4pt solid var(--rule); margin: 6mm 0; }
 
 /* Headings: VFM sectionizes Markdown into section.level1/2/3. */
 h1, h2, h3, h4 {
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
   line-height: 1.15;
   letter-spacing: -0.01em;
   break-after: avoid;
   margin: 0;
 }
-h1 { font-size: var(--h1); margin-bottom: 6mm; color: var(--accent-800, var(--accent)); string-set: section content(); }
-h2 { font-size: var(--h2); margin: 7mm 0 2.5mm; color: var(--accent-700, var(--accent)); }
-h3 { font-size: var(--h3); margin: 5mm 0 1.5mm; color: var(--accent-700, var(--accent)); }
-h4 { font-weight: 600; font-size: var(--body); margin: 4mm 0 1mm; text-transform: uppercase; letter-spacing: 0.06em; font-size: 8pt; color: var(--soft); }
+h1 {
+  font-size: var(--h1); margin-bottom: 6mm; color: var(--heading-ink);
+  string-set: section content();
+}
+h2 { font-size: var(--h2); font-weight: var(--h2-weight); margin: 7mm 0 2.5mm; color: var(--heading-ink); }
+h3 { font-size: var(--h3); font-weight: var(--h2-weight); margin: 5mm 0 1.5mm; color: var(--heading-ink); }
+h4 {
+  font-family: var(--font-label);
+  font-weight: 600; font-size: 8pt; margin: 4mm 0 1mm;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--soft);
+}
+h2, h3 { font-family: var(--font-heading, var(--font-display)); }
+/* Emphasis inside a heading is the accent italic: one of the strongest moves
+   in the reference set, and it costs no extra type size. */
+h1 em, h2 em, .cover-title em, .band-title em {
+  font-style: italic; font-weight: inherit; color: var(--accent);
+}
 
 /* --------------------------------------------------------------- pages --- */
 
@@ -169,7 +290,14 @@ section.level3 > h3 { bookmark-level: 3; bookmark-label: content(text); }
 .chapter h1 { string-set: section content(); bookmark-level: 1; bookmark-label: content(text); }
 
 .cover { page: cover; bookmark-level: none; }
+.cover + .cover { break-before: page; }
 .cover-title { string-set: doctitle content(); }
+
+/* A page that is meant to fill the text block, with the height derived from
+   the page and margin tokens. Do not hard-code 247mm: it breaks on A5, on
+   Letter, and as soon as the margins move. */
+.page-fill { min-height: var(--content-h); }
+.page-fill-page { page: plain; }
 
 /* Masthead: the default opener for short documents, no separate cover. */
 .masthead {
@@ -183,26 +311,221 @@ section.level3 > h3 { bookmark-level: 3; bookmark-label: content(text); }
 
 /* Kicker and lead: the two devices that open a chapter. */
 .kicker {
-  margin: 0 0 3mm; font-size: 7.4pt; font-weight: 600;
+  margin: 0 0 3mm; font-family: var(--font-label); font-size: var(--label-size); font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
 }
+.kicker .num { color: var(--muted); font-variant-numeric: tabular-nums; }
 .lead {
-  font-size: 12.5pt; line-height: 1.45; color: var(--soft);
+  font-family: var(--font-lead);
+  font-size: var(--lead); line-height: 1.45; color: var(--soft);
   margin-bottom: 6mm; max-width: 60ch;
 }
+
+/* A run-in head buys a heading level without spending vertical space. */
+.runin { font-weight: 600; }
+.runin::after { content: "  "; }
+
+/* A sidehead sits in the margin and keeps the full measure for the prose. */
+.sidehead {
+  display: block; margin: 0 0 1.2mm;
+  font-family: var(--font-label); font-size: var(--label-size); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
+
+/* Hanging punctuation for a display line. Chromium does not implement
+   hanging-punctuation, so nudge the block by a fraction of an em. */
+.hang { margin-left: -0.35em; }
+
+/* Imprint: the identical small-type block that makes a series a family. */
+.imprint {
+  columns: 2; column-gap: 8mm; column-rule: 0.25pt solid var(--rule);
+  font-size: 6.8pt; line-height: 1.4; color: var(--soft);
+}
+.imprint p { margin: 0 0 1.4mm; break-inside: avoid; }
+.imprint b { color: var(--ink); font-weight: 600; }
 
 /* --------------------------------------------------------------- cover --- */
 
 .cover {
-  height: 297mm; box-sizing: border-box;
-  padding: 34mm 26mm;
+  height: var(--page-h); box-sizing: border-box;
+  padding: 34mm var(--cover-x);
   display: flex; flex-direction: column; justify-content: space-between;
-  color: var(--cover-ink, var(--color-cold-gray-50, #edeef0));
-  background: var(--cover-bg, var(--color-cold-gray-900, #161b22));
+  color: var(--cover-ink);
+  background: var(--cover-bg);
 }
-.cover-kicker { margin: 0; font-size: 8pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cover-muted, var(--color-warm-gray-300, #bfb6aa)); }
-.cover-title { margin: 0; font-size: var(--cover-title, 60pt); line-height: 1.02; letter-spacing: -0.02em; font-weight: 700; color: var(--cover-ink, #ffffff); }
-.cover-meta { margin: 0; font-size: 8.5pt; color: var(--cover-muted, var(--color-warm-gray-300, #bfb6aa)); }
+.cover-kicker {
+  margin: 0; font-family: var(--font-label); font-size: 8pt;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--cover-muted);
+}
+.cover-title {
+  margin: 0; font-family: var(--font-display);
+  font-size: var(--cover-title); line-height: 1.02;
+  letter-spacing: -0.02em; font-weight: var(--display-weight); color: var(--cover-ink);
+}
+.cover-sub {
+  margin: 0 0 6mm; max-width: 44ch;
+  font-family: var(--font-lead); font-size: 14pt; line-height: 1.35;
+  color: var(--cover-muted);
+}
+.cover-meta {
+  margin: 0; padding-top: 3mm; border-top: 0.5pt solid var(--ink);
+  font-family: var(--font-label); font-size: 8.5pt; color: var(--cover-muted);
+}
+
+/* Band cover: a flat field across the top half, the summary below on paper.
+   Press only: office printers cannot print the field at the edge and it spends
+   roughly half a page of ink. */
+.cover--band {
+  padding: 0; justify-content: flex-start; background: var(--paper);
+}
+.cover--band .band {
+  flex: 0 0 var(--band-h, 52%);
+  box-sizing: border-box;
+  padding: 30mm var(--cover-x) 16mm;
+  background: var(--band-bg);
+  color: var(--band-ink);
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.cover--band .cover-kicker { color: var(--band-muted); }
+.cover--band .band-title {
+  margin: 0; font-family: var(--font-display); font-weight: var(--display-weight);
+  font-size: var(--cover-title); line-height: 1.0; letter-spacing: -0.02em;
+  color: var(--band-ink); string-set: doctitle content();
+}
+.cover--band .band-title em { color: var(--band-accent); }
+.cover--band .band-sub {
+  margin: 6mm 0 0; max-width: 120mm;
+  font-family: var(--font-lead); font-size: 13pt; line-height: 1.35;
+  color: var(--band-muted);
+}
+.cover--band .band-body {
+  flex: 1; box-sizing: border-box;
+  padding: 14mm var(--cover-x) 16mm;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.cover-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm var(--gutter); }
+.cover-summary .deck {
+  margin: 0 0 4mm; font-family: var(--font-lead); font-size: 13pt;
+  line-height: 1.3; color: var(--ink);
+}
+.cover-summary p { font-size: 8.6pt; line-height: 1.45; color: var(--soft); margin: 0 0 2mm; }
+.cover--band .cover-meta { color: var(--muted); }
+.cover--band .stats { margin: 6mm 0 0; }
+
+/* Split cover: one flat field down one side, the type on paper beside it.
+   The field width is a token so a series can keep it constant. */
+.cover--split {
+  padding: 0; display: grid; grid-template-columns: var(--split-field, 38%) 1fr;
+}
+.cover--split .split-field {
+  background: var(--cover-field, var(--accent-800)); color: var(--on-accent);
+  padding: 34mm 10mm 16mm var(--cover-x);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.cover--split .split-field .cover-kicker { color: var(--accent-200); }
+.cover--split .split-field .cover-title { color: var(--on-accent); }
+.cover--split .split-body {
+  padding: 34mm var(--cover-x) 16mm 10mm;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.cover--split .split-body .cover-sub {
+  margin: 0 0 6mm; font-family: var(--font-lead); font-size: 14pt;
+  line-height: 1.35; color: var(--soft); max-width: 34ch;
+}
+
+/* Numeral cover: one figure carries the page. Tabular figures are mandatory. */
+.cover--numeral .cover-numeral {
+  font-family: var(--font-display); font-size: 300pt; line-height: 0.72;
+  letter-spacing: -0.04em; color: var(--accent-100);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Half-title: the cover's grid at reduced scale, so page 3 belongs to it. */
+.halftitle { page: plain; padding-top: 70mm; }
+.halftitle .halftitle-title {
+  font-family: var(--font-display); font-size: 28pt; line-height: 1.1;
+  color: var(--heading-ink); margin: 0 0 4mm;
+}
+.halftitle p { font-size: 8.5pt; color: var(--muted); }
+
+/* Section divider: a ground change that signals a new reading mode. */
+.divider {
+  page: divider; bookmark-level: 1;
+  box-sizing: border-box; height: var(--page-h);
+  padding: var(--my) var(--mx) var(--mb);
+  position: relative;
+  background: var(--divider-bg, var(--paper));
+  color: var(--divider-ink, var(--ink));
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.divider::before {
+  content: ""; position: absolute; left: var(--mx); right: var(--mx);
+  top: 10mm; border-top: 3pt solid var(--accent-600);
+}
+.divider h1, .divider .divider-title { color: var(--divider-ink, var(--heading-ink)); }
+.divider .divider-label {
+  margin: 0; font-family: var(--font-label); font-size: var(--label-size);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--divider-muted, var(--accent-700));
+}
+.divider .divider-title {
+  margin: 0; font-family: var(--font-display); font-weight: var(--display-weight);
+  font-size: 42pt; line-height: 1.02; letter-spacing: -0.02em;
+}
+.divider .divider-numeral {
+  font-family: var(--font-display); font-size: 220pt; line-height: 0.8;
+  letter-spacing: -0.04em; color: var(--accent-300);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+/* Press-only: a full field. Not for office printers. */
+.divider--field {
+  background: var(--band-bg); color: var(--on-accent);
+}
+.divider--field::before { content: none; }
+.divider--field .divider-title { color: var(--on-accent); }
+.divider--field .divider-label { color: var(--band-muted); }
+.divider--field .divider-numeral { color: var(--band-muted); }
+
+/* Full-measure plate: image owns the page, caption in the foot margin. */
+.plate {
+  page: plate; margin: 0; position: relative;
+  width: var(--page-w); height: var(--page-h); break-before: page;
+}
+.plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.plate figcaption {
+  position: absolute; left: var(--mx); right: var(--mx); bottom: 8mm;
+  margin: 0; font-size: 7.6pt; color: var(--muted);
+}
+
+/* Byline and end mark: the two smallest signals that a text is authored. */
+.byline {
+  display: flex; flex-wrap: wrap; gap: 1.5mm 5mm; margin: 0 0 5mm;
+  font-family: var(--font-label); font-size: 7.6pt; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+}
+.byline b { font-weight: 600; color: var(--ink); }
+.end::after {
+  content: ""; display: inline-block; width: 0.42em; height: 0.42em;
+  margin-left: 0.4em; vertical-align: 0.08em; background: var(--accent);
+}
+
+/* One-idea page: a single number or sentence, with air around it. */
+.one-idea {
+  min-height: var(--content-h); display: grid; place-content: center;
+  text-align: center; break-before: page;
+}
+.one-idea b {
+  display: block; font-family: var(--font-display); font-size: 120pt;
+  line-height: 0.9; letter-spacing: -0.03em; color: var(--heading-ink);
+  font-variant-numeric: tabular-nums;
+}
+.one-idea p {
+  margin: 6mm auto 0; max-width: 46ch; font-size: 9pt; color: var(--soft);
+  text-align: left;
+}
+
+/* Colophon: end matter in two columns, small type, no ornament. */
+.colophon { page: plain; break-before: page; }
+.colophon h2 { margin-top: 0; }
 
 /* ----------------------------------------------------------------- toc --- */
 
@@ -260,7 +583,10 @@ figure img, figure svg { width: 100%; height: auto; display: block; }
 /* Figures are built from HTML so their labels stay as real text. Chromium
    embeds text inside inline SVG as Type 3; keep SVG for shapes only. */
 .figure-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
-.fig-label { font-size: 7pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 2.5mm; }
+.fig-label {
+  margin: 0 0 2.5mm; font-family: var(--font-label); font-size: 7pt;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
 .grid-demo { position: relative; height: 44mm; border: 0.4pt solid var(--rule); display: flex; }
 .grid-demo > span { flex: 1; border-right: 0.3pt solid var(--rule); }
 .grid-demo > span:last-of-type { border-right: 0; }
@@ -269,12 +595,337 @@ figure img, figure svg { width: 100%; height: auto; display: block; }
 .grid-demo .note-label { position: absolute; right: 11mm; top: 9mm; font-size: 7pt; font-style: normal; color: var(--muted); }
 .measure-row { display: grid; grid-template-columns: 9mm minmax(0, 1fr); align-items: center; gap: 2mm; margin-bottom: 2.6mm; font-size: 7.5pt; color: var(--muted); }
 .measure-row .on { color: var(--ink); font-weight: 600; }
-.measure-row .track { height: 2.4mm; background: var(--color-cold-gray-100, #d5d8dd); }
+.measure-row .track { height: 2.4mm; background: var(--rule); }
 .measure-row .track i { display: block; height: 100%; }
 .mini-rule { border-top: 0.4pt solid var(--rule); margin: 3.5mm 0 2.5mm; }
 .measure-note { font-size: 7.5pt; line-height: 1.45; color: var(--soft); margin: 0; }
-figcaption { margin-top: 2mm; font-size: var(--note-size); line-height: 1.35; color: var(--soft); }
+figcaption {
+  margin-top: 2mm; font-size: var(--caption-size); line-height: 1.35;
+  color: var(--soft); hyphens: manual;
+}
 img { max-width: 100%; }
+
+/* ------------------------------------------------------------- diagrams ---
+   A diagram is boxes and rules, not a drawing. Labels stay live HTML text,
+   so they inherit the theme and extract from the PDF. Five primitives cover
+   most architecture, pipeline and context figures:
+     .diagram / .diagram-row   the frame and its columns
+     .diagram-node             a labelled box (solid or outlined)
+     .diagram-hub              a circle for the thing in the middle
+     .rail                     a line with an arrow and a label
+     .stages / .stage          a numbered pipeline grid
+     .timeline                 a numbered vertical sequence
+   Colour comes from the accent ramp, so a theme change recolours the figure. */
+
+.diagram { margin: 6mm 0; break-inside: avoid; }
+.diagram-row { display: grid; align-items: center; gap: var(--gutter); }
+.diagram-context { grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr); gap: 4mm; }
+.diagram-side { display: flex; flex-direction: column; gap: 3mm; }
+.diagram-side.is-right { text-align: right; }
+.diagram-label {
+  margin: 0 0 2mm; font-family: var(--font-label); font-size: 7pt;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.diagram-node {
+  padding: 2.6mm 3mm; background: var(--paper);
+  border: 0.4pt solid var(--rule);
+  border-left: 1.6pt solid var(--accent);
+}
+.diagram-node b { display: block; font-size: 9pt; line-height: 1.25; }
+.diagram-node span { display: block; margin-top: 1mm; font-size: 7.4pt; line-height: 1.3; color: var(--muted); }
+.diagram-node.is-solid {
+  background: transparent; border: 1pt solid var(--accent-700);
+  border-left-width: 3pt; color: var(--ink);
+}
+.diagram-node.is-solid span { color: var(--soft); }
+.diagram-node.is-tint { background: transparent; border-color: var(--accent-300); border-left-color: var(--accent-600); }
+.diagram-hub {
+  width: 44mm; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-content: center; text-align: center; padding: 6mm;
+  background: transparent; color: var(--ink); border: 1pt solid var(--accent-700);
+  box-shadow: inset 0 0 0 2mm var(--paper), inset 0 0 0 2.4pt var(--accent-200);
+}
+.diagram-hub .hub-kicker {
+  font-family: var(--font-label); font-size: 6.6pt; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--accent-700);
+}
+.diagram-hub strong { font-family: var(--font-display); font-size: 15pt; font-weight: var(--display-weight); line-height: 1.12; margin: 2mm 0; }
+.diagram-hub small { font-size: 7pt; line-height: 1.35; color: var(--soft); }
+.diagram-panel {
+  background: transparent; padding: 6mm 0;
+  border-top: 0.8pt solid var(--ink); border-bottom: 0.4pt solid var(--rule);
+  break-inside: avoid;
+}
+
+/* A rail is a labelled line. The arrowheads are borders, not glyphs. */
+.rail { display: flex; flex-direction: column; gap: 1.2mm; min-width: 14mm; }
+.rail-label {
+  font-family: var(--font-label); font-size: 6.8pt; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent); text-align: center; white-space: nowrap;
+}
+.rail-line { position: relative; margin: 0 1.8mm; border-top: 0.6pt solid var(--accent-600); }
+.rail-line::after {
+  content: ""; position: absolute; right: -1.8mm; top: -2.4pt;
+  border-left: 3.8pt solid var(--accent-600);
+  border-top: 2.2pt solid transparent; border-bottom: 2.2pt solid transparent;
+}
+.rail.is-left .rail-line::after {
+  left: -1.8mm; right: auto;
+  border-left: 0; border-right: 3.8pt solid var(--accent-600);
+}
+.rail.is-both .rail-line::before {
+  content: ""; position: absolute; left: -1.8mm; top: -2.4pt;
+  border-right: 3.8pt solid var(--accent-600);
+  border-top: 2.2pt solid transparent; border-bottom: 2.2pt solid transparent;
+}
+
+/* Numbered pipeline: one .stage-row per line, circles on a hairline rail. */
+.stages { counter-reset: stage; break-inside: avoid; }
+.stage-row {
+  position: relative; display: grid;
+  grid-template-columns: repeat(var(--stages, 4), minmax(0, 1fr));
+  gap: 4mm; padding-top: 6mm; margin-bottom: 5mm;
+  break-inside: avoid;
+}
+.stage-row::before {
+  content: ""; position: absolute; left: 2.7mm; right: 2.7mm; top: 2.7mm;
+  border-top: 0.5pt solid var(--accent-200);
+}
+.stage { position: relative; }
+.stage::before {
+  counter-increment: stage; content: counter(stage);
+  position: absolute; top: -6mm; left: 0;
+  width: 5.4mm; height: 5.4mm; border-radius: 50%;
+  background: var(--accent-800); color: var(--on-accent);
+  font-family: var(--font-label); font-size: 7pt; font-weight: 600;
+  line-height: 5.4mm; text-align: center;
+}
+.stage b { display: block; font-size: 8.4pt; line-height: 1.25; }
+.stage span { display: block; margin-top: 0.8mm; font-size: 7.1pt; line-height: 1.3; color: var(--muted); }
+.stage-note { margin: 2mm 0 0; font-size: 7.6pt; line-height: 1.4; color: var(--soft); }
+
+/* A vertical sequence for milestones or steps that carry a date. */
+.timeline { list-style: none; margin: 6mm 0; padding: 0 0 0 7mm; position: relative; }
+.timeline::before {
+  content: ""; position: absolute; left: 2.5mm; top: 2mm; bottom: 2mm;
+  border-left: 0.5pt solid var(--rule-strong);
+}
+.timeline li { position: relative; margin: 0 0 4mm; }
+.timeline li::before {
+  content: ""; position: absolute; left: -6.3mm; top: 1.5mm;
+  width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--accent);
+}
+.timeline b { display: block; font-size: 9pt; }
+.timeline span { display: block; font-size: var(--note-size); line-height: 1.4; color: var(--soft); }
+
+/* ------------------------------------------------------------ spec sheet ---
+   A grouped definition list for fact sheets: label column, value column,
+   hairlines between rows. Use <div class="spec-row"><dt>…<dd>…</div>; HTML
+   allows a div to wrap each pair inside <dl>. */
+
+.spec-sheet {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(72mm, 1fr));
+  gap: 9mm var(--gutter); margin: 6mm 0;
+}
+.spec-group { break-inside: avoid; }
+.spec-group h3, .spec-group .spec-head {
+  margin: 0 0 2.5mm; padding-bottom: 1.6mm;
+  border-bottom: 0.8pt solid var(--ink);
+  font-family: var(--font-label); font-size: var(--label-size); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft);
+}
+.spec-group dl { margin: 0; }
+.spec-row {
+  display: grid; grid-template-columns: 27mm minmax(0, 1fr);
+  border-top: 0.3pt solid var(--rule);
+}
+.spec-row:first-child { border-top: 0; }
+.spec-row dt {
+  margin: 0; padding: 1.9mm 3mm 1.9mm 0;
+  font-family: var(--font-label); font-size: 7pt; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+}
+.spec-row dd {
+  margin: 0; padding: 1.9mm 0;
+  font-size: 8.8pt; line-height: 1.4;
+}
+.spec-row dd b { font-weight: 600; }
+
+/* Inline tags: a taxonomy, a set of domains, a list of formats. */
+.tags { display: flex; flex-wrap: wrap; gap: 1.8mm 2mm; margin: 4mm 0 6mm; }.tag {
+  padding: 1.1mm 2.4mm; background: transparent;
+  border: 0.5pt solid var(--rule-strong);
+  font-family: var(--font-label); font-size: 7.4pt; letter-spacing: 0.03em; color: var(--ink);
+}
+
+/* Capability grid: number, claim, two lines of support. A brief page of
+   nine features, or a report page of four. */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(68mm, 1fr)); gap: 6mm 8mm; margin: 6mm 0; }
+.feature { border-top: 0.5pt solid var(--rule); padding-top: 2.5mm; break-inside: avoid; }
+.feature .n {
+  display: block; font-family: var(--font-label); font-size: 8pt;
+  letter-spacing: 0.1em; color: var(--accent);
+}
+.feature b {
+  display: block; margin: 1mm 0 1.4mm;
+  font-family: var(--font-display); font-size: 11.5pt; line-height: 1.2;
+}
+.feature p { margin: 0; font-size: 8.6pt; line-height: 1.45; color: var(--soft); }
+
+/* --------------------------------------------------------- data graphics ---
+   Charts are tables of boxes and rules. No SVG, no icon font, no second
+   colour: context is grey, the reading is the accent. Every chart carries a
+   title that states the finding, a unit/base line, and its source. */
+
+.chart { margin: 6mm 0; break-inside: avoid; }
+.chart-title {
+  margin: 0 0 1.2mm; font-family: var(--font-display); font-size: 10.5pt;
+  line-height: 1.25; font-weight: 600;
+}
+.chart-dek { margin: 0 0 3.5mm; font-size: 8pt; line-height: 1.4; color: var(--soft); }
+.chart-source {
+  margin-top: 2.2mm; padding-top: 1.4mm; border-top: 0.3pt solid var(--rule);
+  font-size: 6.8pt; line-height: 1.35; color: var(--muted);
+}
+
+/* Bars: zero-based, one common baseline, value at the end. */
+.chart-bars { display: flex; flex-direction: column; gap: 1.5mm; }
+.chart-row {
+  display: grid; grid-template-columns: 36mm minmax(0, 1fr) 16mm;
+  align-items: center; gap: 3mm; font-size: 8pt;
+}
+.chart-row .label { color: var(--soft); line-height: 1.2; }
+.chart-track {
+  position: relative; height: 3.2mm;
+  border-left: 0.75pt solid var(--ink);
+}
+.chart-bar { display: block; height: 100%; background: var(--accent-600); }
+.chart-bar.is-context { background: var(--color-cold-gray-300); }
+.chart-bar.is-soft { background: var(--accent-200); }
+.chart-val {
+  text-align: right; font-variant-numeric: tabular-nums; font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Dots and ranges: position is the value, so no zero baseline is implied. */
+.chart-dots { display: flex; flex-direction: column; gap: 2.4mm; }
+.chart-dots .chart-row { grid-template-columns: 36mm minmax(0, 1fr) 14mm; }
+.chart-dot-track { position: relative; height: 4mm; }
+.chart-dot {
+  position: absolute; top: 50%; left: var(--v); width: 1.9mm; height: 1.9mm;
+  border-radius: 50%; background: var(--accent-700);
+  transform: translate(-50%, -50%);
+}
+.chart-dot.is-context { background: var(--color-cold-gray-400); }
+.chart-range {
+  position: absolute; top: 50%; left: var(--from);
+  width: calc(var(--to) - var(--from)); height: 0.9pt;
+  background: var(--color-cold-gray-300);
+}
+
+/* Part-to-whole strip: <= 4 segments, gaps instead of borders. */
+.stack {
+  display: flex; gap: 0; height: 9mm; margin: 2mm 0 1.5mm;
+  border: 0.5pt solid var(--ink);
+}
+.stack span {
+  display: block; height: 100%; font-size: 6.8pt;
+  color: var(--ink); padding: 1.4mm 1.6mm; border-right: 0.4pt solid var(--rule);
+}
+.stack span:last-child { border-right: 0; }
+.stack .is-accent { color: var(--accent-800); font-weight: 700; box-shadow: inset 0 -3pt 0 var(--accent-600); }
+.stack .is-tint { color: var(--ink); }
+.stack .is-soft { color: var(--soft); }
+.stack .is-grey { color: var(--muted); }
+.stack-key {
+  display: flex; flex-wrap: wrap; gap: 1.4mm 4mm;
+  font-size: 7.2pt; color: var(--soft);
+}
+.stack-key i { display: inline-block; width: 2.2mm; height: 2.2mm; margin-right: 1.2mm; vertical-align: -0.3mm; }
+
+/* Heatmap: one hue, five steps, the number in every cell. */
+.heatmap {
+  display: grid; gap: 0.6mm; margin: 2mm 0;
+  font-size: 7.2pt; font-variant-numeric: tabular-nums;
+}
+.heatmap .hm-head {
+  font-family: var(--font-label); font-size: 6.8pt; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); padding: 0.8mm;
+}
+.heatmap .hm-cell {
+  padding: 1.8mm 0.8mm 1.2mm; text-align: center;
+  border-bottom: 1.5pt solid var(--rule);
+}
+.heat-1 { border-bottom-width: 1.5pt; border-color: var(--rule); }
+.heat-2 { border-bottom-width: 2.5pt; border-color: var(--color-cold-gray-300); }
+.heat-3 { border-bottom-width: 3.5pt; border-color: var(--accent-300); }
+.heat-4 { border-bottom-width: 4.5pt; border-color: var(--accent-500); }
+.heat-5 { border-bottom-width: 6pt; border-color: var(--accent-700); font-weight: 700; color: var(--accent-800); }
+
+/* Comparison matrix: a filled, half or hollow mark plus a literal label. */
+table.matrix td { text-align: center; vertical-align: middle; }
+table.matrix td:first-child, table.matrix th:first-child { text-align: left; }
+.mark {
+  display: inline-block; width: 2.6mm; height: 2.6mm;
+  border: 0.6pt solid currentColor; vertical-align: -0.45mm;
+}
+.mark.is-full { background: currentColor; }
+.mark.is-half { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.mark.is-empty { background: transparent; }
+
+/* Bullet row: measure, target and three background ranges of one hue. */
+.bullet { display: flex; flex-direction: column; gap: 2mm; }
+.bullet .chart-row { grid-template-columns: 36mm minmax(0, 1fr) 14mm; }
+.bullet-track { position: relative; display: flex; height: 3.4mm; }
+.bullet-track i { display: block; height: 100%; }
+.bullet-measure { position: absolute; left: 0; top: 0; height: 100%; background: var(--ink); }
+.bullet-target { position: absolute; top: -1mm; height: calc(100% + 2mm); width: 0.75pt; background: var(--ink); z-index: 1; }
+
+/* Quadrant: two axes, four zones, placed items. A schematic, not a scatter. */
+.quadrant {
+  position: relative; aspect-ratio: 1; max-width: 118mm;
+  margin: 4mm 0 8mm; border-left: 0.75pt solid var(--ink);
+  border-bottom: 0.75pt solid var(--ink);
+}
+.quadrant::before, .quadrant::after {
+  content: ""; position: absolute; background: var(--rule-strong);
+}
+.quadrant::before { left: 0; right: 0; top: 50%; height: 0.4pt; }
+.quadrant::after { top: 0; bottom: 0; left: 50%; width: 0.4pt; }
+.quadrant .q-zone {
+  position: absolute; font-size: 6.6pt; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+}
+.quadrant .q-item {
+  position: absolute; left: var(--x); bottom: var(--y);
+  transform: translate(-50%, -50%);
+  font-size: 7.6pt; text-align: center; line-height: 1.2;
+}
+.quadrant .q-item::before {
+  content: ""; display: block; width: 2mm; height: 2mm; margin: 0 auto 1mm;
+  border-radius: 50%; background: var(--accent);
+}
+.quadrant .q-item.is-context::before { background: var(--color-cold-gray-400); }
+
+/* Layer stack: responsibility boundaries as strata, never 3D. */
+.layers { border-top: 0.8pt solid var(--ink); margin: 4mm 0 6mm; }
+.layer {
+  display: grid; grid-template-columns: 32mm minmax(0, 1fr) 44mm;
+  gap: 4mm; padding: 2.4mm 2mm; border-bottom: 0.4pt solid var(--rule);
+  font-size: 8.4pt; line-height: 1.35;
+}
+.layer:nth-child(odd) { background: var(--tint); }
+.layer b { font-weight: 600; }
+.layer span { color: var(--soft); }
+.layer em { font-style: normal; font-size: 7.6pt; color: var(--muted); }
+
+/* Numbered callouts for an annotated figure. */
+.key-list { display: grid; grid-template-columns: 5mm minmax(0, 1fr); gap: 1.4mm 2mm; margin: 3mm 0; font-size: 8pt; }
+.key-n {
+  display: inline-grid; place-content: center; width: 4.4mm; height: 4.4mm;
+  border: 0.5pt solid var(--ink); border-radius: 50%;
+  font-family: var(--font-label); font-size: 6.6pt; font-weight: 600;
+}
 
 /* -------------------------------------------------------------- tables --- */
 
@@ -284,12 +935,13 @@ img { max-width: 100%; }
 table { width: 100%; table-layout: auto; border-collapse: collapse; font-size: 9pt; margin: 4mm 0 5mm; }
 /* A long table repeats its head and never leaves it stranded at a page foot. */
 thead { display: table-header-group; break-after: avoid; }
-caption { caption-side: top; text-align: left; font-size: var(--note-size); color: var(--muted); padding-bottom: 2mm; }
+caption { caption-side: top; text-align: left; font-size: var(--caption-size); color: var(--muted); padding-bottom: 2mm; }
 th, td { text-align: left; padding: 2.1mm 2mm; border-bottom: 0.3pt solid var(--rule); vertical-align: top; }
 /* The identifying column — names, labels, categories — carries the weight. */
 th:first-child, td:first-child { font-weight: 600; }
 thead th {
-  font-weight: 600; font-size: 7.4pt; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: var(--font-label); font-weight: 600; font-size: 7.4pt;
+  letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--soft); border-bottom: 0.7pt solid var(--ink);
 }
 tbody tr:last-child td { border-bottom: none; }
@@ -304,39 +956,40 @@ tbody tr:last-child td { border-bottom: none; }
    one that reaches 4.5:1. */
 .callout {
   break-inside: avoid;
-  margin: 5mm 0; padding: 3mm 0 3mm 5mm;
-  border-left: 1.2pt solid var(--color-blue-600, #007ebc);
-  background: var(--color-blue-50, #d9f1ff);
+  margin: 5mm 0; padding: 2mm 0 2mm 4mm;
+  border-left: 1.6pt solid var(--color-blue-700);
+  background: transparent;
 }
 .callout p { margin: 0; }
 .callout-label {
+  font-family: var(--font-label);
   font-size: 7.2pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--color-blue-600, #007ebc); margin-bottom: 1.2mm !important;
+  color: var(--color-blue-700); margin-bottom: 1.2mm !important;
 }
 .callout-tip {
-  border-left-width: 1.6pt;
-  border-left-color: var(--color-green-600, #6ab925);
-  background: var(--color-green-50, #e9ffdb);
+  border-left-width: 2pt;
+  border-left-color: var(--color-green-800);
 }
-.callout-tip .callout-label { color: var(--color-green-600, #6ab925); }
+.callout-tip .callout-label { color: var(--color-green-800); }
 .callout-warning, .callout-danger {
-  border-left-width: 2.4pt;
-  border-left-color: var(--color-orange-600, #ca6d00);
-  background: var(--color-orange-50, #ffe9cf);
+  border-left-width: 2.8pt;
+  border-left-color: var(--color-orange-800);
 }
-.callout-warning .callout-label, .callout-danger .callout-label { color: var(--color-orange-600, #ca6d00); }
+.callout-warning .callout-label, .callout-danger .callout-label { color: var(--color-orange-800); }
 .callout-takeaway {
-  border-left-width: 1.6pt;
-  border-left-color: var(--color-indigo-600, #5b67a6);
-  background: var(--color-indigo-50, #dee9f9);
+  border-left-width: 2pt;
+  border-left-color: var(--color-indigo-700);
 }
-.callout-takeaway .callout-label { color: var(--color-indigo-600, #5b67a6); }
+.callout-takeaway .callout-label { color: var(--color-indigo-700); }
 
 /* ---------------------------------------------------------- components --- */
 
 .stats { display: flex; gap: 8mm; margin: 6mm 0; break-inside: avoid; }
 .stat { flex: 1; border-top: 1.2pt solid var(--ink); padding-top: 2.5mm; }
-.stat b { display: block; font-size: 20pt; line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; }
+.stat b {
+  display: block; font-family: var(--font-display); font-size: 20pt;
+  line-height: 1.05; font-weight: var(--display-weight); letter-spacing: -0.02em;
+}
 .stat span { display: block; margin-top: 1.5mm; font-size: var(--note-size); color: var(--soft); }
 
 .bars { margin: 6mm 0; break-inside: avoid; }
@@ -346,7 +999,7 @@ tbody tr:last-child td { border-bottom: none; }
   align-items: center; gap: 4mm;
   padding: 1.6mm 0; border-bottom: 0.3pt solid var(--rule); font-size: 8.6pt;
 }
-.bar-row .track { display: block; height: 1.6mm; background: var(--color-cold-gray-100, #d5d8dd); }
+.bar-row .track { display: block; height: 1.6mm; background: var(--rule); }
 .bar-row .track i { display: block; height: 100%; background: var(--accent); }
 .bar-row b {
   text-align: right; white-space: nowrap;
@@ -355,7 +1008,7 @@ tbody tr:last-child td { border-bottom: none; }
 
 .swatches { display: flex; gap: 4mm; margin: 6mm 0; break-inside: avoid; }
 .swatch-item { flex: 1; }
-.swatch { height: 22mm; display: flex; align-items: flex-end; padding: 2mm; font-size: 7pt; font-family: "Document Mono", monospace; color: var(--ink); }
+.swatch { height: 22mm; display: flex; align-items: flex-end; padding: 2mm; font-size: 7pt; font-family: var(--font-mono); color: var(--ink); }
 .swatch.on-dark { color: #ffffff; }
 .swatch-name { margin-top: 2mm; font-size: 8.6pt; font-weight: 600; }
 .swatch-role { font-size: 7.6pt; color: var(--muted); }
@@ -363,13 +1016,14 @@ tbody tr:last-child td { border-bottom: none; }
 .pullquote {
   margin: 8mm 0; padding: 0 0 0 6mm;
   border-left: 2pt solid var(--accent);
+  font-family: var(--font-lead);
   font-size: 15pt; line-height: 1.3; letter-spacing: -0.01em;
   color: var(--ink); break-inside: avoid;
 }
 
 .specimen { display: flex; align-items: baseline; gap: 6mm; margin: 6mm 0 2mm; }
-.specimen-glyph { font-size: 64pt; line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
-.specimen-family { font-size: 8pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.specimen-glyph { font-family: var(--font-display); font-size: 64pt; line-height: 1; font-weight: var(--display-weight); letter-spacing: -0.03em; }
+.specimen-family { font-family: var(--font-label); font-size: 8pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .note { font-size: var(--note-size); color: var(--soft); }
 
 /* ------------------------------------------------------------ footnotes --- */

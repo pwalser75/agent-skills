@@ -1,0 +1,22 @@
+/* Showcase composition — only what is specific to this document.
+   Tokens, type scale and components come from base.css and the theme. */
+
+/* The cover band is a little taller here: the title is three lines. */
+.cover--band .band { --band-h: 55%; }
+
+/* The contents page carries a short lead and two lists below the entries. */
+.toc .lead { max-width: 56ch; margin-bottom: 8mm; }
+.toc ol { margin-bottom: 2mm; }
+.toc .figure-panels ul { margin-bottom: 0; }
+
+/* The divider's numeral is the composition; the title stays small. */
+#form .divider-title { max-width: 150mm; }
+
+/* A little more air between the charts than the default. */
+#charts .chart { margin: 7mm 0; }
+
+/* The layer stack is a coda, not a second section. */
+#systems .layers { margin-top: 2mm; }
+
+/* The facts page ends with a note; keep it close to the tags. */
+#facts .callout { margin-top: 7mm; }

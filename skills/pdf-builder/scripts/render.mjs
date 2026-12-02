@@ -8,26 +8,28 @@
  * references/; this file only wires them to VFM.
  *
  *   node scripts/render.mjs report.md -o report.pdf --theme editorial
- *   node scripts/render.mjs brief.md --theme swiss --accent "#2f6b4f"
+ *   node scripts/render.mjs brief.md --theme ink --accent "#183a5b"
  *   node scripts/render.mjs guide.md -o guide.pdf --touch   # bleed + crop marks
  */
 
-import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readFileSync, readdirSync, rmSync, watchFile, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { spawn } from "node:child_process";
 
-import { assertInPalette, paletteCss } from "./palette.mjs";
-import { fontCss, resolveFont } from "./fonts.mjs";
+import { auditTheme, colorsCss } from "./colors.mjs";
+import { fontCss, resolveFonts, stageFonts, themePacks } from "./fonts.mjs";
 import { runVivliostyle } from "./engine.mjs";
+import { paperCss, paperGeometry } from "./paper.mjs";
 
 const SKILL = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const THEMES = join(SKILL, "design-system", "themes");
-const DEFAULT_THEME = "swiss";
+const DEFAULT_THEME = "ink";
 
 /* ------------------------------------------------------------------ args */
 
 function parseArgs(argv) {
-  const opts = { theme: null, output: null, accent: null, paper: null, browser: null, font: null, fontDir: null, offline: false, touch: false, toc: false, help: false };
+  const opts = { theme: null, output: null, accent: null, paper: null, orientation: null, browser: null, font: null, fontDir: null, offline: false, touch: false, toc: false, watch: false, help: false };
   const rest = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -36,12 +38,14 @@ function parseArgs(argv) {
     else if (a === "--theme" || a === "--style") opts.theme = argv[++i];
     else if (a === "--accent") opts.accent = argv[++i];
     else if (a === "--paper") opts.paper = argv[++i];
+    else if (a === "--orientation") opts.orientation = argv[++i];
     else if (a === "--browser") opts.browser = argv[++i];
-    else if (a === "--font") opts.font = argv[++i];
+    else if (a === "--font" || a === "--font-pack") opts.font = argv[++i];
     else if (a === "--font-dir") opts.fontDir = argv[++i];
     else if (a === "--offline") opts.offline = true;
     else if (a === "--touch") opts.touch = true;
     else if (a === "--toc") opts.toc = true;
+    else if (a === "--watch") opts.watch = true;
     else rest.push(a);
   }
   return { opts, input: rest[0] };
@@ -127,6 +131,40 @@ function directive(kind, lines) {
           `<div class="swatch-name">${inline(r[1])}</div><div class="swatch-role">${inline(r[2])}</div></div>`,
       );
     return `<div class="swatches">${sw.join("")}</div>`;
+  }
+  if (kind === "spec" || kind === "facts") {
+    // Groups start with "Group: Name"; each row is "Label | Value".
+    const groups = [];
+    let current = { name: null, rows: [] };
+    for (const line of body) {
+      const heading = /^(?:group|section)\s*:\s*(.+)$/i.exec(line);
+      if (heading) {
+        if (current.name || current.rows.length) groups.push(current);
+        current = { name: heading[1], rows: [] };
+      } else {
+        const cells = line.split("|");
+        if (cells.length >= 2) current.rows.push(cells);
+      }
+    }
+    if (current.name || current.rows.length) groups.push(current);
+    return (
+      `<div class="spec-sheet">` +
+      groups
+        .map(
+          (group) =>
+            `<section class="spec-group">${group.name ? `<h3>${inline(group.name)}</h3>` : ""}<dl>` +
+            group.rows
+              .map(
+                (r) =>
+                  `<div class="spec-row"><dt>${inline(r[0])}</dt>` +
+                  `<dd>${inline(r.slice(1).join(" | "))}</dd></div>`,
+              )
+              .join("") +
+            `</dl></section>`,
+        )
+        .join("") +
+      `</div>`
+    );
   }
   if (kind === "specimen") {
     const [glyph = "Aa", family = "", ...note] = body;
@@ -226,7 +264,7 @@ function vfmHeader(meta) {
 
 /* ------------------------------------------------------------------ build */
 
-function css(theme, accent, font, fontDirRel) {
+function css(theme, accent, font, fontDirRel, geometry) {
   const base = readFileSync(join(SKILL, "design-system", "base.css"), "utf8");
   const themePath = join(THEMES, theme, "theme.css");
   const themeCss = existsSync(themePath) ? readFileSync(themePath, "utf8") : "";
@@ -234,20 +272,22 @@ function css(theme, accent, font, fontDirRel) {
   // file:// fonts as Type 3; same-origin TTFs stay CID TrueType.
   const localise = (s) => s.replaceAll("__SKILL_ROOT__", pathToFileURL(SKILL).href);
   let text =
-    paletteCss() + "\n" + fontCss(font, fontDirRel + "/") + "\n" +
+    colorsCss() + "\n" + fontCss(font, fontDirRel + "/") + "\n" +
     localise(base) + "\n" + localise(themeCss);
   if (accent) text += `\n:root { --accent: ${accent}; }\n`;
-  assertInPalette(text, `theme ${theme}`);
+  text += `\n${paperCss(geometry)}\n`;
+  const audit = auditTheme(text);
+  for (const warning of audit.warnings) console.warn(`colour: ${warning}`);
   return text;
 }
 
-async function main() {
-  const { opts, input } = parseArgs(process.argv.slice(2));
+async function runOnce(argv) {
+  const { opts, input } = parseArgs(argv);
   if (opts.help || !input) {
     process.stdout.write(
       `usage: render.mjs <input.md> [-o out.pdf] [--theme name] [--accent #hex]\n` +
-        `                  [--paper A4] [--browser /path/to/chrome] [--font fira|--font-dir DIR]\n` +
-        `                  [--offline] [--toc] [--touch] [--help]\n\n` +
+        `                  [--paper A4] [--browser /path/to/chrome] [--font-pack fira,serif]\n` +
+        `                  [--font-dir DIR] [--offline] [--toc] [--touch] [--watch] [--help]\n\n` +
         `themes: ${themes().map((t) => (t === DEFAULT_THEME ? `${t} (default)` : t)).join(", ")}\n`,
     );
     process.exit(opts.help ? 0 : 2);
@@ -277,28 +317,32 @@ async function main() {
   const chrome = hasCover ? cover(meta) : wantsToc && headings.length ? toc(headings) : masthead(meta);
 
   const output = resolve(opts.output || src.replace(/\.md$/i, "") + ".pdf");
-  const paper = meta.paper || opts.paper || "A4";
+  const geometry = paperGeometry(
+    meta.paper || opts.paper || "A4",
+    opts.orientation || meta.orientation,
+  );
 
   // VFM resolves relative assets from the Markdown file, so the expanded
   // source must live beside the original.
   const dir = dirname(src);
   const stem = basename(src, ".md");
-  const tmpMd = join(dir, `.build-${stem}.md`);
-  const tmpCss = join(dir, `.build-${stem}.css`);
-  const fontDirName = `.build-${stem}-fonts`;
+  const tmpMd = join(dir, `.build-${stem}-${process.pid}.md`);
+  const tmpCss = join(dir, `.build-${stem}-${process.pid}.css`);
+  const fontDirName = `.build-${stem}-${process.pid}-fonts`;
   const fontDir = join(dir, fontDirName);
 
-  const font = await resolveFont({
-    name: opts.font || meta.font || "fira",
-    dir: opts.fontDir || null,
-    offline: opts.offline,
-  });
+  const packs = opts.font
+    ? String(opts.font).split(",")
+    : meta.font
+      ? String(meta.font).split(",")
+      : (await themePacks(join(THEMES, theme))) ?? ["fira"];
+  const font = await resolveFonts({ packs, dir: opts.fontDir || null, offline: opts.offline });
   for (const warning of font.warnings) console.warn(`font: ${warning}`);
   // Copy the resolved faces beside the document so they share its origin.
-  cpSync(font.dir, fontDir, { recursive: true });
+  stageFonts(font, fontDir);
 
   writeFileSync(tmpMd, vfmHeader(meta) + chrome + markdown, "utf8");
-  writeFileSync(tmpCss, css(theme, opts.accent || meta.accent || null, font, fontDirName), "utf8");
+  writeFileSync(tmpCss, css(theme, opts.accent || meta.accent || null, font, fontDirName, geometry), "utf8");
 
   const args = [
     "build",
@@ -308,16 +352,15 @@ async function main() {
     "--style",
     tmpCss,
     "-s",
-    paper,
+    geometry.cli,
     "--title",
     meta.title || basename(src, ".md"),
-    "--author",
-    meta.author || "",
     "--language",
     meta.lang || meta.language || "en",
     "--log-level",
     "info",
   ];
+  if (meta.author) args.push("--author", meta.author);
   if (opts.touch || truthy(meta.bleed)) args.push("-m", "--bleed", meta.bleed || "3mm");
   if (opts.browser || meta.browser) args.push("--executable-browser", opts.browser || meta.browser);
 
@@ -331,7 +374,42 @@ async function main() {
     rmSync(fontDir, { recursive: true, force: true });
   }
 
-  console.log(`\n${output}\ntheme: ${theme} · paper: ${paper}${wantsToc ? " · toc" : ""}`);
+  console.log(
+    `\n${output}\ntheme: ${theme} · paper: ${geometry.name} ${geometry.orientation}` +
+      `${wantsToc ? " · toc" : ""}`,
+  );
+}
+
+async function main() {
+  const argv = process.argv.slice(2);
+  const watch = argv.includes("--watch");
+  const clean = argv.filter((a) => a !== "--watch");
+  await runOnce(clean);
+
+  if (!watch) return;
+  const { input } = parseArgs(clean);
+  if (!input || input === "-") return;
+  const src = resolve(input);
+  const dir = dirname(src);
+  let timer = null;
+  const rebuild = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      console.log(`\n— rebuilt from ${basename(src)} —`);
+      const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...clean], {
+        stdio: "inherit",
+      });
+      child.on("close", (code) => {
+        if (code !== 0) console.error(`build exited ${code}`);
+      });
+    }, 350);
+  };
+  const assets = readdirSync(dir, { withFileTypes: true })
+    .filter((d) => d.isFile() && /\.(png|jpe?g|svg|webp|gif)$/i.test(d.name))
+    .map((d) => join(dir, d.name));
+  for (const file of [src, ...assets]) watchFile(file, { interval: 300 }, rebuild);
+  console.log(`watching ${basename(src)}${assets.length ? ` and ${assets.length} image(s)` : ""} — Ctrl-C to stop`);
+  process.on("SIGINT", () => process.exit(0));
 }
 
 main().catch((err) => {

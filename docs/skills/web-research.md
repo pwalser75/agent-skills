@@ -27,6 +27,19 @@ It should **not** fire for: reading files in a repository, recalling something f
 conversation, or a task with a fixed procedure. If it fires on those, the description
 has become too greedy.
 
+## Modes
+
+The mode decides the search plan:
+
+| Mode | Use when | Shape |
+| --- | --- | --- |
+| Landscape discovery | You need the map | Broad queries, one aspect table |
+| Focused investigation | One mechanism must be answered | Narrow queries, claim notes |
+| Primary-source tracing | A secondary source asserts something you must rely on | Follow citations to the document |
+| Comparative research | A vs B, or several options | Same criteria, equivalent versions |
+| Verification | A claim needs corroboration, or two sources conflict | Search for disconfirming evidence |
+| Temporal research | Something changed, or recency matters | Explicit dates and versions |
+
 ## How to use it
 
 You rarely invoke it explicitly — the harness advertises it and a capable agent loads
@@ -58,7 +71,11 @@ Notes, not prose:
 **Conflicts.** ...
 **Gaps.** ...
 **Raw excerpt.** <exact passage + URL + access date + locator>
+**Search log.** queries that worked, what changed, dead ends
 ```
+
+A delegated sub-question also returns its scope, relationships to other aspects, and
+access limitations, so the parent can file the note without asking a second time.
 
 Plus a search log per round — the queries that worked, what changed, and the dead ends —
 which is the cheapest possible gift to the next session.
@@ -85,7 +102,7 @@ no source published.
 | --- | --- |
 | `skills/web-research/SKILL.md` | Always, when the skill loads |
 | `skills/web-research/references/search-strategy.md` | When searching returns noise or nothing |
-| `skills/web-research/references/source-grading.md` | When a claim matters and you must weigh a source |
+| `skills/source-evaluation/SKILL.md` | When a claim matters and you must weigh a source |
 
 ## Limitations
 

@@ -13,10 +13,11 @@ headless by another agent with a self-contained brief.
 
 - **[`researcher`](docs/agents/researcher.md)**
   A research partner for a whole topic, not a search box. It interviews you about
-  scope, maps the field, researches the aspects you pick in up to ten cited rounds, and
-  leaves a reusable knowledge base — then turns that base into a PDF guide, cheat sheet
-  or slide deck. Use it to investigate or compare a topic, build a knowledge base you
-  will extend over weeks, or produce a sourced document for a team.
+  scope, writes a plan, maps the field, researches the aspects you pick in cited rounds,
+  synthesizes across them, addresses the gaps that matter, and leaves a reusable
+  knowledge base with a resumable checkpoint — then turns that base into a PDF guide,
+  cheat sheet or slide deck. Use it to investigate or compare a topic, build a knowledge
+  base you will extend over weeks, or produce a sourced document for a team.
 - **[`agent-builder`](docs/agents/agent-builder.md)**
   The maintainer for this collection. It turns "I want an agent that does X" into a
   reviewed, documented, validated addition: it interviews you, chooses the mechanism
@@ -46,20 +47,44 @@ asks you questions, writes files or spawns further agents, so several can run at
 
 ## Skills
 
+Research, in the order the work happens:
+
+- **[`research-planning`](docs/skills/research-planning.md)**
+  Scopes the request before any search: aspects, question mapping, depth, boundaries,
+  assumptions and completion criteria, written to `process/plan.md`.
 - **[`web-research`](docs/skills/web-research.md)**
-  Turns a question into cited evidence: search strategy, source grading,
-  multi-source weighting, iterative rounds, conflict resolution, note format.
+  Turns a question into cited evidence: research modes, search strategy, iterative
+  rounds, budgets, subagent work packages and the note format.
+- **[`source-evaluation`](docs/skills/source-evaluation.md)**
+  Grades the claim, not the site: authority, freshness, independence, corroboration,
+  conflict handling and the A–D scale.
+- **[`knowledge-synthesis`](docs/skills/knowledge-synthesis.md)**
+  Turns findings into one explanation: terminology, deduplication, fact vs inference,
+  relationships, trade-offs and preserved disagreements.
 - **[`knowledge-base`](docs/skills/knowledge-base.md)**
-  Defines how research is stored so it survives: topic intake index, knowledge-base
-  index, source notes, provenance, open questions, retirement of disproven claims.
+  Defines how research is stored so it survives: intake record, plan, round reports,
+  source notes, raw excerpts, two indexes, provenance, resumable state.
+- **[`knowledge-gap-analysis`](docs/skills/knowledge-gap-analysis.md)**
+  Judges completeness: coverage, evidence, confidence, freshness, and whether another
+  round has enough expected value to justify its cost.
 - **[`research-outputs`](docs/skills/research-outputs.md)**
   Turns a knowledge base into a beginner guide, professional guide, slide deck or
   cheat sheet, and runs an independent review before delivery.
+
+Output and collection:
+
 - **[`pdf-builder`](docs/skills/pdf-builder.md)**
-  Creates magazine-grade PDFs with HTML/CSS paged media and Vivliostyle — a
-  Fira-based design system with three themes, four page templates, a specimen,
-  running heads, footnotes, bookmarks, palette enforcement and a print
-  preflight.
+  Creates magazine-grade PDFs with HTML/CSS paged media — a print design system
+  with six themes and an ink-navy house default (Lato default, Fira technical, Spectral display), six
+  templates (`report`, `brief`, `guide`, `cheatsheet`, `documentation`, `book`), a
+  white office-print cover (band/split press-only), charts, diagrams, fact
+  sheets, running heads, footnotes and bookmarks. It is designed for ordinary
+  laser/inkjet paper — no full-bleed, an under-20% ink budget per sheet — with
+  per-sheet ink/edge checks. Colour is OKLCH with a contrast audit;
+  A4 is the default, with A5, Letter, landscape and 16:9. It lints layout,
+  reports every sheet and runs print preflight; renders with Vivliostyle or
+  plain Chromium. Ships a nine-page showcase, a component specimen and a
+  catalogue of print devices.
 - **[`presentation-builder`](docs/skills/presentation-builder.md)**
   Renders a Markdown outline to a modern 16:9 deck as PowerPoint or PDF, with
   speaker notes, images, and a restrained visual system.

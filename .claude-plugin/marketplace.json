@@ -11,8 +11,8 @@
     {
       "name": "agent-skills",
       "source": "./",
-      "description": "A research agent that scopes the topic with you, researches within a depth budget, keeps a provisional answer and status checkpoint, and produces reviewed PDF guides, cheat sheets or PowerPoint decks.",
-      "version": "2.0.0"
+      "description": "A research agent that plans the work, grades the evidence, synthesizes across aspects, closes the gaps that matter, and produces reviewed PDF guides, cheat sheets or PowerPoint decks.",
+      "version": "2.7.0"
     }
   ]
 }

@@ -57,10 +57,17 @@ Direct questions it answers well:
 research/<topic-slug>/
 ├── index.md                  request, scope, aspects, reference material, decisions
 ├── STATUS.md                 state, round, sources, next step
-├── run.json                  rounds, sources, grades, budget, status
-├── knowledge-base/
+├── run.json                  state, answer, budget, rounds, grades, open gaps
+├── process/                  plan, round reports, decision log
+│   ├── plan.md
+│   ├── round-01-overview.md
+│   ├── round-02-aspects.md
+│   ├── round-03-cross-cutting.md
+│   ├── round-04-gap-follow-up.md
+│   └── research-log.md
+├── knowledge-base/           product: the maintained knowledge
 │   ├── index.md              the answer: draft after Round 1, rewritten last
-│   ├── questions.md          must-answer, round log, dead ends
+│   ├── questions.md          must-answer, round index, dead ends
 │   ├── <aspect>.md           synthesis per deep aspect
 │   ├── sources/
 │   │   ├── index.md          source register: publisher, grade, date
@@ -75,6 +82,13 @@ research/<topic-slug>/
 - Two independent sources per must-answer question, four maximum; 8–12 sources for a
   `standard` run. The third source is worth opening only when it contradicts, adds a
   number, or is more authoritative.
+- `process/plan.md` holds the aspects and completion criteria; `process/` is
+  the chronological process record and `knowledge-base/` is the current knowledge. Do not
+  let either become a copy of the other.
+- Artifact count is proportional to the answer. At `quick` depth that is the plan, one or
+  two round reports, the two indexes, `questions.md`, the source notes and the
+  checkpoint. Aspect documents are written only when a slice has its own contested
+  argument or the index would exceed its readability budget.
 - `knowledge-base/index.md` is **800–1,500 words** of complete sentences, with a 3–5
   sentence **Bottom line** and at most two citations per sentence. Dense tables belong in
   aspect notes.
@@ -94,8 +108,10 @@ research/<topic-slug>/
 | `skills/knowledge-base/templates/note.md` | Ingesting a source |
 | `skills/knowledge-base/templates/aspect.md` | Writing an aspect synthesis |
 | `skills/knowledge-base/templates/kb-index.md` | Writing the KB index |
+| `skills/knowledge-base/templates/round.md` | Writing a round report |
+| `skills/knowledge-base/templates/research-log.md` | Recording a decision or change |
 | `skills/knowledge-base/templates/status.md` | Updating the run checkpoint |
-| `skills/knowledge-base/templates/run.json` | Writing the run summary |
+| `skills/knowledge-base/templates/run.json` | Writing the machine-readable state |
 
 ## Migrating an older topic
 

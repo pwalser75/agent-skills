@@ -1,14 +1,30 @@
 {
   "topic": "example-topic",
-  "status": "partial",
+  "state": "researching",
+  "answer": "draft",
   "budget": "standard",
-  "rounds": 3,
-  "sources": 12,
+  "created": "2026-11-01",
+  "updated": "2026-11-28",
+  "rounds_planned": 5,
+  "rounds_completed": 2,
+  "sources": 8,
+  "hosts": 7,
+  "elapsed_minutes": 24,
   "grades": {
-    "A": 6,
-    "B": 5,
+    "A": 4,
+    "B": 3,
     "C": 1,
     "D": 0
   },
-  "updated": "2026-11-28"
+  "aspects": {
+    "planned": ["enforcement-practice", "market-size"],
+    "completed": ["enforcement-practice"]
+  },
+  "questions": [
+    {"id": "Q1", "status": "answered", "answer": "knowledge-base/index.md#1-must-answer-question"},
+    {"id": "Q2", "status": "open", "answer": null}
+  ],
+  "open_gaps": ["Enforcement practice before 2026 has no public evidence."],
+  "limitations": ["Vendor pricing is list price, not negotiated."],
+  "documents": ["knowledge-base/index.md", "knowledge-base/enforcement-practice.md"]
 }

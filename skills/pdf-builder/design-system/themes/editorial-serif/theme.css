@@ -1,0 +1,59 @@
+/* editorial-serif — the editorial voice with a display serif.
+   Lato body, high-contrast serif on titles, one rust accent, navy headings.
+   White paper by default: office print first. Token overrides only. */
+
+:root {
+  /* White paper. A warm stock tint is a press-only simulation. */
+  /* Office print first: paper is white. A warm stock is a press decision,
+     simulated only in the press profile. */
+  --paper: #ffffff;
+  --surface: var(--color-paper-100);
+  --tint: var(--color-paper-100);
+  --ink: var(--color-warm-gray-900);
+  --soft: var(--color-warm-gray-800);
+  --muted: var(--color-warm-gray-700);
+  --rule: var(--color-warm-gray-200);
+  --rule-strong: var(--color-warm-gray-400);
+
+  /* One accent ramp; the heading ink is a second, darker voice. */
+  --accent-50: var(--color-orange-50);
+  --accent-100: var(--color-orange-100);
+  --accent-200: var(--color-orange-200);
+  --accent-300: var(--color-orange-300);
+  --accent-400: var(--color-orange-400);
+  --accent-500: var(--color-orange-500);
+  --accent-600: var(--color-orange-600);
+  --accent-700: var(--color-orange-700);
+  --accent-800: var(--color-orange-800);
+  --accent-900: var(--color-orange-900);
+  --accent: var(--color-orange-700);
+  --on-accent: #ffffff;
+  --heading-ink: var(--color-petrol-900);
+
+  /* Serif on display, sans on text. The serif pack is downloaded only for
+     themes that declare it in theme.json. */
+  --font-display: "Document Serif", "Document Sans", serif;
+  --font-lead: var(--font-display);
+  --display-weight: 400;
+  --h2-weight: 500;
+
+  --body: 10pt;
+  --leading: 1.55;
+  --measure: 64ch;
+  --h1: 40pt;
+  --h2: 18pt;
+  --h3: 13.5pt;
+  --lead: 13pt;
+  --cover-title: 70pt;
+  --mx: 24mm;
+  --my: 26mm;
+  --mb: 20mm;
+
+  --cover-bg: var(--paper);
+  --cover-ink: var(--color-petrol-900);
+  --cover-muted: var(--accent);
+  --band-bg: var(--color-petrol-900);
+  --band-ink: #ffffff;
+  --band-muted: var(--color-petrol-200);
+  --band-accent: var(--color-orange-300);
+}

@@ -1,10 +1,13 @@
 {
   "name": "Editorial",
-  "version": "2.0.0",
+  "version": "3.1.0",
   "status": "approved",
   "renderer": "vivliostyle",
   "paper": "A4",
-  "body_font": "Fira Sans",
+  "body_font": "Lato",
   "mono_font": "Fira Mono",
-  "notes": "Token overrides only; structure lives in design-system/base.css."
+  "notes": "Token overrides only; structure lives in design-system/base.css. Title page is white with the theme accent: the house default, unless the brief asks for a colour or image cover.",
+  "font_packs": [
+    "lato"
+  ]
 }

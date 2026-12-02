@@ -86,9 +86,10 @@ python3 -m venv .venv
 .venv/bin/pip install -r skills/presentation-builder/scripts/requirements.txt
 ```
 
-`pdf-builder` ships no font files: its first build downloads the Fira pack into
-`~/.cache/pdf-builder/fonts` (checksum-verified) and embeds subsets, so it needs no
-installed font but does need network once. PDF decks from `presentation-builder`
+`pdf-builder` ships no font files: its first build downloads the Lato pack (with
+Fira Mono) into `~/.cache/pdf-builder/fonts` (checksum-verified) and embeds
+subsets, so it needs no installed font but does need network once. Serif themes
+also fetch Spectral. PDF decks from `presentation-builder`
 still look for a system humanist sans — **Lato** first, then Source Sans 3, Inter,
 IBM Plex Sans or Fira Sans — and fall back to Helvetica with a warning.
 
@@ -119,8 +120,12 @@ IBM Plex Sans or Fira Sans — and fall back to Helvetica with a warning.
 │   ├── opencode/              # rendered, do not edit
 │   └── claude/                # rendered, do not edit
 ├── skills/
+│   ├── research-planning/
 │   ├── web-research/
+│   ├── source-evaluation/
+│   ├── knowledge-synthesis/
 │   ├── knowledge-base/
+│   ├── knowledge-gap-analysis/
 │   ├── research-outputs/
 │   ├── pdf-builder/
 │   ├── presentation-builder/

@@ -1,20 +1,34 @@
 /* editorial — warm accent, generous margins, cover-led.
    Token overrides only; structure lives in ../base.css, colour in
-   references/color-palette.css. */
+   references/colors.css. */
 
 :root {
+  --accent-50: var(--color-red-50);
+  --accent-100: var(--color-red-100);
+  --accent-200: var(--color-red-200);
+  --accent-300: var(--color-red-300);
+  --accent-400: var(--color-red-400);
+  --accent-500: var(--color-red-500);
+  --accent-600: var(--color-red-600);
   --accent-700: var(--color-red-700);
   --accent-800: var(--color-red-800);
+  --accent-900: var(--color-red-900);
   --accent: var(--color-red-800);
-  --accent-paper: var(--color-red-50, #fde3dc);
+  --heading-ink: var(--color-red-800);
+  --tint: var(--color-warm-gray-50);
+
+  --display-weight: 700;
+  --h2-weight: 600;
 
   --body: 10pt;
   --leading: 1.55;
   --mx: 22mm;
   --my: 26mm;
 
-  --cover-bg: var(--color-cold-gray-900, #161b22);
-  --cover-ink: #ffffff;
-  --cover-muted: var(--color-warm-gray-300, #bfb6aa);
+  --cover-bg: #ffffff;
+  --cover-ink: var(--color-red-800);
+  --cover-muted: var(--color-red-700);
   --cover-title: 58pt;
+  --band-bg: var(--color-red-800);
+  --band-muted: var(--color-red-100);
 }

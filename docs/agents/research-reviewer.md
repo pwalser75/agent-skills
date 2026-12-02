@@ -5,9 +5,9 @@
 ## What it is
 
 An independent reviewer for one generated research artifact. It reads the artifact, the
-knowledge base it claims to rest on, and the intake brief — then reports whether every
-load-bearing claim is supported, whether the document fits its audience, and whether the
-rendered file is intact.
+knowledge base it claims to rest on, the intake record and the research plan — then
+reports whether every load-bearing claim is supported, whether the document fits its
+audience and completion criteria, and whether the rendered file is intact.
 
 It exists because writers cannot review themselves. The context that produced a
 confident sentence is the context least able to notice that the sentence has no source.
@@ -36,6 +36,7 @@ Artifact: research/eu-ai-act/output/beginner-guide.pdf
 Source: research/eu-ai-act/output/beginner-guide.md
 Source map: research/eu-ai-act/output/beginner-guide.sources.md
 Brief: research/eu-ai-act/index.md
+Plan: research/eu-ai-act/process/plan.md
 Knowledge base: research/eu-ai-act/knowledge-base/index.md
 Audience: compliance team, no legal background
 Type: beginner guide

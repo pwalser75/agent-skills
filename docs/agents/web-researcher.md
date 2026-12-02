@@ -29,7 +29,9 @@ input — it cannot ask.
 ## How to use it
 
 From a primary agent, delegate with a self-contained brief. There is no shared
-context, so include everything:
+context, so include everything: the sub-question, the boundary, the research mode when it
+is not obvious, and the output contract. The `web-research` skill defines the modes and
+the note format; the agent supplies the judgement.
 
 ```
 Use web-researcher to answer: "What are the current EU thresholds for
@@ -51,16 +53,19 @@ A response, not files:
 
 ## Evidence
 | Claim | Source | Locator | Published | Grade | Confidence |
-| ...   | <url>  | <§>     | YYYY-MM   | primary | high     |
+| ...   | <url>  | <§>     | YYYY-MM   | A       | high     |
 
 ## Conflicts and gaps
 ## Raw excerpt
 <exact passage + URL + access date + locator>
 ## Search log
+## Scope
+## Relationships
+## Limitations
 ```
 
-One row per claim, not per source. `inference` rows carry no grade, because there is
-nothing to grade.
+One row per claim, not per source. Grades are A–D from `source-evaluation`;
+`inference` rows carry no grade, because there is nothing to grade.
 
 ## Files
 

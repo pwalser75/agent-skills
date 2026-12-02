@@ -13,7 +13,8 @@ Structure answers all three before typography gets a chance.
 
 | If the reader needs to… | Make a… | Length | Front matter |
 | --- | --- | --- | --- |
-| Decide in five minutes | One-pager / brief | 1–2 pages | Title block |
+| Decide in five minutes | One-pager | 1 page | Title block |
+| Decide in ten minutes | Brief / memo | 4–6 pages | Title and summary on page 1 |
 | Understand a problem and a recommendation | Report / whitepaper | 5–20 pages | Cover, contents, summary |
 | Approve a plan and a price | Proposal | 6–20 pages | Cover, contents, executive summary |
 | Follow a procedure | Guide / handbook | 10–40 pages | Cover, contents, bookmarks |
@@ -72,7 +73,7 @@ sections. Use the same wording as the headings. Page numbers should match the
 printed numbers. The renderer generates contents and bookmarks from H1/H2.
 
 Do not include a contents page in a two-page brief. It signals that the document is
-longer than it is.
+longer than it is. A 4–6 page brief uses one section per page and no contents.
 
 ### Executive summary
 

@@ -8,9 +8,9 @@
 <body>
 
 <section class="cover">
-  <p class="cover-kicker">Design system · v2.0 · A4</p>
-  <h1 class="cover-title">The Fira <br>Specimen</h1>
-  <p class="cover-meta">pdf-builder · Vivliostyle 11.6 · seven weights of one family</p>
+  <p class="cover-kicker">Design system · v3.0 · A4</p>
+  <h1 class="cover-title">The Page <br>Specimen</h1>
+  <p class="cover-meta">pdf-builder · Vivliostyle 11.6 · Fira Sans, Fira Mono, Spectral</p>
 </section>
 
 <nav class="toc">
@@ -20,7 +20,13 @@
     <li class="l1"><a href="#furniture">Page furniture</a></li>
     <li class="l1"><a href="#components">Components</a></li>
     <li class="l1"><a href="#data">Data</a></li>
+    <li class="l1"><a href="#charts">Charts</a></li>
+    <li class="l1"><a href="#charts-two">Matrices</a></li>
     <li class="l1"><a href="#figures">Figures</a></li>
+    <li class="l1"><a href="#diagrams">Diagrams</a></li>
+    <li class="l1"><a href="#facts">Fact sheet</a></li>
+    <li class="l1"><a href="#band">Press-only cover</a></li>
+    <li class="l1"><a href="#split">Split cover</a></li>
     <li class="l1"><a href="#delivery">Delivery</a></li>
   </ol>
 </nav>
@@ -38,9 +44,10 @@
     runs to about sixty-six characters and the type sits a little tighter.
     <strong>Semibold</strong> carries emphasis, <em>italic</em> carries asides,
     and <code>mono</code> carries anything a machine wrote.</p>
-    <p>Headings are the same family, one or two steps heavier, with tracking
-    pulled in at display sizes. There is no second typeface: hierarchy comes
-    from size, weight and space, never from a new face.</p>
+    <p>Headings may be the same family, one or two steps heavier, with tracking
+    pulled in at display sizes. A theme may also put a serif on display and keep
+    the sans for text: two voices, one hierarchy. The serif is Spectral; it is
+    downloaded only for themes that declare it.</p>
     <p>Quotation marks are curly, figures are tabular in tables, and hyphens are
     left to the engine. The page is set ragged right, because justified text at
     this measure opens rivers that no amount of tweaking closes.</p>
@@ -154,13 +161,6 @@
 }
 
 h1 { string-set: section content(); }</code></pre>
-
-  <h2>Lists</h2>
-  <ul>
-    <li>Deliver the source with the PDF; the source is the editable original.</li>
-    <li>One accent, under five percent of the page.</li>
-    <li>Hairlines instead of boxes, space instead of rules.</li>
-  </ul>
 </section>
 
 <section class="chapter" id="data">
@@ -213,8 +213,119 @@ h1 { string-set: section content(); }</code></pre>
   </div>
 </section>
 
+<section class="divider">
+  <p class="divider-label">Part two · Evidence</p>
+  <div>
+    <p class="divider-numeral">05</p>
+    <h1 class="divider-title">Numbers,<br>with a reading</h1>
+  </div>
+</section>
+
+<section class="chapter" id="charts">
+  <p class="kicker">05 — Charts</p>
+  <h1>Charts</h1>
+  <p class="lead">A chart is a table with one idea. Context is grey, the
+  reading is the accent, and the title states the finding rather than the
+  variable.</p>
+
+  <div class="chart">
+    <p class="chart-title">Bulk ingest carries two-thirds of the volume</p>
+    <p class="chart-dek">Share of weekly messages by source · n = 1.4 million</p>
+    <div class="chart-bars">
+      <div class="chart-row"><span class="label">JDBC bulk</span><span class="chart-track"><span class="chart-bar" style="width:64%"></span></span><span class="chart-val">64%</span></div>
+      <div class="chart-row"><span class="label">IBM MQ</span><span class="chart-track"><span class="chart-bar is-soft" style="width:18%"></span></span><span class="chart-val">18%</span></div>
+      <div class="chart-row"><span class="label">Kafka</span><span class="chart-track"><span class="chart-bar is-soft" style="width:12%"></span></span><span class="chart-val">12%</span></div>
+      <div class="chart-row"><span class="label">REST (dev)</span><span class="chart-track"><span class="chart-bar is-context" style="width:6%"></span></span><span class="chart-val">6%</span></div>
+    </div>
+    <p class="chart-source">Source: adapter telemetry, four weeks to 30 November 2026. Bars start at zero.</p>
+  </div>
+
+  <div class="chart">
+    <p class="chart-title">Command latency fell in every transport</p>
+    <p class="chart-dek">Median round trip, milliseconds · before and after v25</p>
+    <div class="chart-dots">
+      <div class="chart-row"><span class="label">JDBC</span><span class="chart-dot-track"><span class="chart-range" style="--from:18%;--to:61%"></span><span class="chart-dot is-context" style="--v:18%"></span><span class="chart-dot" style="--v:61%"></span></span><span class="chart-val">38 ms</span></div>
+      <div class="chart-row"><span class="label">IBM MQ</span><span class="chart-dot-track"><span class="chart-range" style="--from:32%;--to:70%"></span><span class="chart-dot is-context" style="--v:32%"></span><span class="chart-dot" style="--v:70%"></span></span><span class="chart-val">54 ms</span></div>
+      <div class="chart-row"><span class="label">Kafka</span><span class="chart-dot-track"><span class="chart-range" style="--from:26%;--to:48%"></span><span class="chart-dot is-context" style="--v:26%"></span><span class="chart-dot" style="--v:48%"></span></span><span class="chart-val">27 ms</span></div>
+    </div>
+    <p class="chart-source">Grey dot: before v25. Accent dot: after. A dot plot encodes position, so it need not start at zero.</p>
+  </div>
+
+  <div class="chart">
+    <p class="chart-title">One product, four transports</p>
+    <div class="stack">
+      <span class="is-accent" style="flex:0 0 64%">JDBC 64%</span>
+      <span class="is-tint" style="flex:0 0 18%">MQ</span>
+      <span class="is-soft" style="flex:0 0 12%">Kafka</span>
+      <span class="is-grey" style="flex:0 0 6%"></span>
+    </div>
+    <div class="stack-key">
+      <span><i class="is-accent" style="background:var(--accent-600)"></i>JDBC bulk</span>
+      <span><i style="background:var(--accent-200)"></i>IBM MQ</span>
+      <span><i style="background:var(--accent-100)"></i>Kafka</span>
+      <span><i style="background:var(--color-cold-gray-200)"></i>REST, development only</span>
+    </div>
+  </div>
+
+  <div class="chart">
+    <p class="chart-title">Two transports are inside the retry budget</p>
+    <p class="chart-dek">Retries per 1,000 messages, against a target of 90</p>
+    <div class="bullet">
+      <div class="chart-row"><span class="label">JDBC</span><span class="bullet-track"><i style="flex:0 0 33%;background:var(--color-cold-gray-100)"></i><i style="flex:0 0 34%;background:var(--color-cold-gray-200)"></i><i style="flex:0 0 33%;background:var(--color-cold-gray-300)"></i><span class="bullet-measure" style="width:62%"></span><b class="bullet-target" style="left:90%"></b></span><span class="chart-val">62</span></div>
+      <div class="chart-row"><span class="label">IBM MQ</span><span class="bullet-track"><i style="flex:0 0 33%;background:var(--color-cold-gray-100)"></i><i style="flex:0 0 34%;background:var(--color-cold-gray-200)"></i><i style="flex:0 0 33%;background:var(--color-cold-gray-300)"></i><span class="bullet-measure" style="width:84%"></span><b class="bullet-target" style="left:90%"></b></span><span class="chart-val">84</span></div>
+      <div class="chart-row"><span class="label">Kafka</span><span class="bullet-track"><i style="flex:0 0 33%;background:var(--color-cold-gray-100)"></i><i style="flex:0 0 34%;background:var(--color-cold-gray-200)"></i><i style="flex:0 0 33%;background:var(--color-cold-gray-300)"></i><span class="bullet-measure" style="width:97%"></span><b class="bullet-target" style="left:90%"></b></span><span class="chart-val">97</span></div>
+    </div>
+    <p class="chart-source">Three background ranges of one hue. The bar is the measure; the tick is the target. Darker is worse.</p>
+  </div>
+</section>
+
+<section class="chapter" id="charts-two">
+  <p class="kicker">05 — Charts, continued</p>
+  <h1>Matrices and strata</h1>
+  <p class="lead">When the question is fit rather than magnitude, use a mark,
+  a cell or a layer. Each one carries its own legend and its own reading.</p>
+
+  <div class="chart">
+    <p class="chart-title">Two cores meet every requirement; the third meets three</p>
+    <table class="matrix">
+      <caption>Table 2. Fit against the contract, by core system. Filled: native. Half: via adapter. Hollow: not supported.</caption>
+      <thead>
+        <tr><th>Requirement</th><th>Core A</th><th>Core B</th><th>Core C</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Sync events</td><td><span class="mark is-full"></span></td><td><span class="mark is-full"></span></td><td><span class="mark is-full"></span></td></tr>
+        <tr><td>Commands</td><td><span class="mark is-full"></span></td><td><span class="mark is-full"></span></td><td><span class="mark is-half"></span></td></tr>
+        <tr><td>Partitioned import</td><td><span class="mark is-full"></span></td><td><span class="mark is-half"></span></td><td><span class="mark is-empty"></span></td></tr>
+        <tr><td>Order guarantees</td><td><span class="mark is-full"></span></td><td><span class="mark is-full"></span></td><td><span class="mark is-half"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chart">
+    <p class="chart-title">Volume is concentrated in four domains</p>
+    <div class="heatmap" style="grid-template-columns: 30mm repeat(4, 1fr)">
+      <span class="hm-head"></span><span class="hm-head">Q1</span><span class="hm-head">Q2</span><span class="hm-head">Q3</span><span class="hm-head">Q4</span>
+      <span class="hm-head">Payments</span><span class="hm-cell heat-5">92</span><span class="hm-cell heat-4">71</span><span class="hm-cell heat-5">88</span><span class="hm-cell heat-5">95</span>
+      <span class="hm-head">Bookings</span><span class="hm-cell heat-4">64</span><span class="hm-cell heat-3">52</span><span class="hm-cell heat-4">68</span><span class="hm-cell heat-4">73</span>
+      <span class="hm-head">Trading</span><span class="hm-cell heat-2">28</span><span class="hm-cell heat-3">41</span><span class="hm-cell heat-2">31</span><span class="hm-cell heat-3">46</span>
+    </div>
+    <p class="chart-source">Messages per domain per quarter, index (100 = busiest cell). One hue, five steps; the number stays in every cell.</p>
+  </div>
+
+  <div class="chart">
+    <p class="chart-title">The bridge owns routing, not state</p>
+    <div class="layers">
+      <div class="layer"><b>Channels</b><span>The services a customer touches</span><em>Domain modules, apps</em></div>
+      <div class="layer"><b>Contract</b><span>Versioned events and commands</span><em>OpenAPI, XSD</em></div>
+      <div class="layer"><b>Bridge</b><span>Read, validate, route, deliver</span><em>Stateless</em></div>
+      <div class="layer"><b>Ledger</b><span>The system of record</span><em>Two vendors</em></div>
+    </div>
+    <p class="chart-source">A layer stack shows responsibility, not call order. Depth is a tint ladder, never a shadow.</p>
+  </div>
+</section>
+
 <section class="chapter" id="figures">
-  <p class="kicker">05 — Figures</p>
+  <p class="kicker">06 — Figures</p>
   <h1>Figures</h1>
   <p class="lead">A figure is evidence, not decoration. It sits inside the text
   block, never full bleed on an interior page, and the caption says what to
@@ -252,8 +363,226 @@ h1 { string-set: section content(); }</code></pre>
   stay real text, and no figure is split across a page break.</p>
 </section>
 
+<section class="chapter" id="diagrams">
+  <p class="kicker">07 — Diagrams</p>
+  <h1>Diagrams</h1>
+  <p class="lead">A diagram is boxes and rules, not a drawing. The context
+  frame, the numbered pipeline and the vertical sequence cover most figures a
+  document needs, and every label stays live text in the theme's own typeface.</p>
+
+  <figure>
+    <div class="diagram">
+      <div class="diagram-row diagram-context">
+        <div class="diagram-side">
+          <p class="diagram-label">Core side</p>
+          <div class="diagram-node">
+            <b>Core banking system</b>
+            <span>Customers, assets, transactions, orders</span>
+          </div>
+          <div class="diagram-node is-tint">
+            <b>Core integration</b>
+            <span>Avaloq · Finnova adapters</span>
+          </div>
+        </div>
+        <div class="rail is-both">
+          <span class="rail-label">JDBC · MQ</span>
+          <span class="rail-line"></span>
+          <span class="rail-label">Commands</span>
+        </div>
+        <div class="diagram-hub">
+          <span class="hub-kicker">ti&amp;m</span>
+          <strong>Banking<br>Adapter</strong>
+          <small>unbulk · validate<br>convert · route</small>
+        </div>
+        <div class="rail is-both">
+          <span class="rail-label">Kafka</span>
+          <span class="rail-line"></span>
+          <span class="rail-label">Commands</span>
+        </div>
+        <div class="diagram-side is-right">
+          <p class="diagram-label">Digital side</p>
+          <div class="diagram-node">
+            <b>Digital services</b>
+            <span>ti&amp;m domain modules</span>
+          </div>
+          <div class="diagram-node is-solid">
+            <b>Data Fusion</b>
+            <span>REST over joined events</span>
+          </div>
+          <div class="diagram-node">
+            <b>Custom modules</b>
+            <span>Bank and third-party services</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Figure 2. A context diagram: two columns of nodes, a hub for
+    the thing in the middle, and a rail for each direction of traffic.</figcaption>
+  </figure>
+
+  <h2>The vertical sequence</h2>
+  <ol class="timeline">
+    <li><b>2016 — first release</b><span>JDBC ingest and Kafka output for one core system.</span></li>
+    <li><b>2021 — three transports</b><span>IBM MQ and ActiveMQ join the adapter portfolio.</span></li>
+    <li><b>2025 — stateless</b><span>The last database of its own is removed from the adapter.</span></li>
+    <li><b>2026 — version 25</b><span>140 message types across seventeen domains, one contract.</span></li>
+  </ol>
+
+  <h2>The numbered pipeline</h2>
+  <div class="diagram-panel">
+    <p class="diagram-label">The pipeline · twelve stages</p>
+    <div class="stages">
+      <div class="stage-row">
+        <div class="stage"><b>Detect format</b><span>XML or JSON</span></div>
+        <div class="stage"><b>Parse &amp; unbulk</b><span>Split the payload</span></div>
+        <div class="stage"><b>Identify type</b><span>From the contract</span></div>
+        <div class="stage"><b>Resolve strategy</b><span>Declared once</span></div>
+      </div>
+      <div class="stage-row">
+        <div class="stage"><b>Validate schema</b><span>XSD or OpenAPI</span></div>
+        <div class="stage"><b>Unmarshal</b><span>To the DTO</span></div>
+        <div class="stage"><b>Validate DTO</b><span>Bean validation</span></div>
+        <div class="stage"><b>Find route</b><span>Source and channel</span></div>
+      </div>
+      <div class="stage-row">
+        <div class="stage"><b>Convert</b><span>JSON and XML</span></div>
+        <div class="stage"><b>Marshal</b><span>Back to the wire</span></div>
+        <div class="stage"><b>Resolve channel</b><span>Allow-lists</span></div>
+        <div class="stage"><b>Assemble</b><span>One publisher per sink</span></div>
+      </div>
+    </div>
+    <p class="stage-note">Parallel workers, one publisher thread per sink. Each
+    submitted message returns a future, so its source decides whether to
+    acknowledge, retry or skip.</p>
+  </div>
+
+  <h2>Choosing a primitive</h2>
+  <div class="figure-panels">
+    <div>
+      <p class="fig-label">Use</p>
+      <ul>
+        <li><strong>Hub and rails</strong> for a context: two sides and the
+        thing that sits between them.</li>
+        <li><strong>Stage grid</strong> for ordered work, when the count is the
+        message.</li>
+        <li><strong>Timeline</strong> for dates, releases and milestones.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="fig-label">Avoid</p>
+      <ul>
+        <li>A diagram that restates the paragraph above it.</li>
+        <li>More than one level of nesting; a second box inside a box is a
+        second page.</li>
+        <li>Colour as the only difference between two states. Add a label.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="facts">
+  <p class="kicker">08 — Fact sheet</p>
+  <h1>Fact sheet</h1>
+  <p class="lead">A grouped definition list for the facts a decision needs.
+  Label left in small caps, value right, hairlines between rows. It is a table
+  with better manners: no header row, no column widths to fight.</p>
+
+  <div class="spec-sheet">
+    <section class="spec-group">
+      <h3>Product</h3>
+      <dl>
+        <div class="spec-row"><dt>Role</dt><dd>Streaming, core-banking-agnostic integration platform</dd></div>
+        <div class="spec-row"><dt>Suite</dt><dd>ti&amp;m Banking Suite, built on ChannelSuite</dd></div>
+        <div class="spec-row"><dt>Release</dt><dd>25 (25.2 in development)</dd></div>
+        <div class="spec-row"><dt>Since</dt><dd>2016</dd></div>
+        <div class="spec-row"><dt>Model</dt><dd>Major and minor releases from master; fixes backported to every affected line</dd></div>
+      </dl>
+    </section>
+    <section class="spec-group">
+      <h3>Integration</h3>
+      <dl>
+        <div class="spec-row"><dt>Cores</dt><dd>Avaloq via Asubium A.dapt, Finnova, any core that emits the contracts</dd></div>
+        <div class="spec-row"><dt>Inbound</dt><dd>JDBC, IBM MQ, ActiveMQ, Kafka</dd></div>
+        <div class="spec-row"><dt>Outbound</dt><dd>Kafka, JDBC, IBM MQ, ActiveMQ</dd></div>
+        <div class="spec-row"><dt>Formats</dt><dd>XML (XSD) and JSON (OpenAPI 3), converted both ways</dd></div>
+        <div class="spec-row"><dt>Catalogue</dt><dd>100+ sync events, 40+ commands, 17 domains</dd></div>
+      </dl>
+    </section>
+    <section class="spec-group">
+      <h3>Operations</h3>
+      <dl>
+        <div class="spec-row"><dt>Delivery</dt><dd>At least once; ordered per partition</dd></div>
+        <div class="spec-row"><dt>Scaling</dt><dd>Parallel processing; partition locking for redundant instances</dd></div>
+        <div class="spec-row"><dt>Resilience</dt><dd>Circuit breakers, dead-letter topic, classified failures</dd></div>
+        <div class="spec-row"><dt>Insight</dt><dd>Health endpoint, Prometheus metrics, message logs</dd></div>
+        <div class="spec-row"><dt>State</dt><dd>No database of its own</dd></div>
+      </dl>
+    </section>
+    <section class="spec-group">
+      <h3>Technology</h3>
+      <dl>
+        <div class="spec-row"><dt>Languages</dt><dd>Kotlin and Java</dd></div>
+        <div class="spec-row"><dt>Runtime</dt><dd>Java 25, Spring Boot 4, Tomcat 11</dd></div>
+        <div class="spec-row"><dt>Shipping</dt><dd>Container image; local environment through the CDK</dd></div>
+        <div class="spec-row"><dt>Security</dt><dd>JWT or SAML, TLS for MQ, allow-lists per source</dd></div>
+        <div class="spec-row"><dt>Docs</dt><dd>Antora handbook, message reference, OpenAPI and XSD</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <h2>The seventeen domains</h2>
+  <div class="tags">
+    <span class="tag">Core</span><span class="tag">Base</span><span class="tag">Commons</span>
+    <span class="tag">Organization</span><span class="tag">CRM</span><span class="tag">Instruments</span>
+    <span class="tag">Trading</span><span class="tag">Payments</span><span class="tag">Bookings</span>
+    <span class="tag">Credit</span><span class="tag">Cashier</span><span class="tag">Documents</span>
+    <span class="tag">Secure inbox</span><span class="tag">PFM</span><span class="tag">SDS</span>
+    <span class="tag">System</span><span class="tag">Generic</span>
+  </div>
+</section>
+
+<section class="cover cover--band" id="band">
+  <div class="band">
+    <p class="cover-kicker">Press-only cover · band</p>
+    <h1 class="band-title">A page that<br><em>opens</em>, not floods.</h1>
+    <p class="band-sub">Half a page of accent, half a page of paper: the title
+    above, the summary below.</p>
+  </div>
+  <div class="band-body">
+    <div class="cover-summary">
+      <p class="deck">The band cover is a press-only pattern; office print uses
+      the white title page.</p>
+      <div>
+        <p>Use it when a document needs a stronger opener than a masthead but
+        cannot justify a page of solid ink. The field carries the title; the
+        paper carries the argument.</p>
+        <p>It is an exception, like any coloured cover: ask before using it, and
+        keep it to the cover.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>52%</b><span>of the page in ink</span></div>
+      <div class="stat"><b>1</b><span>accent colour</span></div>
+      <div class="stat"><b>2</b><span>type voices</span></div>
+      <div class="stat"><b>0</b><span>decorative elements</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cover cover--split" id="split" style="--cover-field: var(--color-petrol-900)">
+  <div class="split-field">
+    <p class="cover-kicker">Press-only cover · split</p>
+    <h1 class="cover-title" style="string-set: none">The<br>Long<br>View</h1>
+  </div>
+  <div class="split-body">
+    <p class="cover-sub">One flat field, the title in it, the argument on paper
+    beside it.</p>
+    <p class="cover-meta">Pattern book · 2026</p>
+  </div>
+</section>
+
 <section class="chapter" id="delivery">
-  <p class="kicker">06 — Delivery</p>
+  <p class="kicker">09 — Delivery</p>
   <h1>Delivery</h1>
   <p class="lead">The PDF is the reading copy. The source is the document.
   Ship both, and ship the version of the design system that produced them.</p>
@@ -270,9 +599,9 @@ h1 { string-set: section content(); }</code></pre>
   </div>
 
   <h2>Colophon</h2>
-  <p class="small">Set in Fira Sans and Fira Mono (SIL OFL 1.1). Typeset with
-  Vivliostyle CLI 11.6 on Chromium 158 from HTML and CSS Paged Media. Specimen
-  version 2.0.0. This file was generated from
+  <p class="small">Set in Fira Sans, Fira Mono and Spectral (SIL OFL 1.1).
+  Typeset with Vivliostyle CLI 11.6 on Chromium 158 from HTML and CSS Paged
+  Media. Specimen version 3.0.0. This file was generated from
   <code>design-system/specimen.html</code>.</p>
 </section>
 

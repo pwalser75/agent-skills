@@ -1,12 +1,21 @@
 /* technical — cooler, denser, built for documentation and code.
    Token overrides only; structure lives in ../base.css, colour in
-   references/color-palette.css. */
+   references/colors.css. */
 
 :root {
+  --accent-50: var(--color-teal-50);
+  --accent-100: var(--color-teal-100);
+  --accent-200: var(--color-teal-200);
+  --accent-300: var(--color-teal-300);
+  --accent-400: var(--color-teal-400);
+  --accent-500: var(--color-teal-500);
+  --accent-600: var(--color-teal-600);
   --accent-700: var(--color-teal-700);
   --accent-800: var(--color-teal-800);
+  --accent-900: var(--color-teal-900);
   --accent: var(--color-teal-800);
-  --accent-paper: var(--color-teal-50, #dfffe5);
+  --heading-ink: var(--color-teal-800);
+  --tint: var(--color-cold-gray-50);
 
   --body: 9.6pt;
   --leading: 1.48;
@@ -16,8 +25,10 @@
   --mx: 21mm;
   --my: 25mm;
 
-  --cover-bg: var(--color-cold-gray-900, #161b22);
-  --cover-ink: var(--color-cold-gray-50, #edeef0);
-  --cover-muted: var(--color-teal-200, #a4e8be);
+  --cover-bg: #ffffff;
+  --cover-ink: var(--color-teal-800);
+  --cover-muted: var(--color-teal-700);
   --cover-title: 50pt;
+  --band-bg: var(--color-teal-800);
+  --band-muted: var(--color-teal-100);
 }

@@ -1,0 +1,15 @@
+{
+  "name": "Book",
+  "version": "1.0.0",
+  "status": "approved",
+  "renderer": "vivliostyle",
+  "paper": "A4",
+  "body_font": "Lato",
+  "display_font": "Spectral",
+  "mono_font": "Fira Mono",
+  "notes": "A book/lecture edition: ivory cover with a navy spine, brass hairlines, serif cover title and a sans interior with weight hierarchy. Serif is display-only.",
+  "font_packs": [
+    "lato",
+    "serif"
+  ]
+}

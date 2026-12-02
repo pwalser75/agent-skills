@@ -1,0 +1,256 @@
+/* OKLCH starter ramps
+   Colour follows the subject, not a fixed palette. These ramps are a starting
+   point, not a constraint: every value is oklch(L% C H), so a new ramp is made
+   by moving L and C while keeping H. A theme may copy, extend, replace or
+   ignore them.
+
+   The build reads these values, audits the contrast of the semantic pairs
+   (ink/paper, soft/paper, accent/paper, on-accent/accent) and reports what it
+   finds. It does not reject a colour. Choose with the art direction, then
+   prove the contrast. */
+
+:root {
+  /* Red — hue 32°, chroma 0.205, L 94/63/33% */
+  --color-red-50: oklch(93.5% 0.030 35.5);
+  --color-red-100: oklch(87.6% 0.067 34.4);
+  --color-red-200: oklch(81.6% 0.105 33.2);
+  --color-red-300: oklch(75.7% 0.147 32.7);
+  --color-red-400: oklch(69.5% 0.192 32.2);
+  --color-red-500: oklch(63.0% 0.205 32.0);
+  --color-red-600: oklch(56.0% 0.196 32.0);
+  --color-red-700: oklch(48.4% 0.174 32.1);
+  --color-red-800: oklch(40.6% 0.147 32.0);
+  --color-red-900: oklch(33.0% 0.123 32.2);
+
+  /* Orange — hue 58°, chroma 0.265, L 95/70/37% */
+  --color-orange-50: oklch(94.5% 0.042 71.9);
+  --color-orange-100: oklch(89.8% 0.075 68.6);
+  --color-orange-200: oklch(85.4% 0.105 65.2);
+  --color-orange-300: oklch(80.9% 0.137 62.0);
+  --color-orange-400: oklch(75.7% 0.174 59.0);
+  --color-orange-500: oklch(70.0% 0.168 58.1);
+  --color-orange-600: oklch(62.9% 0.151 57.9);
+  --color-orange-700: oklch(54.4% 0.130 58.3);
+  --color-orange-800: oklch(45.3% 0.108 58.4);
+  --color-orange-900: oklch(36.4% 0.087 57.8);
+
+  /* Amber — hue 79°, chroma 0.23, L 95/80/42% */
+  --color-amber-50: oklch(95.0% 0.057 87.1);
+  --color-amber-100: oklch(92.3% 0.084 85.3);
+  --color-amber-200: oklch(89.8% 0.107 84.1);
+  --color-amber-300: oklch(87.1% 0.130 82.2);
+  --color-amber-400: oklch(84.0% 0.158 80.7);
+  --color-amber-500: oklch(80.1% 0.166 79.3);
+  --color-amber-600: oklch(73.1% 0.153 77.0);
+  --color-amber-700: oklch(63.2% 0.134 73.9);
+  --color-amber-800: oklch(52.0% 0.112 71.4);
+  --color-amber-900: oklch(41.5% 0.091 68.9);
+
+  /* Yellow — hue 99°, chroma 0.22, L 98/90/38% */
+  --color-yellow-50: oklch(97.4% 0.042 95.5);
+  --color-yellow-100: oklch(96.1% 0.067 96.4);
+  --color-yellow-200: oklch(95.1% 0.090 97.5);
+  --color-yellow-300: oklch(93.9% 0.115 98.1);
+  --color-yellow-400: oklch(92.4% 0.150 98.9);
+  --color-yellow-500: oklch(89.9% 0.186 99.0);
+  --color-yellow-600: oklch(82.7% 0.170 96.9);
+  --color-yellow-700: oklch(69.1% 0.141 91.2);
+  --color-yellow-800: oklch(52.6% 0.108 83.8);
+  --color-yellow-900: oklch(37.5% 0.078 78.7);
+
+  /* Lime — hue 117°, chroma 0.23, L 97/83/38% */
+  --color-lime-50: oklch(96.6% 0.058 123.1);
+  --color-lime-100: oklch(94.0% 0.097 121.9);
+  --color-lime-200: oklch(91.7% 0.143 120.7);
+  --color-lime-300: oklch(89.4% 0.186 120.0);
+  --color-lime-400: oklch(86.4% 0.202 118.6);
+  --color-lime-500: oklch(82.5% 0.190 117.0);
+  --color-lime-600: oklch(75.1% 0.169 114.4);
+  --color-lime-700: oklch(63.5% 0.139 110.3);
+  --color-lime-800: oklch(50.3% 0.107 105.6);
+  --color-lime-900: oklch(38.0% 0.079 100.7);
+
+  /* Green — hue 135°, chroma 0.195, L 98/79/38% */
+  --color-green-50: oklch(97.5% 0.053 133.2);
+  --color-green-100: oklch(94.0% 0.119 133.5);
+  --color-green-200: oklch(90.8% 0.146 134.0);
+  --color-green-300: oklch(87.5% 0.170 134.4);
+  --color-green-400: oklch(83.5% 0.188 134.9);
+  --color-green-500: oklch(78.5% 0.195 135.1);
+  --color-green-600: oklch(70.8% 0.190 134.4);
+  --color-green-700: oklch(60.5% 0.172 133.3);
+  --color-green-800: oklch(49.0% 0.135 131.5);
+  --color-green-900: oklch(37.9% 0.102 130.1);
+
+  /* Teal — hue 165°, chroma 0.12, L 97/72/38% */
+  --color-teal-50: oklch(97.0% 0.048 150.8);
+  --color-teal-100: oklch(92.1% 0.073 153.8);
+  --color-teal-200: oklch(87.4% 0.090 156.9);
+  --color-teal-300: oklch(82.6% 0.104 159.3);
+  --color-teal-400: oklch(77.5% 0.116 162.0);
+  --color-teal-500: oklch(71.6% 0.121 164.7);
+  --color-teal-600: oklch(64.3% 0.120 168.1);
+  --color-teal-700: oklch(55.8% 0.109 171.6);
+  --color-teal-800: oklch(46.8% 0.088 175.6);
+  --color-teal-900: oklch(38.0% 0.069 179.1);
+
+  /* Cyan — hue 196°, chroma 0.135, L 97/72/38% */
+  --color-cyan-50: oklch(96.6% 0.035 205.5);
+  --color-cyan-100: oklch(91.8% 0.063 203.6);
+  --color-cyan-200: oklch(87.1% 0.087 201.2);
+  --color-cyan-300: oklch(82.4% 0.110 198.9);
+  --color-cyan-400: oklch(77.4% 0.128 196.7);
+  --color-cyan-500: oklch(71.5% 0.122 196.1);
+  --color-cyan-600: oklch(64.3% 0.109 197.1);
+  --color-cyan-700: oklch(55.7% 0.095 199.5);
+  --color-cyan-800: oklch(46.8% 0.080 203.0);
+  --color-cyan-900: oklch(38.0% 0.065 205.4);
+
+  /* Blue — hue 240°, chroma 0.135, L 95/64/36% */
+  --color-blue-50: oklch(94.5% 0.032 233.3);
+  --color-blue-100: oklch(88.4% 0.067 234.3);
+  --color-blue-200: oklch(82.4% 0.103 235.7);
+  --color-blue-300: oklch(76.2% 0.130 237.5);
+  --color-blue-400: oklch(69.9% 0.134 239.3);
+  --color-blue-500: oklch(63.6% 0.134 239.6);
+  --color-blue-600: oklch(56.7% 0.132 240.9);
+  --color-blue-700: oklch(49.8% 0.116 241.1);
+  --color-blue-800: oklch(42.5% 0.102 242.7);
+  --color-blue-900: oklch(35.4% 0.087 243.7);
+
+  /* Navy — hue 250°, chroma 0.075, L 96/50/22%. The house default:
+     dark enough for headings, blue enough to read as ink. */
+  --color-navy-50: oklch(96.0% 0.008 250.0);
+  --color-navy-100: oklch(91.0% 0.018 250.0);
+  --color-navy-200: oklch(84.0% 0.032 250.0);
+  --color-navy-300: oklch(74.0% 0.048 250.0);
+  --color-navy-400: oklch(62.0% 0.060 250.0);
+  --color-navy-500: oklch(50.0% 0.070 250.0);
+  --color-navy-600: oklch(41.0% 0.075 250.0);
+  --color-navy-700: oklch(34.0% 0.070 250.0);
+  --color-navy-800: oklch(28.0% 0.060 250.0);
+  --color-navy-900: oklch(22.0% 0.050 250.0);
+
+  /* Brass — hue 75°, chroma 0.09, L 96/57/25%. The book accent:
+     warm enough for rules and display marks, dark enough for small labels. */
+  --color-brass-50: oklch(96.0% 0.020 85.0);
+  --color-brass-100: oklch(90.0% 0.040 85.0);
+  --color-brass-200: oklch(83.0% 0.060 82.0);
+  --color-brass-300: oklch(74.0% 0.080 80.0);
+  --color-brass-400: oklch(65.0% 0.090 75.0);
+  --color-brass-500: oklch(57.0% 0.080 72.0);
+  --color-brass-600: oklch(49.0% 0.070 70.0);
+  --color-brass-700: oklch(40.0% 0.060 68.0);
+  --color-brass-800: oklch(32.0% 0.050 65.0);
+  --color-brass-900: oklch(25.0% 0.040 60.0);
+
+  /* Indigo — hue 272°, chroma 0.1, L 93/60/35% */
+  --color-indigo-50: oklch(93.1% 0.025 257.6);
+  --color-indigo-100: oklch(86.1% 0.042 263.0);
+  --color-indigo-200: oklch(79.4% 0.063 264.6);
+  --color-indigo-300: oklch(72.7% 0.080 266.7);
+  --color-indigo-400: oklch(65.9% 0.096 270.0);
+  --color-indigo-500: oklch(59.4% 0.100 272.4);
+  --color-indigo-600: oklch(53.2% 0.100 274.3);
+  --color-indigo-700: oklch(47.2% 0.099 276.3);
+  --color-indigo-800: oklch(41.0% 0.097 279.0);
+  --color-indigo-900: oklch(35.0% 0.095 281.1);
+
+  /* Purple — hue 316°, chroma 0.14, L 94/60/35% */
+  --color-purple-50: oklch(94.1% 0.028 334.9);
+  --color-purple-100: oklch(87.0% 0.054 330.9);
+  --color-purple-200: oklch(80.0% 0.084 327.0);
+  --color-purple-300: oklch(73.1% 0.111 322.3);
+  --color-purple-400: oklch(66.2% 0.132 318.8);
+  --color-purple-500: oklch(59.6% 0.139 316.2);
+  --color-purple-600: oklch(53.3% 0.135 314.5);
+  --color-purple-700: oklch(47.0% 0.127 312.7);
+  --color-purple-800: oklch(41.1% 0.114 311.8);
+  --color-purple-900: oklch(35.0% 0.106 309.7);
+
+  /* Pink — hue 0°, chroma 0.195, L 95/60/36% */
+  --color-pink-50: oklch(94.5% 0.030 359.5);
+  --color-pink-100: oklch(87.5% 0.068 0.0);
+  --color-pink-200: oklch(80.3% 0.112 359.8);
+  --color-pink-300: oklch(73.4% 0.152 359.9);
+  --color-pink-400: oklch(66.4% 0.183 359.9);
+  --color-pink-500: oklch(59.9% 0.194 0.1);
+  --color-pink-600: oklch(53.8% 0.191 0.2);
+  --color-pink-700: oklch(47.9% 0.181 360.0);
+  --color-pink-800: oklch(41.9% 0.167 359.9);
+  --color-pink-900: oklch(36.0% 0.146 359.9);
+
+  /* Brown — hue 66°, chroma 0.075, L 95/59/28% */
+  --color-brown-50: oklch(94.5% 0.029 87.5);
+  --color-brown-100: oklch(87.3% 0.040 80.9);
+  --color-brown-200: oklch(80.1% 0.052 75.7);
+  --color-brown-300: oklch(73.1% 0.063 72.3);
+  --color-brown-400: oklch(65.7% 0.072 67.5);
+  --color-brown-500: oklch(58.5% 0.075 66.9);
+  --color-brown-600: oklch(51.1% 0.072 67.2);
+  --color-brown-700: oklch(43.6% 0.065 66.3);
+  --color-brown-800: oklch(36.0% 0.057 67.3);
+  --color-brown-900: oklch(28.5% 0.048 67.2);
+
+  /* Cold Gray — hue 257°, chroma 0.02, L 95/60/22% */
+  --color-cold-gray-50: oklch(94.9% 0.003 264.5);
+  --color-cold-gray-100: oklch(88.1% 0.008 260.7);
+  --color-cold-gray-200: oklch(81.5% 0.011 256.7);
+  --color-cold-gray-300: oklch(74.8% 0.015 254.6);
+  --color-cold-gray-400: oklch(67.7% 0.019 256.3);
+  --color-cold-gray-500: oklch(60.0% 0.019 256.3);
+  --color-cold-gray-600: oklch(51.4% 0.019 254.0);
+  --color-cold-gray-700: oklch(41.8% 0.019 257.3);
+  --color-cold-gray-800: oklch(31.9% 0.017 255.6);
+  --color-cold-gray-900: oklch(22.0% 0.016 256.8);
+
+  /* Gray — hue 0°, chroma 0, L 96/60/22% */
+  --color-gray-50: oklch(96.1% 0.000 89.9);
+  --color-gray-100: oklch(88.8% 0.000 89.9);
+  --color-gray-200: oklch(82.0% 0.000 89.9);
+  --color-gray-300: oklch(75.1% 0.000 89.9);
+  --color-gray-400: oklch(68.0% 0.000 89.9);
+  --color-gray-500: oklch(60.0% 0.000 89.9);
+  --color-gray-600: oklch(51.4% 0.000 89.9);
+  --color-gray-700: oklch(41.7% 0.000 89.9);
+  --color-gray-800: oklch(31.7% 0.000 89.9);
+  --color-gray-900: oklch(22.2% 0.000 89.9);
+
+  /* Warm Gray — hue 74°, chroma 0.025, L 96/65/28% */
+  --color-warm-gray-50: oklch(95.9% 0.003 67.8);
+  --color-warm-gray-100: oklch(89.9% 0.009 78.3);
+  --color-warm-gray-200: oklch(83.9% 0.014 71.3);
+  --color-warm-gray-300: oklch(78.0% 0.020 75.3);
+  --color-warm-gray-400: oklch(71.7% 0.023 76.5);
+  --color-warm-gray-500: oklch(64.5% 0.025 75.7);
+  --color-warm-gray-600: oklch(56.2% 0.024 71.9);
+  --color-warm-gray-700: oklch(46.9% 0.023 77.1);
+  --color-warm-gray-800: oklch(37.0% 0.022 72.6);
+  --color-warm-gray-900: oklch(27.5% 0.020 70.1);
+
+  /* Paper — uncoated stock tints, hue 60°, chroma 0.035.
+     A press simulation of coloured stock, never an office-print page ground.
+     Office print uses white; a cream page in a PDF is a full-page ink build. */
+  --color-paper-50: oklch(98.9% 0.006 84.6);
+  --color-paper-100: oklch(96.6% 0.013 82.4);
+  --color-paper-200: oklch(93.7% 0.019 80.1);
+  --color-paper-300: oklch(89.9% 0.026 78.9);
+  --color-paper-400: oklch(84.7% 0.035 80.3);
+  --color-paper-500: oklch(77.0% 0.040 73.6);
+  --color-paper-600: oklch(65.1% 0.043 73.1);
+  --color-paper-700: oklch(53.9% 0.040 72.4);
+  --color-paper-800: oklch(42.6% 0.031 70.6);
+  --color-paper-900: oklch(32.1% 0.022 66.9);
+
+  /* Petrol — hue 248°, chroma 0.06, L 94/55/30% */
+  --color-petrol-50: oklch(94.0% 0.024 238.4);
+  --color-petrol-100: oklch(86.0% 0.031 242.1);
+  --color-petrol-200: oklch(78.0% 0.039 243.4);
+  --color-petrol-300: oklch(70.1% 0.046 246.4);
+  --color-petrol-400: oklch(62.2% 0.053 248.7);
+  --color-petrol-500: oklch(55.0% 0.060 247.3);
+  --color-petrol-600: oklch(48.4% 0.067 248.0);
+  --color-petrol-700: oklch(41.9% 0.074 247.6);
+  --color-petrol-800: oklch(35.8% 0.080 247.9);
+  --color-petrol-900: oklch(29.5% 0.080 248.4);
+}

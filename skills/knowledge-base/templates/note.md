@@ -8,6 +8,7 @@ published: YYYY-MM-DD
 accessed: YYYY-MM-DD
 version: "<if versioned>"
 grade: A
+grade_exceptions: []                # optional: [{claim: "<claim>", grade: C, why: "<one line>"}]
 confidence: high
 raw_file: <raw/<file> or omit>
 tags: []

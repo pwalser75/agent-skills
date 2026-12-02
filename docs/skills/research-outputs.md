@@ -1,6 +1,6 @@
 # `research-outputs`
 
-**Type:** skill · **Requires:** `knowledge-base`, `pdf-builder`, `presentation-builder`, and the `research-reviewer` agent for the review loop
+**Type:** skill · **Requires:** `knowledge-base`, `research-planning` and `knowledge-gap-analysis` for the brief, `pdf-builder`, `presentation-builder`, and the `research-reviewer` agent for the review loop
 
 ## What it is
 
@@ -67,6 +67,7 @@ if it needs a third page, the selection is wrong, not the font.
 
 ```
 research/<topic>/output/
+├── beginner-guide.brief.md
 ├── beginner-guide.md
 ├── beginner-guide.pdf
 ├── beginner-guide.sources.md
@@ -89,13 +90,28 @@ Only the artifacts you asked for. The Markdown is the source; the PDF is regener
 `.sources.md` sidecar lists the audience and the source-note IDs, so the reviewer can trace
 a claim without the source list bloating the document.
 
+## The artifact brief
+
+Before drafting, write `output/<artifact>.brief.md` from `templates/brief.md`: audience,
+use, format, page or slide budget, structure, tone, visual direction, must-include and
+must-avoid, and review gates. It is the contract with the reader and the designer; when
+the direction changes, update the brief and the research log rather than restyling from
+scratch.
+
+## Artifact QA
+
+After rendering, check the page count against the brief; the output path; serif and size
+floors; balanced short display text; open tables; diagram spacing and folio collisions;
+icon size and licence; contents and internal links; and that every load-bearing claim
+still traces to a source note. Fix the outline or the copy, not the type size.
+
 ## The review loop
 
 1. The writer spawns `research-reviewer` once per artifact, in parallel when there are
    several, with paths rather than a summary.
 2. The reviewer gets the artifact, its Markdown source, the source map, the root index,
-   the KB index and at most 8 source notes. It returns a verdict and findings with
-   severities.
+   the plan, the KB index and at most 8 source notes. It returns a verdict and findings
+   with severities.
 3. The writer fixes the Markdown, re-renders, records the report in
    `output/<artifact>.review.md` from `templates/review.md`, and adds the artifact to the
    root index's **Deliverables** table.
@@ -107,7 +123,8 @@ independent reader per artifact. If the reviewer cannot run, the writer writes a
 
 ## Before delivery
 
-- The page or slide count is inside the budget.
+- `output/<artifact>.brief.md` exists and matches the artifact.
+- The page or slide count is inside the brief and the budget.
 - The title page has the title, audience and date.
 - `output/<artifact>.sources.md` lists the notes used and the brief coverage.
 - `output/<artifact>.review.md` exists and carries a verdict, or says `NOT RUN`.
@@ -118,6 +135,7 @@ independent reader per artifact. If the reviewer cannot run, the writer writes a
 | File | When to read it |
 | --- | --- |
 | `skills/research-outputs/SKILL.md` | Always, when the skill loads |
+| `skills/research-outputs/templates/brief.md` | Writing the artifact brief |
 | `skills/research-outputs/templates/sources.md` | Writing the sidecar source map |
 | `skills/research-outputs/templates/review.md` | Writing the review report |
 | `skills/pdf-builder/SKILL.md` | Rendering a document or cheat sheet |

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Field Guide to the Page — pdf-builder showcase</title>
+<meta name="author" content="pdf-builder">
+<meta name="pdf-theme" content="editorial-serif">
+<meta name="pdf-paper" content="A4">
+</head>
+<body>
+
+<!-- 1 · TYPOGRAPHIC COVER (office-print safe) -->
+<section class="cover">
+  <p class="cover-kicker">PDF Builder · design system · v3</p>
+  <h1 class="cover-title">A field guide<br>to <em>the page</em></h1>
+  <div>
+    <p class="cover-sub">Structure first. Then one accent, two voices, and the
+    discipline to leave the rest out.</p>
+    <p class="cover-meta">Nine pages · A4 · white paper, ink and hairlines</p>
+  </div>
+</section>
+
+<!-- 2 · CONTENTS -->
+<nav class="toc">
+  <p class="kicker">Contents</p>
+  <h1 class="toc-title">What this guide shows</h1>
+  <p class="lead">Not a catalogue of parts, but a document using them: an
+  opener, a divider, an essay, a fact sheet, three charts, a system diagram,
+  the rules, and the delivery.</p>
+  <ol>
+    <li class="l1"><a href="#form">Part one — Form</a></li>
+    <li class="l1"><a href="#type">Typography: the page as an argument</a></li>
+    <li class="l1"><a href="#facts">The facts, on one page</a></li>
+    <li class="l1"><a href="#charts">Evidence: numbers with a reading</a></li>
+    <li class="l1"><a href="#systems">Systems, not screens</a></li>
+    <li class="l1"><a href="#features">Six rules that survive a theme</a></li>
+    <li class="l1"><a href="#delivery">Delivery and colophon</a></li>
+  </ol>
+
+  <div class="figure-panels" style="margin-top: 14mm">
+    <div>
+      <p class="fig-label">What this is</p>
+      <ul>
+        <li>A working document built from the design system.</li>
+        <li>A reference for choosing a device on a real page.</li>
+        <li>A test of the renderer, the palette and the fonts.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="fig-label">What it is not</p>
+      <ul>
+        <li>A component specimen; that is <code>specimen.html</code>.</li>
+        <li>A template to fill in; those live in <code>templates/</code>.</li>
+        <li>A licence to use every device at once.</li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 3 · DIVIDER -->
+<section class="divider" id="form">
+  <p class="divider-label">Part one · Form</p>
+  <div>
+    <p class="divider-numeral">01</p>
+    <h1 class="divider-title">The shape<br>of an argument</h1>
+  </div>
+</section>
+
+<!-- 4 · TYPOGRAPHY -->
+<section class="chapter" id="type">
+  <p class="kicker">01 — Typography</p>
+  <h1>The page as <em>an argument</em></h1>
+  <p class="byline"><b>Words and design</b><span>Reading copy</span><span>December 2026</span></p>
+  <p class="lead">A document is read once, by someone who was not in the room.
+  The first page has to say what this is and why it matters before the reader
+  has agreed to read anything else.</p>
+
+  <div class="chapter-body">
+    <div class="prose">
+      <p class="drop hyphenate">Typography is not decoration applied to words.
+      It is the set of decisions that let a stranger follow an argument without
+      noticing the page. Measure, leading, case and space do that work; the
+      typeface only has to stay out of the way.</p>
+
+      <p>This page uses two voices. The serif carries the title, the deck and
+      the quotation; the sans carries the text, the labels and the furniture.
+      The contrast marks a change of register, not a change of subject.</p>
+
+      <h2>Two voices, one hierarchy</h2>
+      <p>A second typeface earns its place when it does a job the first cannot:
+      a display register, an editorial signal, a quotation. It does not earn it
+      by being prettier. Hierarchy still comes from size, space and weight
+      before it comes from a new face.</p>
+
+      <blockquote class="pullquote">One idea per page. If a page has two
+      centres, it has none.</blockquote>
+
+      <p>The measure runs to about 64 characters and the text is ragged right.
+      Hyphenation is off by default: at this width it produces fragments such as
+      “con-sumers” more often than it prevents a loose line.<span class="fn">The
+      hyphenation opt-in is a class, not a global default. Narrow columns may
+      use it with limits.</span></p>
+
+      <p class="end">The reader should remember the argument, not the
+      typesetting. That is the test.</p>
+    </div>
+    <aside class="margin">A margin note is a footnote that never leaves the
+    page. It sits beside the paragraph it qualifies, at 8.2 pt, on the same
+    baseline as the line that called it.</aside>
+  </div>
+</section>
+
+<!-- 5 · FACT SHEET -->
+<section class="chapter" id="facts">
+  <p class="kicker">02 — Facts</p>
+  <h1>At a glance</h1>
+  <p class="lead">The facts a decision needs, in one place. A grouped
+  definition list, not a table: no header row, no column widths to fight.</p>
+
+  <div class="spec-sheet">
+    <section class="spec-group">
+      <h3>Typography</h3>
+      <dl>
+        <div class="spec-row"><dt>Body</dt><dd>Fira Sans, 10 pt / 1.55, ragged right</dd></div>
+        <div class="spec-row"><dt>Display</dt><dd>Spectral, 40–70 pt, weight 400</dd></div>
+        <div class="spec-row"><dt>Measure</dt><dd>64–66 characters, one column</dd></div>
+        <div class="spec-row"><dt>Labels</dt><dd>Uppercase, 0.14 em tracking</dd></div>
+        <div class="spec-row"><dt>Hyphens</dt><dd>Manual; opt-in for narrow columns</dd></div>
+      </dl>
+    </section>
+    <section class="spec-group">
+      <h3>Grid</h3>
+      <dl>
+        <div class="spec-row"><dt>Paper</dt><dd>A4, 210 × 297 mm</dd></div>
+        <div class="spec-row"><dt>Margins</dt><dd>24 mm sides, 26 mm top, 20 mm foot</dd></div>
+        <div class="spec-row"><dt>Baseline</dt><dd>15.5 pt, derived from body leading</dd></div>
+        <div class="spec-row"><dt>Columns</dt><dd>One text column, 38 mm note column</dd></div>
+        <div class="spec-row"><dt>Fill</dt><dd>Derived from the page tokens</dd></div>
+      </dl>
+    </section>
+    <section class="spec-group">
+      <h3>Colour</h3>
+      <dl>
+        <div class="spec-row"><dt>Paper</dt><dd>Warm stock tint, simulated</dd></div>
+        <div class="spec-row"><dt>Ink</dt><dd>Warm grey 900 for text</dd></div>
+        <div class="spec-row"><dt>Accent</dt><dd>One rust ramp, 50–900</dd></div>
+        <div class="spec-row"><dt>Headings</dt><dd>Petrol 900, a second dark voice</dd></div>
+        <div class="spec-row"><dt>Rules</dt><dd>Warm grey hairlines, 0.25–0.5 pt</dd></div>
+      </dl>
+    </section>
+    <section class="spec-group">
+      <h3>Production</h3>
+      <dl>
+        <div class="spec-row"><dt>Engine</dt><dd>Vivliostyle on Chromium</dd></div>
+        <div class="spec-row"><dt>Fonts</dt><dd>Static, embedded as CID TrueType</dd></div>
+        <div class="spec-row"><dt>Palette</dt><dd>Enforced at build time</dd></div>
+        <div class="spec-row"><dt>Lint</dt><dd>Voids, widows, overflow, empty pages</dd></div>
+        <div class="spec-row"><dt>Preflight</dt><dd>Fonts, tagging, bookmarks, colours</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <p class="fig-label">What ships</p>
+  <div class="tags">
+    <span class="tag">Six themes</span><span class="tag">Six templates</span>
+    <span class="tag">Specimen</span><span class="tag">Charts</span>
+    <span class="tag">Diagrams</span><span class="tag">Spec sheets</span>
+    <span class="tag">Covers</span><span class="tag">Dividers</span>
+    <span class="tag">Colophon</span><span class="tag">Layout lint</span>
+  </div>
+
+  <aside class="callout callout-note">
+    <p class="callout-label">Note</p>
+    <p>A spec sheet is for facts a reader will scan, not for prose. If a value
+    needs a sentence, it belongs in the body, not in the right-hand column.</p>
+  </aside>
+</section>
+
+<!-- 6 · CHARTS -->
+<section class="chapter" id="charts">
+  <p class="kicker">03 — Evidence</p>
+  <h1>Numbers, with a reading</h1>
+  <p class="lead">A chart is a table with one idea. Context is grey, the
+  reading is the accent, and the title states the finding rather than the
+  variable.</p>
+
+  <div class="chart">
+    <p class="chart-title">The page spends most of its height on text</p>
+    <p class="chart-dek">Share of the A4 sheet at the default geometry</p>
+    <div class="chart-bars">
+      <div class="chart-row"><span class="label">Text block</span><span class="chart-track"><span class="chart-bar" style="width:71%"></span></span><span class="chart-val">71%</span></div>
+      <div class="chart-row"><span class="label">Margins</span><span class="chart-track"><span class="chart-bar is-soft" style="width:21%"></span></span><span class="chart-val">21%</span></div>
+      <div class="chart-row"><span class="label">Running head</span><span class="chart-track"><span class="chart-bar is-context" style="width:4%"></span></span><span class="chart-val">4%</span></div>
+      <div class="chart-row"><span class="label">Folio</span><span class="chart-track"><span class="chart-bar is-context" style="width:4%"></span></span><span class="chart-val">4%</span></div>
+    </div>
+    <p class="chart-source">Bars start at zero. The accent marks the part that carries the argument.</p>
+  </div>
+
+  <div class="chart">
+    <p class="chart-title">A dot plot compares without a zero baseline</p>
+    <p class="chart-dek">Working size ranges, points · from smallest to largest</p>
+    <div class="chart-dots">
+      <div class="chart-row"><span class="label">Labels</span><span class="chart-dot-track"><span class="chart-range" style="--from:7%;--to:12%"></span><span class="chart-dot is-context" style="--v:7%"></span><span class="chart-dot" style="--v:12%"></span></span><span class="chart-val">6.8–8.5</span></div>
+      <div class="chart-row"><span class="label">Body</span><span class="chart-dot-track"><span class="chart-range" style="--from:12%;--to:20%"></span><span class="chart-dot is-context" style="--v:12%"></span><span class="chart-dot" style="--v:20%"></span></span><span class="chart-val">9–11.5</span></div>
+      <div class="chart-row"><span class="label">Headings</span><span class="chart-dot-track"><span class="chart-range" style="--from:32%;--to:58%"></span><span class="chart-dot is-context" style="--v:32%"></span><span class="chart-dot" style="--v:58%"></span></span><span class="chart-val">28–44</span></div>
+      <div class="chart-row"><span class="label">Display</span><span class="chart-dot-track"><span class="chart-range" style="--from:52%;--to:88%"></span><span class="chart-dot is-context" style="--v:52%"></span><span class="chart-dot" style="--v:88%"></span></span><span class="chart-val">40–70</span></div>
+    </div>
+    <p class="chart-source">Grey: lower bound. Accent: upper bound. Position carries the value, so the axis need not start at zero.</p>
+  </div>
+
+  <div class="chart">
+    <p class="chart-title">Every theme stays inside the accent budget</p>
+    <p class="chart-dek">Accent share of the page, against a 5% target</p>
+    <div class="bullet">
+      <div class="chart-row"><span class="label">Swiss</span><span class="bullet-track"><i style="flex:0 0 33%;background:var(--color-cold-gray-100)"></i><i style="flex:0 0 34%;background:var(--color-cold-gray-200)"></i><i style="flex:0 0 33%;background:var(--color-cold-gray-300)"></i><span class="bullet-measure" style="width:46%"></span><b class="bullet-target" style="left:90%"></b></span><span class="chart-val">2.3%</span></div>
+      <div class="chart-row"><span class="label">Editorial</span><span class="bullet-track"><i style="flex:0 0 33%;background:var(--color-cold-gray-100)"></i><i style="flex:0 0 34%;background:var(--color-cold-gray-200)"></i><i style="flex:0 0 33%;background:var(--color-cold-gray-300)"></i><span class="bullet-measure" style="width:62%"></span><b class="bullet-target" style="left:90%"></b></span><span class="chart-val">3.1%</span></div>
+      <div class="chart-row"><span class="label">Serif</span><span class="bullet-track"><i style="flex:0 0 33%;background:var(--color-cold-gray-100)"></i><i style="flex:0 0 34%;background:var(--color-cold-gray-200)"></i><i style="flex:0 0 33%;background:var(--color-cold-gray-300)"></i><span class="bullet-measure" style="width:78%"></span><b class="bullet-target" style="left:90%"></b></span><span class="chart-val">3.9%</span></div>
+    </div>
+    <p class="chart-source">One hue, three background ranges; darker is worse. The tick is the budget.</p>
+  </div>
+
+  <div class="chart">
+    <p class="chart-title">Attention follows the job, not the page order</p>
+    <div class="heatmap" style="grid-template-columns: 30mm repeat(3, 1fr)">
+      <span class="hm-head"></span><span class="hm-head">Scan</span><span class="hm-head">Read</span><span class="hm-head">Cite</span>
+      <span class="hm-head">Cover</span><span class="hm-cell heat-5">5</span><span class="hm-cell heat-2">2</span><span class="hm-cell heat-1">1</span>
+      <span class="hm-head">Chart</span><span class="hm-cell heat-4">4</span><span class="hm-cell heat-4">4</span><span class="hm-cell heat-3">3</span>
+      <span class="hm-head">Colophon</span><span class="hm-cell heat-1">1</span><span class="hm-cell heat-2">2</span><span class="hm-cell heat-4">4</span>
+    </div>
+    <p class="chart-source">Illustrative index (1–5). The number stays in every cell so the table survives greyscale and photocopy.</p>
+  </div>
+</section>
+
+<!-- 7 · DIAGRAM -->
+<section class="chapter" id="systems">
+  <p class="kicker">04 — Systems</p>
+  <h1>Systems, not screens</h1>
+  <p class="lead">A document system is a small number of decisions that hold
+  across many pages. The diagram is made of boxes and rules, and every label
+  stays live text.</p>
+
+  <figure>
+    <div class="diagram">
+      <div class="diagram-row diagram-context">
+        <div class="diagram-side">
+          <p class="diagram-label">Input</p>
+          <div class="diagram-node">
+            <b>Manuscript</b>
+            <span>Argument, evidence, sequence</span>
+          </div>
+          <div class="diagram-node is-tint">
+            <b>Constraints</b>
+            <span>Length, reader, paper, colour</span>
+          </div>
+        </div>
+        <div class="rail is-both">
+          <span class="rail-label">Content</span>
+          <span class="rail-line"></span>
+          <span class="rail-label">Feedback</span>
+        </div>
+        <div class="diagram-hub">
+          <span class="hub-kicker">pdf-builder</span>
+          <strong>Design<br>system</strong>
+          <small>tokens · components<br>checks</small>
+        </div>
+        <div class="rail is-both">
+          <span class="rail-label">Render</span>
+          <span class="rail-line"></span>
+          <span class="rail-label">Inspect</span>
+        </div>
+        <div class="diagram-side is-right">
+          <p class="diagram-label">Output</p>
+          <div class="diagram-node">
+            <b>Reading copy</b>
+            <span>Tagged PDF, embedded fonts</span>
+          </div>
+          <div class="diagram-node is-solid">
+            <b>Source</b>
+            <span>Editable HTML and Markdown</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Figure 1. The system sits between content and a reading copy:
+    one contract in the middle, two directions of traffic.</figcaption>
+  </figure>
+
+  <h2>The working sequence</h2>
+  <div class="diagram-panel">
+    <p class="diagram-label">Eight stages, one page</p>
+    <div class="stages">
+      <div class="stage-row">
+        <div class="stage"><b>Outline</b><span>Headings only</span></div>
+        <div class="stage"><b>Theme</b><span>One voice, one accent</span></div>
+        <div class="stage"><b>Compose</b><span>Grid and hierarchy</span></div>
+        <div class="stage"><b>Render</b><span>HTML and CSS</span></div>
+      </div>
+      <div class="stage-row">
+        <div class="stage"><b>Lint</b><span>Voids and widows</span></div>
+        <div class="stage"><b>Inspect</b><span>Fonts and palette</span></div>
+        <div class="stage"><b>Preview</b><span>Look at every page</span></div>
+        <div class="stage"><b>Deliver</b><span>Source and PDF</span></div>
+      </div>
+    </div>
+    <p class="stage-note">The renderer guarantees a valid, well-spaced PDF. It
+    does not judge the document; that is still the reader's job, and yours.</p>
+  </div>
+
+  <h2>Three layers, one contract</h2>
+  <div class="layers">
+    <div class="layer"><b>Pages</b><span>The reading order and the density ladder</span><em>Chapter, plate, divider</em></div>
+    <div class="layer"><b>Components</b><span>Boxes, rules and live text</span><em>Charts, spec sheets</em></div>
+    <div class="layer"><b>Palette</b><span>The one thing the build refuses to guess</span><em>Enforced at build time</em></div>
+  </div>
+</section>
+
+<!-- 8 · FEATURES AND CALLOUTS -->
+<section class="chapter" id="features">
+  <p class="kicker">05 — Rules</p>
+  <h1>Six rules that survive a theme</h1>
+  <p class="lead">Themes change colour, type and margins. These rules stay
+  true in all of them, and they are what make a page feel designed rather than
+  decorated.</p>
+
+  <div class="feature-grid">
+    <div class="feature"><span class="n">01</span><b>One idea per page</b>
+      <p>A page with two centres has none. Give the argument one place to land,
+      then let the next page answer it.</p></div>
+    <div class="feature"><span class="n">02</span><b>Space before rules</b>
+      <p>When a page feels cramped, add space before adding a border, a tint or
+      a second colour.</p></div>
+    <div class="feature"><span class="n">03</span><b>One accent, under five percent</b>
+      <p>The accent is a signal. If it covers a third of the page, it is a
+      surface, and the signal is gone.</p></div>
+    <div class="feature"><span class="n">04</span><b>Hierarchy from size and space</b>
+      <p>Weight and colour help, but a clear jump in size and a breath of space
+      do most of the work.</p></div>
+    <div class="feature"><span class="n">05</span><b>Hairlines, not boxes</b>
+      <p>A 0.4 pt rule separates without chopping the page into cards. Three
+      rule weights are enough for a whole system.</p></div>
+    <div class="feature"><span class="n">06</span><b>Read every page</b>
+      <p>Preflight catches fonts, palette and overflow. Only a reader catches a
+      page that has nothing to say.</p></div>
+  </div>
+
+  <aside class="callout callout-tip">
+    <p class="callout-label">Tip</p>
+    <p>Choose the density ladder before you lay out a single page: a reading
+    page, a plate, a divider and a one-idea page are different objects. A dense
+    page only works because a calm page follows it.</p>
+  </aside>
+
+  <aside class="callout callout-warning">
+    <p class="callout-label">Warning</p>
+    <p>A dark full-bleed cover is one page of ink and the most common source of
+    scuffing and laminate failure. Keep large dark builds at 240% total area
+    coverage, or use a band instead of a field.</p>
+  </aside>
+</section>
+
+<!-- 9 · DELIVERY -->
+<section class="chapter" id="delivery">
+  <p class="kicker">06 — Delivery</p>
+  <h1>Deliver the reading copy.</h1>
+  <p class="lead">The PDF is the reading copy. The source is the document.
+  Ship both, and ship the version of the design system that produced them.</p>
+
+  <p>A document that has not been looked at is a draft, however clean the
+  build. The checks below are a net, not a substitute for opening every page.</p>
+
+  <ol class="timeline">
+    <li><b>Fonts</b><span>Every face embedded, no Type 3, italics not synthesised.</span></li>
+    <li><b>Layout</b><span>No page stops early, no mid-page void, no single-word last line, no text outside the box.</span></li>
+    <li><b>Colour</b><span>Every rendered fill is in the palette; the page survives greyscale.</span></li>
+    <li><b>Reading</b><span>Page 1, the widest table, the busiest figure and the last page, at 100%.</span></li>
+  </ol>
+
+  <aside class="callout callout-takeaway">
+    <p class="callout-label">Key takeaway</p>
+    <p>A PDF that has not been looked at is a draft. A PDF that has been
+    inspected is a delivery.</p>
+  </aside>
+
+  <h2>Colophon</h2>
+  <p class="small">Set in Fira Sans and Spectral (SIL OFL 1.1). Typeset with
+  Vivliostyle CLI 11.6 on Chromium from HTML and CSS Paged Media. This example
+  was generated from <code>design-system/showcase/</code>.</p>
+
+  <div class="imprint">
+    <p><b>Document</b><br>Design system showcase · version 3.0 · December 2026</p>
+    <p><b>System</b><br>pdf-builder · six themes · six templates</p>
+    <p><b>Production</b><br>Vivliostyle 11.6 · Chromium 158 · A4</p>
+    <p><b>Contact</b><br>Replace with the owner, address and document ID.</p>
+  </div>
+
+  <p class="end">One accent, two voices, and the discipline to leave the rest
+  out.</p>
+
+  <div class="figure-panels" style="margin-top: 10mm">
+    <div>
+      <p class="fig-label">Source</p>
+      <p class="small">This document is built from
+      <code>design-system/showcase/index.html</code> and one theme. Copy it,
+      change the words, keep the grammar.</p>
+    </div>
+    <div>
+      <p class="fig-label">Next</p>
+      <p class="small">The specimen shows every component once. The templates
+      show five compositions. This guide shows them doing a job.</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -11,19 +11,35 @@ particular reader in a particular situation. They are different artefacts: pasti
 
 ## Preconditions
 
-Read the topic's root `index.md` and `knowledge-base/index.md` first. If the KB is
-`partial` or `contested`, say so and write the output around the uncertainty — never
-smooth it into false confidence. If there are no source notes, stop: this is a writing
-task, not a research task.
+Read the topic's root `index.md`, the research plan and `knowledge-base/index.md`
+first. If the KB is `partial` or `contested`, say so and write the output around the
+uncertainty — never smooth it into false confidence. If there are no source notes, stop:
+this is a writing task, not a research task.
 
 Derive every claim from the KB and its notes. If the output needs a fact the KB does not
 hold, either research it properly and file the note, or leave it out with a stated gap.
 Do not invent to fill a page. Shape the artifact around the reader's questions, not
 around the order of the source notes; the notes are evidence, not an outline.
 
+## Artifact brief
+
+Before drafting, write `output/<artifact>.brief.md` from `templates/brief.md`. It is the
+contract with the reader and with the designer:
+
+- audience and what they must be able to do afterwards;
+- format, page or slide budget, and reading context;
+- sections and their page allocation;
+- tone and register, terminology, banned phrases;
+- visual direction: theme, type, colour, cover, icons, diagrams;
+- must include and must avoid;
+- review gates and who approves.
+
+If the user changes the direction, update the brief and the research log. Do not restyle
+the artifact from scratch.
+
 ## Contract
 
-- **Write:** `research/<topic>/output/` only.
+- **Write:** `research/<topic>/output/` only. Never render into the project root.
 - **Keep the Markdown.** The rendered file is disposable; the Markdown is the editable
   source. Re-render after edits; never hand-patch a PDF.
 - **Write a sidecar source map** at `output/<artifact>.sources.md` from
@@ -120,6 +136,27 @@ Before you call the render done, open it and check the first page, the widest ta
 figure, and the page count. A renderer warning about clipped text is a blocker, not a
 note.
 
+## Artifact QA
+
+Run these checks after rendering and before the independent review:
+
+- **Budget:** page or slide count is inside the brief. If not, revise the outline or
+  cut; do not shrink the type.
+- **Location:** source, PDF, source map and brief all live in
+  `research/<topic>/output/`.
+- **Typography:** no serif below display sizes; body and table text at or above the
+  agreed minimum; short display blocks have an even rag.
+- **Structure:** contents page resolves; headings are in order; no blank or orphan
+  pages; tables do not break their header.
+- **Space:** diagrams have clear space above and below and do not collide with the
+  folio; tables use hairlines rather than frames.
+- **Icons:** large enough to read (10–22 mm), consistent stroke, inline SVG, no icon
+  fonts, attribution recorded.
+- **Claims:** every load-bearing claim still traces to a source note after the copy
+  edit.
+
+A failed check is a blocker or a documented limitation, not a note in the margin.
+
 ## Review before delivery
 
 Every artifact gets an independent review, in a fresh context, before you show it to the
@@ -129,7 +166,7 @@ user. The writer's context is the worst place to catch the writer's assumptions.
 2. Give it **paths**, not a summary of your intent:
    - the rendered artifact and its Markdown source;
    - the sidecar source map `output/<artifact>.sources.md`;
-   - the topic root `index.md` and `knowledge-base/index.md`;
+   - the topic root `index.md`, the research plan and `knowledge-base/index.md`;
    - at most 8 source notes, chosen from the source map.
 3. Apply the findings to the Markdown, then re-render. Do not edit the PDF.
 4. Write the reviewer's report to `output/<artifact>.review.md` from
@@ -156,8 +193,9 @@ still be handed over if the user accepts it, but it must be labelled as unreview
 
 ## Before you report
 
+- [ ] `output/<artifact>.brief.md` exists and still matches the artifact.
 - [ ] The Markdown is the source of truth; the PDF/PPTX was re-rendered from it.
-- [ ] The page or slide count is inside the budget above.
+- [ ] The page or slide count is inside the brief and the budget above.
 - [ ] The title page has the title, audience and date.
 - [ ] `output/<artifact>.sources.md` lists the notes used and the brief coverage.
 - [ ] `output/<artifact>.review.md` exists and carries a verdict, or says `NOT RUN`.
@@ -172,8 +210,9 @@ Report:
 ## Output complete
 Artifact: research/<topic>/output/<artifact>.pdf | .pptx
 Source: research/<topic>/output/<artifact>.md
+Brief: research/<topic>/output/<artifact>.brief.md
 Source map: research/<topic>/output/<artifact>.sources.md
-Length: <n> pages | <n> slides
+Length: <n> pages | <n> slides (budget <n>)
 Review: PASS | PASS AFTER FIXES | NOT RUN — output/<artifact>.review.md
 Open gaps: <what the artifact deliberately does not claim>
 ```
@@ -184,5 +223,6 @@ Open gaps: <what the artifact deliberately does not claim>
   source note.
 - Never hide a `contested` status to make the document read better.
 - Never hand-edit the rendered file. Re-render from Markdown.
+- Never render into the project root; the artifact and its sidecars belong in `output/`.
 - Never claim an artifact was reviewed unless `output/<artifact>.review.md` exists.
 - Do not produce a deck from a KB that would not support a one-page brief.

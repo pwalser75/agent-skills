@@ -9,6 +9,11 @@ This note distils the patterns behind Monocle, Kinfolk, MIT Technology Review,
 Wired and high-end coffee-table books, and translates them to HTML/CSS paged
 media.
 
+> This reference describes magazine and press work, including full-bleed images
+> and colour fields. The skill's default is office print: read the print
+> constraint in `art-direction.md` first, and treat full-bleed and fields as
+> press-only.
+
 ## What the best magazines do
 
 ### 1. A visible grid, used asymmetrically
@@ -197,3 +202,22 @@ Check them before delivery.
 - **Ink-heavy interiors.** Full-bleed images and full-colour pages are expensive
   on office printers. The cover may carry an image; interiors stay white with
   inset figures.
+
+## Narrative prose
+
+A guide should read like a lecture from someone who knows the subject, not a
+slide deck in sentences.
+
+- **Connect the sentences.** Use because, which means, in practice, the trade-off
+  is. Two short sentences in a row are fine; six are a list pretending to be
+  prose.
+- **One idea per paragraph.** Start with the claim, then the reason, then the
+  example or consequence. A paragraph that only sets the stage is an empty phrase.
+- **No empty stage-setting.** Cut "It is important to note", "In today's world",
+  "Let's dive in", and any sentence that could open any document.
+- **Vary the length.** A short sentence after two long ones lands. A page of
+  medium sentences does not.
+- **Read it aloud.** If you run out of breath, the sentence is too long; if you
+  sound like a press release, it is too smooth.
+- **Keep the register.** Dry, precise, senior. No hype, no marketing adjectives,
+  no rhetorical questions unless the answer is the next paragraph.

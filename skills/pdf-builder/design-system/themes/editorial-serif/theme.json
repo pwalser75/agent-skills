@@ -1,0 +1,15 @@
+{
+  "name": "Editorial Serif",
+  "version": "3.1.0",
+  "status": "experimental",
+  "renderer": "vivliostyle",
+  "paper": "A4",
+  "font_packs": [
+    "lato",
+    "serif"
+  ],
+  "body_font": "Lato",
+  "display_font": "Spectral",
+  "mono_font": "Fira Mono",
+  "notes": "Serif display, Lato text, white office paper and a rust accent. Opts into the serif pack; the sans-only themes never download it."
+}

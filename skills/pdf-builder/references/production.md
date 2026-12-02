@@ -6,10 +6,12 @@ a colleague's machine. This is the short list that prevents that.
 ## Fonts
 
 - **Embed every font.** A PDF that relies on a font being installed will look
-  different on the next machine. The renderer embeds Fira Sans and Fira Mono.
+  different on the next machine. The renderer embeds Fira Sans, Fira Mono and,
+  for serif themes, Spectral.
 - **Bundle TrueType.** Chromium embeds OpenType/CFF fonts as Type 3 subsets, which
   prepress tools flag; a TTF keeps real glyph outlines. `inspect_pdf.py` treats
-  Type 3 as a warning.
+  Type 3 as a warning. Variable fonts are also embedded as Type 3 instances —
+  use static faces (the serif pack does).
 - **Check with `pdffonts`.** Every font used for visible text should say `yes` in
   the `emb` column. A base-14 Helvetica resource may still appear from the PDF
   library's default state; check that no visible text uses it.
@@ -35,10 +37,20 @@ a colleague's machine. This is the short list that prevents that.
 
 - **CMYK or RGB?** For office and screen, sRGB is fine. For commercial print, ask
   the printer for a CMYK profile and convert at export.
-- **Rich black** (`C60 M40 Y40 K100`) for large black areas in print; for body text,
-  100% K is cleaner.
+- **Total area coverage.** Keep large dark builds at **240%**; that is safe for
+  print-on-demand and under every common offset ceiling (uncoated 260%, coated
+  300–310%). Above it, ink cannot dry: bronzing, set-off, scuffing, and laminate
+  "popping" on dark covers.
+- **Rich black** (`C60 M40 Y40 K100`) for large fields; 100% K for type, rules
+  and small text. Rich black on small type causes fringing and cracks on folds.
+- **Paper tint is ink.** A cream page in a PDF is a full-page tint, not paper.
+  If the stock is the point, say so in the colophon and keep the tint out of a
+  press build. White paper is the cheaper, sharper default.
+- **Duotone, spot colour, overprint.** They can be approximated on screen, not
+  produced by CSS. Bake a real duotone into the image; specify spot inks and
+  overprint in the colophon; never rely on `mix-blend-mode` for separation.
 - **Contrast:** 4.5:1 for normal text, 3:1 for large text. Check the accent against
-  white; a pretty accent can be unreadable at 8 pt.
+  the page; a pretty accent can be unreadable at 8 pt.
 - **Greyscale test:** print one page in greyscale. If the hierarchy collapses,
   colour is doing too much work.
 - **No colour-only meaning.** Add a label, a weight, or a shape.
@@ -78,7 +90,7 @@ A professional PDF is readable by people, not only by screens.
 - **Reading order** must match the visual order. Multi-column layouts and floating
   sidebars are the usual failures.
 - **Language** must be set in the document catalog.
-- **Contrast and text size** follow WCAG: 4.5:1, 11 pt body recommended.
+- **Contrast and text size** follow WCAG: 4.5:1, 10–11 pt body recommended.
 - **PDF/UA** is the accessibility profile; **PDF/A** is the long-term preservation
   profile. They are different goals and can be combined (PDF/A-2a + PDF/UA).
 - **Do not encrypt** a document that needs to be read by assistive technology, or
@@ -106,34 +118,56 @@ Before the file leaves your hands:
 
 1. **Page count and page size** match the brief.
 2. **No blank pages**, no page with only a header.
-3. **No overflow**: text inside margins, tables inside the text block, figures not
-   cropped.
+3. **No overflow**: run `lint_layout.py` for text outside the page box, then check
+   tables inside the text block and figures not cropped.
 4. **No missing images**, no broken image icons, no placeholder rectangles.
-5. **Fonts embedded** (`pdffonts`), no visible Helvetica fallback.
+5. **Fonts embedded** (`pdffonts`), no visible Helvetica fallback, no Type 3.
 6. **Images at 300 dpi** at their placed size.
 7. **Metadata** title, author, subject, date, language.
 8. **Bookmarks** for long documents; links clickable.
 9. **Page numbers** match the contents; cover unnumbered.
-10. **First page, widest table, busiest figure, last page** inspected at 100%.
+10. **First page, widest table, busiest figure, last page** inspected at 100%;
+    `preview.py --page N --dpi 200` for detail.
 11. **Greyscale print** of one page; hierarchy survives.
 12. **File name** is descriptive and dated; no `final-final`.
 
 ## Inspecting with the bundled script
 
 ```bash
-.venv/bin/python scripts/inspect_pdf.py report.pdf
+python3 scripts/inspect_pdf.py report.pdf --colours
+python3 scripts/lint_layout.py report.pdf
+python3 scripts/review.py report.pdf --theme editorial --printer office
 ```
 
-It reports page count, page size, metadata, outline entries, embedded fonts, image
-count, and pages with little or no text. Use it as a smoke test, not a substitute
-for looking at the pages.
+`inspect_pdf.py` reports page count, page size, metadata, outline entries,
+embedded fonts, image count, pages with little or no text, and the rendered
+fills. It uses pypdf when installed and poppler otherwise; either way it does not
+skip. Contrast is audited separately with `colors.mjs --audit`. `lint_layout.py`
+reports underfull pages, mid-page voids, single-word last lines and text outside
+the page box. `review.py` adds per-sheet ink coverage and edge contact. Use them
+as a net, not a substitute for looking at the pages.
+
+## Office print
+
+The default delivery is an office laser or inkjet, not a press.
+
+- Keep content at least 10 mm inside the trim; many office printers cannot print
+  the outer 5–10 mm at all.
+- No full-page or half-page colour fields, no tinted callouts, no full-bleed.
+- One accent in text, rules and small marks. Target under 20% ink per sheet; a
+  cover under 5%.
+- `review.py --printer office` warns above the ink budget and on any content
+  within 2 mm of the edge.
+- Band, split and full-field covers, `.plate` and `.divider--field` are press-only.
+
 
 ## Printing
 
 - **A4 vs Letter:** A4 is 210 × 297 mm; Letter is 216 × 279 mm. Do not mix them; a
   document designed for A4 will crop or rescale on Letter.
-- **Bleed:** only needed for full-bleed images or colour blocks. Add 3 mm and crop
-  marks; keep text at least 5 mm inside the trim.
+- **Bleed:** only for a professional press with full-bleed images or fields. Add
+  3 mm and keep text at least 5 mm inside the trim. Vivliostyle writes crop marks
+  (`-m`, `--bleed`); Chromium has no `marks`/`bleed`. Office print has no bleed.
 - **Binding:** add 5 mm to the inner margin for perfect binding or coils.
 - **Paper:** uncoated for reading, coated for image-heavy documents. A 100–120 gsm
   uncoated sheet is a good default for reports.
@@ -157,7 +191,11 @@ for looking at the pages.
 - PDF Association, *PDF/A in a Nutshell* and *Accessibility: What PDF/A-1a Really
   Means* — embedded fonts, metadata, tags, reading order.
 - Library of Congress, *PDF/A-1* — preservation constraints.
-- Adobe, *Best Practice in creating PDF files* — font embedding, subsetting,
-  PDF/X.
-- Prince documentation, *PDF/A and PDF/UA* — profile requirements.
-- WCAG 2.1 — contrast, text size, use of colour.
+- Adobe, *Best Practice in creating PDF files* and *Prepress terms* — font
+  embedding, subsetting, spot colour, overprint.
+- IngramSpark, *Oversaturation: titles with heavy ink coverage* — 240% TAC and
+  dark-cover failures,
+  https://help.ingramspark.com/hc/en-us/articles/5338592328333-Oversaturation-Titles-with-Heavy-Ink-Coverage
+- Vivliostyle, *Supported CSS features* — `marks`, `bleed`, margin boxes,
+  `target-counter`; Chromium has none of the paged-media extras.
+- WCAG 2.2 — contrast, text size, use of colour.

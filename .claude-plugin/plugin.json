@@ -1,7 +1,7 @@
 {
   "name": "agent-skills",
-  "version": "2.0.0",
-  "description": "A research agent and its tooling: budgeted cited web research, durable knowledge bases with checkpoints, PDF guides, cheat sheets and PowerPoint decks.",
+  "version": "2.7.0",
+  "description": "A research agent and its tooling: planned, budgeted web research with graded sources, cross-cutting synthesis, gap analysis, durable knowledge bases with checkpoints, and reviewed PDF guides, cheat sheets and PowerPoint decks.",
   "author": {
     "name": "Patrick Walser"
   },
@@ -10,7 +10,9 @@
   "license": "MIT",
   "keywords": [
     "research",
+    "research-planning",
     "knowledge-base",
+    "source-evaluation",
     "pdf",
     "powerpoint",
     "cheat-sheet",
